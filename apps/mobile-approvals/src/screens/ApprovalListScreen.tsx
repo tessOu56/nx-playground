@@ -1,6 +1,7 @@
 import React from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { AccessRequestApproval } from '../data/mockApprovals';
+
+import { type AccessRequestApproval } from '../data/mockApprovals';
 
 interface Props {
   pending: AccessRequestApproval[];

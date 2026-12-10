@@ -1,9 +1,9 @@
+import { isEmbeddingConfigured } from '@nx-playground/exhibition-embeddings';
 import { PrismaClient } from '@prisma/client';
 
 import { loadRootEnv } from '../../common/prisma/load-root-env';
 import { assertPostgresUrl } from '../../common/prisma/postgres-url';
 
-import { isEmbeddingConfigured } from '@nx-playground/exhibition-embeddings';
 
 import { backfillExhibitionEmbeddings } from './pipeline';
 

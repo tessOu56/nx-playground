@@ -1,6 +1,7 @@
+import { StatusBar } from 'expo-status-bar';
 import React, { useState } from 'react';
 import { SafeAreaView, StyleSheet } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
+
 import { ApprovalListScreen } from './src/screens/ApprovalListScreen';
 import { ConfirmScreen } from './src/screens/ConfirmScreen';
 import { ResultScreen } from './src/screens/ResultScreen';

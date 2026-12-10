@@ -1,10 +1,6 @@
 // CSS transformation logic
 
-import {
-  type AnimationConfig,
-  type AnimationPreset,
-  type Keyframe,
-} from '../types';
+import { type AnimationConfig, type Keyframe } from '../types';
 
 export class CssGenerator {
   /**
@@ -43,7 +39,7 @@ export class CssGenerator {
   /**
    * Parse CSS animation string (for editor)
    */
-  static parse(cssString: string): Partial<AnimationConfig> {
+  static parse(_cssString: string): Partial<AnimationConfig> {
     // Basic parsing logic
     return {};
   }

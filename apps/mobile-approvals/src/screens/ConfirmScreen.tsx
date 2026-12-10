@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { AccessRequestApproval } from '../data/mockApprovals';
-import { Decision } from '../state/useApprovals';
+
+import { type AccessRequestApproval } from '../data/mockApprovals';
+import { type Decision } from '../state/useApprovals';
 
 interface Props {
   approval: AccessRequestApproval;

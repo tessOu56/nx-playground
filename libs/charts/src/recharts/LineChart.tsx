@@ -8,6 +8,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+
 import type { LineChartProps } from '../types';
 
 export function LineChart({

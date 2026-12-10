@@ -61,7 +61,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project, type }) => {
     }
   };
 
-  const getChangeTypeColor = (type: string) => {
+  const _getChangeTypeColor = (type: string) => {
     switch (type) {
       case 'added':
         return 'text-green-600 dark:text-green-400';

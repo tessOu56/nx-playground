@@ -8,6 +8,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+
 import type { BarChartProps } from '../types';
 
 export function BarChart({

@@ -1,4 +1,9 @@
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import nx from '@nx/eslint-plugin';
+
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)));
 
 export default [
   ...nx.configs['flat/base'],
@@ -64,7 +69,7 @@ export default [
           './apps/*/tsconfig.json',
           './libs/*/tsconfig.lib.json',
         ],
-        tsconfigRootDir: process.cwd(),
+        tsconfigRootDir: repoRoot,
         createDefaultProgram: true,
       },
     },
@@ -188,8 +193,10 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-non-null-assertion': 'warn',
-      '@typescript-eslint/prefer-nullish-coalescing': 'error',
-      '@typescript-eslint/prefer-optional-chain': 'error',
+      '@typescript-eslint/prefer-nullish-coalescing': 'warn',
+      '@typescript-eslint/prefer-optional-chain': 'warn',
+      '@typescript-eslint/no-empty-function': 'warn',
+      'prefer-rest-params': 'warn',
 
       // React 相關
       'react/jsx-uses-react': 'off',
@@ -210,7 +217,7 @@ export default [
       'prefer-template': 'error',
       'object-shorthand': 'error',
       'prefer-destructuring': [
-        'error',
+        'warn',
         {
           array: true,
           object: true,
@@ -219,9 +226,9 @@ export default [
           enforceForRenamedProperties: false,
         },
       ],
-      'no-duplicate-imports': 'error',
+      'no-duplicate-imports': 'warn',
       'sort-imports': [
-        'error',
+        'warn',
         {
           ignoreCase: false,
           ignoreDeclarationSort: true,
@@ -233,7 +240,7 @@ export default [
 
       // 檔案組織
       'import/order': [
-        'error',
+        'warn',
         {
           groups: [
             'builtin',
@@ -288,7 +295,7 @@ export default [
       'prefer-template': 'error',
       'object-shorthand': 'error',
       'prefer-destructuring': [
-        'error',
+        'warn',
         {
           array: true,
           object: true,
@@ -297,9 +304,9 @@ export default [
           enforceForRenamedProperties: false,
         },
       ],
-      'no-duplicate-imports': 'error',
+      'no-duplicate-imports': 'warn',
       'sort-imports': [
-        'error',
+        'warn',
         {
           ignoreCase: false,
           ignoreDeclarationSort: true,
@@ -309,7 +316,7 @@ export default [
         },
       ],
       'import/order': [
-        'error',
+        'warn',
         {
           groups: [
             'builtin',

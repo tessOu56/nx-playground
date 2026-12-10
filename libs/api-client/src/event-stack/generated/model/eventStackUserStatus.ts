@@ -10,7 +10,7 @@
 export type EventStackUserStatus =
   (typeof EventStackUserStatus)[keyof typeof EventStackUserStatus];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
+ 
 export const EventStackUserStatus = {
   active: 'active',
   inactive: 'inactive',

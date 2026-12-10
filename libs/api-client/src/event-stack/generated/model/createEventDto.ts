@@ -6,8 +6,8 @@
 
  * OpenAPI spec version: 1.0.0
  */
-import type { CreateEventDtoStatus } from './createEventDtoStatus';
 import type { CreateEventDtoData } from './createEventDtoData';
+import type { CreateEventDtoStatus } from './createEventDtoStatus';
 import type { ExhibitionRegion } from './exhibitionRegion';
 
 export interface CreateEventDto {

@@ -1,5 +1,6 @@
-import { applyDecision } from './useApprovals';
 import { initialApprovals } from '../data/mockApprovals';
+
+import { applyDecision } from './useApprovals';
 
 describe('applyDecision (mobile-approvals M0 smoke test)', () => {
   it('approves the targeted request and sets auditLogged, matching portal contract shape', () => {

@@ -1,4 +1,3 @@
-import { useModal } from '@nx-playground/hooks';
 import {
   Dialog,
   DialogContent,

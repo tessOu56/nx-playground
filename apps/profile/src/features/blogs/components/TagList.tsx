@@ -16,7 +16,7 @@ interface TagListProps {
 export const TagList: FC<TagListProps> = ({
   tags,
   compact = false,
-  onTagClick,
+  onTagClick: _onTagClick,
 }) => {
   if (tags.length === 0) return null;
 

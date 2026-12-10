@@ -10,7 +10,7 @@
 export type ExhibitionRegion =
   (typeof ExhibitionRegion)[keyof typeof ExhibitionRegion];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
+ 
 export const ExhibitionRegion = {
   TAIPEI: 'TAIPEI',
   TOKYO: 'TOKYO',

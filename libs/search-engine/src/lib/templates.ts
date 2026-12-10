@@ -26,7 +26,7 @@ export function generateResponse(
   }
 }
 
-function noResultsResponse(query: string, intent: { type: string }): string {
+function noResultsResponse(query: string, _intent: { type: string }): string {
   const suggestions = [
     "Try asking about specific projects (e.g., 'What projects use React?')",
     "Ask about my tech stack (e.g., 'What technologies do you use?')",
@@ -42,7 +42,7 @@ ${suggestions.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 Feel free to ask me anything about my work!`;
 }
 
-function projectResponse(results: SearchResult[], query: string): string {
+function projectResponse(results: SearchResult[], _query: string): string {
   const topResults = results.slice(0, 5);
   
   let response = `I found ${results.length} project${results.length > 1 ? 's' : ''} related to your query:\n\n`;
@@ -63,7 +63,7 @@ function projectResponse(results: SearchResult[], query: string): string {
   return response;
 }
 
-function blogResponse(results: SearchResult[], query: string): string {
+function blogResponse(results: SearchResult[], _query: string): string {
   const topResults = results.slice(0, 5);
   
   let response = `I found ${results.length} blog post${results.length > 1 ? 's' : ''} that might interest you:\n\n`;
@@ -83,7 +83,7 @@ function blogResponse(results: SearchResult[], query: string): string {
   return response;
 }
 
-function techResponse(results: SearchResult[], query: string): string {
+function techResponse(results: SearchResult[], _query: string): string {
   const uniqueTechs = new Set<string>();
   const projectsPerTech = new Map<string, string[]>();
 
@@ -117,7 +117,7 @@ function techResponse(results: SearchResult[], query: string): string {
   return response;
 }
 
-function experienceResponse(results: SearchResult[], query: string): string {
+function experienceResponse(results: SearchResult[], _query: string): string {
   const projects = results.filter(r => r.item.type === 'project').slice(0, 3);
   const blogs = results.filter(r => r.item.type === 'blog').slice(0, 2);
 
@@ -144,7 +144,7 @@ function experienceResponse(results: SearchResult[], query: string): string {
   return response;
 }
 
-function generalResponse(results: SearchResult[], query: string): string {
+function generalResponse(results: SearchResult[], _query: string): string {
   const topResults = results.slice(0, 5);
   
   let response = `Here's what I found:\n\n`;

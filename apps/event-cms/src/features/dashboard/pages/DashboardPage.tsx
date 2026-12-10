@@ -17,7 +17,6 @@ import { useGetStats } from '@nx-playground/api-client';
 import {
   Calendar,
   Users,
-  DollarSign,
   TrendingUp,
   Activity,
   Clock,

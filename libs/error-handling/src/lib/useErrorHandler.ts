@@ -5,8 +5,8 @@
 import { logger } from '@nx-playground/logger';
 import { useCallback, useState } from 'react';
 
-import { AppError, ErrorCode, getErrorCode } from './errors';
 import { getErrorMessage } from './errorMessages';
+import { type AppError, type ErrorCode, getErrorCode } from './errors';
 
 export interface ErrorState {
   error: Error | null;

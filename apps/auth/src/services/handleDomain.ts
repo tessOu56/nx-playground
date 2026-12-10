@@ -21,3 +21,6 @@ export function portalLoginUrl(returnTo?: string): string {
 export function redirectToPortalLogin(returnTo?: string): void {
   window.location.replace(portalLoginUrl(returnTo));
 }
+
+/** @deprecated Use `getPortalAuthUrl`; kept for legacy axios `baseURL` wiring. */
+export const handleDomain = getPortalAuthUrl;

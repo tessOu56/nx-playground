@@ -3,9 +3,10 @@
  */
 
 import type { ReactNode } from 'react';
+
+import { hasPermission, hasAnyPermission, hasRole } from '../core/permissions';
 import type { Permission, UserWithRole } from '../types/permissions';
 import type { Role } from '../types/roles';
-import { hasPermission, hasAnyPermission, hasRole } from '../core/permissions';
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -34,7 +35,7 @@ export function ProtectedRoute({
 
     if (!hasRequiredRoles) {
       onUnauthorized?.();
-      return <>{fallback}</>;
+      return fallback;
     }
   }
 
@@ -46,10 +47,10 @@ export function ProtectedRoute({
 
     if (!hasRequiredPermissions) {
       onUnauthorized?.();
-      return <>{fallback}</>;
+      return fallback;
     }
   }
 
-  return <>{children}</>;
+  return children;
 }
 

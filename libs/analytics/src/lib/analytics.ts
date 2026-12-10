@@ -5,7 +5,6 @@
 import type {
   AnalyticsConfig,
   EventProperties,
-  PageViewProperties,
   UserProperties,
 } from '../types/analytics';
 import { GA4Provider } from '../providers/ga4';

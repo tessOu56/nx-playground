@@ -1,8 +1,9 @@
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
+import { type Reflector } from '@nestjs/core';
+
+import type { IdentityPrincipal } from '../common/auth/identity-roles';
 
 import { RolesGuard } from './roles.guard';
-import type { IdentityPrincipal } from '../common/auth/identity-roles';
 
 describe('RolesGuard', () => {
   const reflector = { getAllAndOverride: jest.fn() };

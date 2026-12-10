@@ -1,4 +1,3 @@
-import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -8,6 +7,8 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js';
+import { Bar } from 'react-chartjs-2';
+
 import type { BarChartProps } from '../types';
 
 ChartJS.register(

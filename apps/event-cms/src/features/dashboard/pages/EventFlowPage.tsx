@@ -16,8 +16,10 @@ export function EventFlowPage() {
   return (
     <>
       <SEO
-        title='活動流程視覺化'
-        description='以節點圖檢視活動從草稿到結案的審核流程'
+        config={{
+          title: '活動流程視覺化',
+          description: '以節點圖檢視活動從草稿到結案的審核流程',
+        }}
       />
       <div className='space-y-6'>
         <div>

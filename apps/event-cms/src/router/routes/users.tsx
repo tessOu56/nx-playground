@@ -1,4 +1,4 @@
-import { Users, UsersPage } from '../../features';
+import { UsersPage } from '../../features';
 import { DashboardLayout } from '../../layouts';
 
 export const usersRoutes = [

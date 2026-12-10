@@ -8,6 +8,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+
 import type { AreaChartProps } from '../types';
 
 export function AreaChart({

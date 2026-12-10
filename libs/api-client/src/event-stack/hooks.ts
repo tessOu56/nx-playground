@@ -11,7 +11,6 @@ import {
   listUsers,
   updateEvent,
 } from './operations';
-
 import type { CreateEventDto } from './types';
 
 export function useListEvents(query?: {

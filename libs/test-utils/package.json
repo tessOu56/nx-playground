@@ -3,5 +3,10 @@
   "version": "0.0.1",
   "type": "module",
   "main": "./index.js",
-  "types": "./index.d.ts"
+  "types": "./index.d.ts",
+  "dependencies": {
+    "@testing-library/react": "^16.1.0",
+    "react": "^19.0.0",
+    "vitest": "^4.1.9"
+  }
 }

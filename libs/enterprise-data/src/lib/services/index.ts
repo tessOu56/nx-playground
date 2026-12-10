@@ -7,7 +7,7 @@ export class UserDataService {
     return [];
   }
 
-  async getUserById(id: string) {
+  async getUserById(_id: string) {
     // Implementation
     return null;
   }
