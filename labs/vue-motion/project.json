@@ -3,7 +3,12 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "labs/vue-motion/src",
   "projectType": "application",
-  "tags": ["type:app", "stack:vue", "legacy", "scope:labs"],
+  "tags": [
+    "legacy",
+    "scope:labs",
+    "stack:vue",
+    "type:app"
+  ],
   "implicitDependencies": [],
   "targets": {
     "serve": {
@@ -15,7 +20,9 @@
     },
     "build": {
       "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/dist/labs/vue-motion"],
+      "outputs": [
+        "{workspaceRoot}/dist/labs/vue-motion"
+      ],
       "options": {
         "command": "vue-cli-service build",
         "cwd": "labs/vue-motion"

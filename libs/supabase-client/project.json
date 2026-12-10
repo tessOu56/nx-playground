@@ -5,12 +5,18 @@
   "projectType": "library",
   "release": {
     "version": {
-      "manifestRootsToUpdate": ["dist/{projectRoot}"],
+      "manifestRootsToUpdate": [
+        "dist/{projectRoot}"
+      ],
       "currentVersionResolver": "git-tag",
       "fallbackCurrentVersionResolver": "disk"
     }
   },
-  "tags": [],
+  "tags": [
+    "scope:shared",
+    "stack:agnostic",
+    "type:data-access"
+  ],
   "targets": {
     "nx-release-publish": {
       "options": {

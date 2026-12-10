@@ -3,7 +3,11 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/animation-data/src",
   "projectType": "library",
-  "tags": [],
+  "tags": [
+    "scope:sandbox",
+    "stack:vue",
+    "type:data-access"
+  ],
   "// targets": "to see all targets run: nx show project animation-data --web",
   "targets": {}
 }

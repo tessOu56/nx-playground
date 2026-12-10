@@ -1,6 +1,8 @@
 {
   "name": "@nx-playground/source",
   "$schema": "node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:tool"],
   "targets": {
     "local-registry": {
       "executor": "@nx/js:verdaccio",

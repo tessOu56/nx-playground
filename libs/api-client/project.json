@@ -3,11 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/api-client/src",
   "projectType": "library",
-  "tags": [],
+  "tags": [
+    "scope:shared",
+    "stack:agnostic",
+    "type:data-access"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/api-client",
         "tsConfig": "libs/api-client/tsconfig.lib.json"
@@ -15,7 +21,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
         "passWithNoTests": true,
         "reportsDirectory": "../../coverage/libs/api-client"
@@ -23,14 +31,20 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
-        "lintFilePatterns": ["libs/api-client/src/**/*.{ts,tsx,js,jsx}"]
+        "lintFilePatterns": [
+          "libs/api-client/src/**/*.{ts,tsx,js,jsx}"
+        ]
       }
     },
     "typecheck": {
       "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/api-client/tsc",
         "main": "libs/api-client/src/index.ts",

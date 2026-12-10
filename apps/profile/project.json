@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/profile/src",
   "projectType": "application",
-  "tags": ["type:app", "platform:react", "tech:showcase"],
+  "tags": ["scope:profile", "stack:react", "type:app"],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",

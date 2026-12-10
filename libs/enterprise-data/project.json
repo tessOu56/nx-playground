@@ -3,7 +3,11 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/enterprise-data/src",
   "projectType": "library",
-  "tags": [],
+  "tags": [
+    "scope:sandbox",
+    "stack:angular",
+    "type:data-access"
+  ],
   "// targets": "to see all targets run: nx show project enterprise-data --web",
   "targets": {}
 }

@@ -3,7 +3,10 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/api-fixtures/src",
   "projectType": "library",
-  "tags": ["type:lib", "scope:event-stack"],
+  "tags": [
+    "scope:event-stack",
+    "type:data-access"
+  ],
   "targets": {
     "test": {
       "executor": "nx:run-commands",

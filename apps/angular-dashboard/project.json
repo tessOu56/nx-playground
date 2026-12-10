@@ -4,16 +4,24 @@
   "projectType": "application",
   "prefix": "app",
   "sourceRoot": "apps/angular-dashboard/src",
-  "tags": ["type:app", "stack:angular", "scope:sandbox"],
+  "tags": [
+    "scope:sandbox",
+    "stack:angular",
+    "type:app"
+  ],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/angular-dashboard",
         "index": "apps/angular-dashboard/src/index.html",
         "browser": "apps/angular-dashboard/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "apps/angular-dashboard/tsconfig.app.json",
         "assets": [
           {
@@ -21,7 +29,9 @@
             "input": "apps/angular-dashboard/public"
           }
         ],
-        "styles": ["apps/angular-dashboard/src/styles.css"],
+        "styles": [
+          "apps/angular-dashboard/src/styles.css"
+        ],
         "scripts": []
       },
       "configurations": {
@@ -81,7 +91,9 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
       "options": {
         "jestConfig": "apps/angular-dashboard/jest.config.ts",
         "passWithNoTests": true
@@ -90,7 +102,9 @@
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["apps/angular-dashboard/src/**/*.ts"]
+        "lintFilePatterns": [
+          "apps/angular-dashboard/src/**/*.ts"
+        ]
       }
     },
     "e2e": {

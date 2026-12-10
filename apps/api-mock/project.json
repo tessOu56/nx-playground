@@ -3,7 +3,10 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/api-mock/src",
   "projectType": "application",
-  "tags": ["type:app", "scope:event-stack"],
+  "tags": [
+    "scope:api",
+    "type:app"
+  ],
   "targets": {
     "serve": {
       "executor": "nx:run-commands",

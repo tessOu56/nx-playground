@@ -3,11 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/event-cms/src",
   "projectType": "application",
-  "tags": [],
+  "tags": [
+    "scope:cms",
+    "stack:react",
+    "type:app"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/event-cms",
@@ -62,7 +68,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
         "passWithNoTests": true,
         "reportsDirectory": "../../coverage/apps/event-cms"
@@ -70,14 +78,20 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
-        "lintFilePatterns": ["apps/event-cms/src/**/*.{ts,tsx,js,jsx}"]
+        "lintFilePatterns": [
+          "apps/event-cms/src/**/*.{ts,tsx,js,jsx}"
+        ]
       }
     },
     "typecheck": {
       "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/event-cms/tsc",
         "main": "apps/event-cms/src/main.tsx",

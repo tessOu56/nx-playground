@@ -3,7 +3,11 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/mobile-approvals/src",
   "projectType": "application",
-  "tags": ["type:app", "platform:expo", "tech:mobile-m0"],
+  "tags": [
+    "scope:mobile",
+    "stack:react",
+    "type:app"
+  ],
   "targets": {
     "start": {
       "executor": "nx:run-commands",

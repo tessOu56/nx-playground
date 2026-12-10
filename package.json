@@ -1,5 +1,5 @@
 {
-  "name": "@nx-playground/source",
+  "name": "nx-playground",
   "version": "0.0.0",
   "license": "MIT",
   "packageManager": "pnpm@11.28.8",

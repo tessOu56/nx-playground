@@ -6,7 +6,9 @@
   "targets": {
     "build": {
       "executor": "nx:run-commands",
-      "outputs": ["{projectRoot}/.next"],
+      "outputs": [
+        "{projectRoot}/.next"
+      ],
       "options": {
         "command": "pnpm exec next build --webpack",
         "cwd": "apps/event-portal"
@@ -18,7 +20,9 @@
         },
         {
           "target": "prisma-generate",
-          "projects": ["@nx-playground/api-server"]
+          "projects": [
+            "@nx-playground/api-server"
+          ]
         }
       ]
     },
@@ -73,7 +77,9 @@
       "dependsOn": [
         {
           "target": "prisma-generate",
-          "projects": ["@nx-playground/api-server"]
+          "projects": [
+            "@nx-playground/api-server"
+          ]
         }
       ]
     },
@@ -84,5 +90,9 @@
       }
     }
   },
-  "tags": []
+  "tags": [
+    "scope:portal",
+    "stack:nextjs",
+    "type:app"
+  ]
 }
