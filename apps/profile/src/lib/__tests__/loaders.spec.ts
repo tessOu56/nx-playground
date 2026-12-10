@@ -179,7 +179,7 @@ This is a test application specification.`;
 
       expect(result).toBeDefined();
       expect(result?.id).toBe('test-app');
-      expect(result?.content).toContain('Test App Spec');
+      expect(result?.specContent).toContain('Test App Spec');
     });
 
     it('should return null for missing spec', async () => {
@@ -209,7 +209,7 @@ This is a test library specification.`;
 
       expect(result).toBeDefined();
       expect(result?.id).toBe('test-lib');
-      expect(result?.content).toContain('Test Library Spec');
+      expect(result?.specContent).toContain('Test Library Spec');
     });
   });
 
@@ -232,7 +232,7 @@ Test specification.`;
         expect.arrayContaining([
           expect.objectContaining({
             id: expect.any(String),
-            content: expect.any(String),
+            specContent: expect.any(String),
           }),
         ])
       );
@@ -258,7 +258,7 @@ Test specification.`;
         expect.arrayContaining([
           expect.objectContaining({
             id: expect.any(String),
-            content: expect.any(String),
+            specContent: expect.any(String),
           }),
         ])
       );

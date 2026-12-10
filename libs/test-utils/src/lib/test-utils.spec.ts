@@ -3,7 +3,8 @@ import { createMockUser, createMockUsers } from '../mocks/user';
 import { createMockEvent } from '../mocks/event';
 import { createMockBlog } from '../mocks/blog';
 import { createMockProject } from '../mocks/project';
-import { randomId, wait } from '../utils/test-utils';
+import { wait } from '../helpers/wait';
+import { randomId } from '../utils/test-utils';
 
 describe('test-utils', () => {
   describe('Mock Generators', () => {

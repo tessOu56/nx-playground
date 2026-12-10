@@ -27,9 +27,6 @@ const SearchPage = lazy(() =>
 const AppDetailPage = lazy(() =>
   import('./features/projects').then(m => ({ default: m.AppDetailPage }))
 );
-const LibDetailPage = lazy(() =>
-  import('./features/projects').then(m => ({ default: m.LibDetailPage }))
-);
 const NotFoundPage = lazy(() =>
   import('./features/404').then(m => ({ default: m.NotFoundPage }))
 );

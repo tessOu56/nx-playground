@@ -3,8 +3,9 @@
  */
 
 import type { ReactNode } from 'react';
-import type { Permission, UserWithRole } from '../types/permissions';
+
 import { hasPermission } from '../core/permissions';
+import type { Permission, UserWithRole } from '../types/permissions';
 
 interface PermissionGuardProps {
   children: ReactNode;
@@ -30,9 +31,9 @@ export function PermissionGuard({
   fallback = null,
 }: PermissionGuardProps) {
   if (!hasPermission(user, permission)) {
-    return <>{fallback}</>;
+    return fallback;
   }
 
-  return <>{children}</>;
+  return children;
 }
 

@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { ProjectCard } from '../../../components/ProjectCard';
@@ -7,7 +7,6 @@ import { ts } from '../../../lib/i18n/helpers';
 import type { SupportedLocale } from '../../../lib/i18n/LocaleRouter';
 import { useLocalizedNavigation } from '../../../lib/i18n/useLocalizedNavigation';
 import { useProjectsStore } from '../../../stores/useProjectsStore';
-import type { LibData } from '../../../types/projectData';
 import { useProjectsTranslation } from '../hooks/useProjectsTranslation';
 import '../i18n';
 

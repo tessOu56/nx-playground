@@ -1,4 +1,4 @@
-import { Reflector } from '@nestjs/core';
+import { type Reflector } from '@nestjs/core';
 
 import { PermissionsGuard } from './permissions.guard';
 

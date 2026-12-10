@@ -1,12 +1,10 @@
 import { eventStackRequest, toQuery } from './http';
-
 import type {
   CreateEventDto,
   EventListResponse,
   EventStackEvent,
   ExhibitionRegion,
   EventStackStats,
-  EventStackUser,
   UserListResponse,
 } from './types';
 

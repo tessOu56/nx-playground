@@ -10,7 +10,7 @@
 export type CreateEventDtoStatus =
   (typeof CreateEventDtoStatus)[keyof typeof CreateEventDtoStatus];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
+ 
 export const CreateEventDtoStatus = {
   draft: 'draft',
   published: 'published',

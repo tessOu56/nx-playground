@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { AccessRequestApproval, ApprovalStatus, initialApprovals } from '../data/mockApprovals';
+
+import { type AccessRequestApproval, type ApprovalStatus, initialApprovals } from '../data/mockApprovals';
 
 export type Decision = 'approved' | 'denied';
 

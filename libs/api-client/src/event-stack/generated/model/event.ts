@@ -6,8 +6,8 @@
 
  * OpenAPI spec version: 1.0.0
  */
-import type { EventStatus } from './eventStatus';
 import type { EventData } from './eventData';
+import type { EventStatus } from './eventStatus';
 import type { ExhibitionRegion } from './exhibitionRegion';
 
 export interface Event {

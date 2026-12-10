@@ -3,6 +3,7 @@
  * 從 specs/ 目錄讀取產品規格文件
  */
 
+import { logger } from '@nx-playground/logger';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';

@@ -14,7 +14,7 @@ interface AllTheProvidersProps {
  * Customize this based on your app's providers
  */
 function AllTheProviders({ children }: AllTheProvidersProps) {
-  return <>{children}</>;
+  return children;
 }
 
 /**

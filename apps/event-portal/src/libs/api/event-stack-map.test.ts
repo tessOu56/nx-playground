@@ -54,30 +54,37 @@ describe('event-stack catalog map', () => {
   });
 
   it('labels completed and sale-ended events', () => {
+    const catalogNow = new Date('2026-08-15T12:00:00.000Z');
     assert.equal(
-      eventDisplayKind({
-        id: 'past',
-        title: 'past',
-        startDate: '2026-07-12T13:00:00.000Z',
-        endDate: '2026-07-12T17:00:00.000Z',
-        status: 'published',
-        createdAt: '2026-08-20T00:00:00.000Z',
-        updatedAt: '2026-08-20T00:00:00.000Z',
-      }),
+      eventDisplayKind(
+        {
+          id: 'past',
+          title: 'past',
+          startDate: '2026-07-12T13:00:00.000Z',
+          endDate: '2026-07-12T17:00:00.000Z',
+          status: 'published',
+          createdAt: '2026-08-20T00:00:00.000Z',
+          updatedAt: '2026-08-20T00:00:00.000Z',
+        },
+        catalogNow
+      ),
       'completed'
     );
     assert.equal(eventDisplayLabel('completed'), '已舉辦');
     assert.equal(
-      eventDisplayKind({
-        id: 'closed',
-        title: 'closed',
-        startDate: '2026-12-01T09:00:00.000Z',
-        endDate: '2026-12-01T16:00:00.000Z',
-        status: 'published',
-        createdAt: '2026-08-20T00:00:00.000Z',
-        updatedAt: '2026-08-20T00:00:00.000Z',
-        data: { saleEnd: '2026-08-01T16:00:00.000Z' },
-      }),
+      eventDisplayKind(
+        {
+          id: 'closed',
+          title: 'closed',
+          startDate: '2026-12-01T09:00:00.000Z',
+          endDate: '2026-12-01T16:00:00.000Z',
+          status: 'published',
+          createdAt: '2026-08-20T00:00:00.000Z',
+          updatedAt: '2026-08-20T00:00:00.000Z',
+          data: { saleEnd: '2026-08-01T16:00:00.000Z' },
+        },
+        catalogNow
+      ),
       'sale_ended'
     );
     assert.equal(eventDisplayLabel('cancelled'), '已下架');

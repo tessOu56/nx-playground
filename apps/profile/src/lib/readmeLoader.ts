@@ -3,6 +3,7 @@
  * 從各專案的 README.md 和 README.zh-TW.md 讀取技術文檔
  */
 
+import { logger } from '@nx-playground/logger';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';

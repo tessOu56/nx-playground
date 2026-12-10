@@ -142,7 +142,7 @@ export async function loadBlogMetadata(
   const blog = await loadBlog(slug, locale);
   if (!blog) return null;
 
-  const { content, ...metadata } = blog;
+  const { content: _content, ...metadata } = blog;
   return metadata;
 }
 
@@ -153,7 +153,7 @@ export async function loadAllBlogMetadata(
   locale: SupportedLocale = 'en'
 ): Promise<BlogMetadata[]> {
   const blogs = await loadAllBlogs(locale);
-  return blogs.map(({ content, ...metadata }) => metadata);
+  return blogs.map(({ content: _content, ...metadata }) => metadata);
 }
 
 /**

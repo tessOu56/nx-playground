@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 
-import { IdentityModule } from './identity.module';
 import { PrismaModule } from './common/prisma/prisma.module';
 import { HealthModule } from './health/health.module';
+import { IdentityModule } from './identity.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { EventsModule } from './modules/events/events.module';
 import { StatsModule } from './modules/stats/stats.module';

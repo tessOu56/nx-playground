@@ -31,7 +31,6 @@ export const SearchPage: FC = () => {
     addMessage,
     createNewSession,
     getCurrentSession,
-    clearCurrentSession,
   } = useSearchStore();
 
   const [isLoading, setIsLoading] = useState(false);

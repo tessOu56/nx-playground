@@ -1,7 +1,7 @@
 const POSTGRES_SCHEME = /^postgres(ql)?:\/\//i;
 
 export function assertPostgresUrl(url: string | undefined): string {
-  if (!url || !url.trim()) {
+  if (!url?.trim()) {
     throw new Error(
       'DATABASE_URL is required. Use the existing Neon event-stack URL or local docker postgres (make db-up). SQLite is not the product path.',
     );

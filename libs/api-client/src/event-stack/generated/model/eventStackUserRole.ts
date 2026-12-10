@@ -10,7 +10,7 @@
 export type EventStackUserRole =
   (typeof EventStackUserRole)[keyof typeof EventStackUserRole];
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
+ 
 export const EventStackUserRole = {
   admin: 'admin',
   organizer: 'organizer',

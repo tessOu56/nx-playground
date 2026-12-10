@@ -18,7 +18,7 @@ interface ProjectCardProps {
 
 export const ProjectCard: FC<ProjectCardProps> = ({
   project,
-  type,
+  type: _type,
   onClick,
 }) => {
   const handleKeyDown = (e: React.KeyboardEvent) => {

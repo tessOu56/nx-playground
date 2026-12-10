@@ -18,7 +18,7 @@ function memoryRepo(): EventStackRepo {
 
 let cached: EventStackRepo | undefined;
 
-function useMemoryStore(): boolean {
+function shouldUseMemoryStore(): boolean {
   const explicit = process.env.EVENT_STACK_STORE?.trim().toLowerCase();
   if (explicit === 'memory' || explicit === '1' || explicit === 'true') {
     return true;
@@ -39,7 +39,7 @@ function useMemoryStore(): boolean {
 
 export function getEventStackRepo(): EventStackRepo {
   if (cached) return cached;
-  cached = useMemoryStore()
+  cached = shouldUseMemoryStore()
     ? memoryRepo()
     : createNeonStore(process.env.DATABASE_URL!);
   return cached;

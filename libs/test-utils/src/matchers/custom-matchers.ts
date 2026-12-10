@@ -2,8 +2,6 @@
  * Custom Vitest matchers
  */
 
-import { expect } from 'vitest';
-
 /**
  * Custom matcher: toHaveBeenCalledWithContext
  * Check if logger was called with specific context

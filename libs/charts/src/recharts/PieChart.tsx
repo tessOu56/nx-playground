@@ -6,6 +6,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+
 import type { PieChartProps } from '../types';
 
 const DEFAULT_COLORS = [

@@ -3,8 +3,7 @@
  */
 
 import { useMemo, useCallback } from 'react';
-import type { Permission, UserWithRole } from '../types/permissions';
-import type { Role } from '../types/roles';
+
 import {
   hasPermission,
   hasAnyPermission,
@@ -13,6 +12,8 @@ import {
   hasAnyRole,
   hasAllRoles,
 } from '../core/permissions';
+import type { Permission, UserWithRole } from '../types/permissions';
+import type { Role } from '../types/roles';
 
 export function usePermissions(user: UserWithRole | null) {
   const can = useCallback(

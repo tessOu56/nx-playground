@@ -1,4 +1,4 @@
-import type { SearchableItem, SearchIndex } from './types';
+import type { SearchIndex } from './types';
 
 /**
  * Build search index from raw data
