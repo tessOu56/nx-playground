@@ -68,7 +68,7 @@ flowchart LR
 | `type:*` | `type:app`, `type:ui`, `type:data-access`, `type:util`, `type:tool` | 依賴只能 **向下**（app → ui/data-access/util 等） |
 | `scope:*` | `scope:shared`, `scope:portal`, `scope:cms`, `scope:api`, `scope:event-stack`, `scope:mfe`, `scope:sandbox`, … | 產品域隔離；各 app 可讀 `scope:shared`（與必要時的 `scope:event-stack`），不可跨域互偷 |
 
-約束定義在 [`eslint.boundaries.mjs`](../../eslint.boundaries.mjs)，根 [`eslint.config.mjs`](../../eslint.config.mjs) 與 sandbox MFE 子專案共用。`tsconfig.base.json` 的 path alias 指向 **library 原始碼**（非 `dist/`），讓 `@nx/enforce-module-boundaries` 能正確解析目標專案。
+約束定義在 [`eslint.boundaries.mjs`](../../eslint.boundaries.mjs)，根 [`eslint.config.mjs`](../../eslint.config.mjs) 與 sandbox MFE 子專案共用。`tsconfig.base.json` 的 path alias 指向 **library 原始碼**（非 `dist/`），讓 `@nx/enforce-module-boundaries` 能對應到正確的 Nx 專案（避免誤判 workspace root）。少數 buildable lib（例如 `ui-components`）在 `tsconfig.lib.json` 內覆寫為已建置的 `dist/` 型別，以滿足 `rootDir`／dts 產物約束。根 `package.json` 名稱為 `nx-playground`（非 `@nx-playground/*`），以免與 workspace 套件 scope 衝突。
 
 ```mermaid
 flowchart TB
