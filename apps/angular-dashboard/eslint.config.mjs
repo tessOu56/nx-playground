@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import { moduleBoundariesRule } from '../../eslint.boundaries.mjs';
 
 /** Lint for imported sandbox source — boundaries only; do not rewrite satellite style. */
 export default [
@@ -10,19 +11,7 @@ export default [
   {
     files: ['**/*.ts'],
     rules: {
-      '@nx/enforce-module-boundaries': [
-        'error',
-        {
-          enforceBuildableLibDependency: true,
-          allow: [],
-          depConstraints: [
-            {
-              sourceTag: '*',
-              onlyDependOnLibsWithTags: ['*'],
-            },
-          ],
-        },
-      ],
+      '@nx/enforce-module-boundaries': moduleBoundariesRule,
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',

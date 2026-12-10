@@ -59,6 +59,55 @@ flowchart LR
 - **契約**：TypeSpec → OpenAPI（見 [docs/CONTRACT-PIPELINE.md](../CONTRACT-PIPELINE.md)）。
 - **Design system**：consume `explore-design-sdk`；`libs/design-system` 為其中一個 adapter。
 
+## Nx 模組邊界（tags + layers）
+
+每個 Nx 專案在 `project.json` 帶 **兩個維度** 的 tag（另可選 `stack:*`、`mf:*` 等輔助標籤，不參與 ESLint 約束）：
+
+| 維度 | 範例 | 用途 |
+|------|------|------|
+| `type:*` | `type:app`, `type:ui`, `type:data-access`, `type:util`, `type:tool` | 依賴只能 **向下**（app → ui/data-access/util 等） |
+| `scope:*` | `scope:shared`, `scope:portal`, `scope:cms`, `scope:api`, `scope:event-stack`, `scope:mfe`, `scope:sandbox`, … | 產品域隔離；各 app 可讀 `scope:shared`（與必要時的 `scope:event-stack`），不可跨域互偷 |
+
+約束定義在 [`eslint.boundaries.mjs`](../../eslint.boundaries.mjs)，根 [`eslint.config.mjs`](../../eslint.config.mjs) 與 sandbox MFE 子專案共用。`tsconfig.base.json` 的 path alias 指向 **library 原始碼**（非 `dist/`），讓 `@nx/enforce-module-boundaries` 能正確解析目標專案。
+
+```mermaid
+flowchart TB
+  subgraph apps [type:app]
+    Portal["scope:portal — event-portal"]
+    CMS["scope:cms — event-cms"]
+    API["scope:api — api-server / api-mock"]
+    MFE["scope:mfe — mfe-host / mfe-ui"]
+  end
+  subgraph libs [libraries]
+    DA["type:data-access — api-client, auth-client, api-fixtures, …"]
+    UI["type:ui — design-system, ui-components, charts"]
+    U["type:util — i18n, logger, validation, …"]
+  end
+  Portal --> DA
+  Portal --> UI
+  Portal --> U
+  CMS --> DA
+  CMS --> UI
+  CMS --> U
+  API --> DA
+  API --> U
+  MFE --> UI
+  MFE --> U
+  UI --> U
+  UI --> DA
+  DA --> U
+```
+
+查專案：`nx show projects --projects='tag:scope:cms'` · `nx graph --projects='tag:type:data-access'`
+
+### Module Federation（`mfe-host` / `mfe-ui`）
+
+Nx 標籤：`scope:mfe`，host 以執行期載入 remote（`mfe-ui`）；CI 仍將兩者視為獨立 app。取捨摘要：
+
+- **Shared deps**：host 與 remote 應對齊 React 等大依賴的版本，並在 federation `shared` 設定 singleton，否則易出現雙實例或 hook 錯誤。
+- **Version skew**：remote 可獨立部署時，契約（exposed modules / props）必須向後相容；否則 host 升級會打壛舊 remote。
+- **何時值得**：團隊邊界、獨立發布節奏、或逐步遷移巨型前端；代價是執行期載入、除錯與 CI 矩陣變複雜。事件主線（portal / cms）目前 **不走 MF**；sandbox 僅示範對照 [micro_frontends](https://github.com/tessOu56/micro_frontends)。
+
 ## 邊界與不變式（Boundaries）
 
 - `api-mock`（:3011）是 CI / Nest-off 對照，**非金流路徑**；產品路徑一律 Nest（:3001）。

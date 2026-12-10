@@ -3,11 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/LIB_NAME/src",
   "projectType": "library",
-  "tags": [],
+  "tags": [
+    "scope:template",
+    "stack:agnostic",
+    "type:util"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/LIB_NAME",
         "tsConfig": "libs/LIB_NAME/tsconfig.lib.json"
@@ -21,7 +27,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
         "passWithNoTests": true,
         "reportsDirectory": "../../coverage/libs/LIB_NAME"
@@ -29,14 +37,20 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
-        "lintFilePatterns": ["libs/LIB_NAME/src/**/*.{ts,tsx,js,jsx,css}"]
+        "lintFilePatterns": [
+          "libs/LIB_NAME/src/**/*.{ts,tsx,js,jsx,css}"
+        ]
       }
     },
     "typecheck": {
       "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/LIB_NAME/tsc",
         "main": "libs/LIB_NAME/src/index.ts",

@@ -3,7 +3,11 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/error-handling/src",
   "projectType": "library",
-  "tags": ["type:lib", "stack:react", "scope:primary", "category:utils"],
+  "tags": [
+    "scope:shared",
+    "stack:react",
+    "type:ui"
+  ],
   "targets": {
     "nx-release-publish": {
       "options": {
@@ -13,7 +17,9 @@
   },
   "release": {
     "version": {
-      "manifestRootsToUpdate": ["dist/{projectRoot}"],
+      "manifestRootsToUpdate": [
+        "dist/{projectRoot}"
+      ],
       "currentVersionResolver": "git-tag",
       "fallbackCurrentVersionResolver": "disk"
     }

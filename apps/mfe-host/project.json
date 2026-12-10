@@ -3,12 +3,21 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/mfe-host/src",
   "projectType": "application",
-  "tags": ["type:app", "stack:react", "scope:sandbox", "mf:host"],
-  "implicitDependencies": ["mfe-ui"],
+  "tags": [
+    "mf:host",
+    "scope:mfe",
+    "stack:react",
+    "type:app"
+  ],
+  "implicitDependencies": [
+    "mfe-ui"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/webpack:webpack",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "compiler": "babel",
@@ -18,7 +27,9 @@
         "main": "apps/mfe-host/src/main.js",
         "tsConfig": "apps/mfe-host/tsconfig.app.json",
         "assets": [],
-        "styles": ["apps/mfe-host/src/styles.css"],
+        "styles": [
+          "apps/mfe-host/src/styles.css"
+        ],
         "scripts": [],
         "webpackConfig": "apps/mfe-host/webpack.config.js"
       },
@@ -48,7 +59,9 @@
         "buildTarget": "mfe-host:build",
         "port": 5173,
         "hmr": true,
-        "devRemotes": ["mfe-ui"]
+        "devRemotes": [
+          "mfe-ui"
+        ]
       },
       "configurations": {
         "development": {
@@ -62,7 +75,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{workspaceRoot}/coverage/apps/mfe-host"],
+      "outputs": [
+        "{workspaceRoot}/coverage/apps/mfe-host"
+      ],
       "options": {
         "config": "apps/mfe-host/vite.config.js",
         "passWithNoTests": true,
@@ -72,7 +87,9 @@
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["apps/mfe-host/src/**/*.{js,jsx}"]
+        "lintFilePatterns": [
+          "apps/mfe-host/src/**/*.{js,jsx}"
+        ]
       }
     }
   }

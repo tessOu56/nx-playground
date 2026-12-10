@@ -3,11 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/vue-motion/src",
   "projectType": "application",
-  "tags": ["type:app", "stack:vue", "scope:sandbox"],
+  "tags": [
+    "scope:sandbox",
+    "stack:vue",
+    "type:app"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/vue-motion",
@@ -48,7 +54,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{workspaceRoot}/coverage/apps/vue-motion"],
+      "outputs": [
+        "{workspaceRoot}/coverage/apps/vue-motion"
+      ],
       "options": {
         "config": "apps/vue-motion/vite.config.js",
         "passWithNoTests": true,
@@ -58,7 +66,9 @@
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["apps/vue-motion/src/**/*.{js,mjs}"]
+        "lintFilePatterns": [
+          "apps/vue-motion/src/**/*.{js,mjs}"
+        ]
       }
     }
   }

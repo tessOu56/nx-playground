@@ -3,11 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/APP_NAME/src",
   "projectType": "application",
-  "tags": [],
+  "tags": [
+    "scope:template",
+    "stack:react",
+    "type:app"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/APP_NAME",
@@ -63,7 +69,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
         "passWithNoTests": true,
         "reportsDirectory": "../../coverage/apps/APP_NAME"
@@ -71,14 +79,20 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
-        "lintFilePatterns": ["apps/APP_NAME/src/**/*.{ts,tsx,js,jsx}"]
+        "lintFilePatterns": [
+          "apps/APP_NAME/src/**/*.{ts,tsx,js,jsx}"
+        ]
       }
     },
     "typecheck": {
       "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/APP_NAME/tsc",
         "main": "apps/APP_NAME/src/main.tsx",

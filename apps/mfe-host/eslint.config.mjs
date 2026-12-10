@@ -1,4 +1,5 @@
 import nx from "@nx/eslint-plugin"
+import { moduleBoundariesRule } from "../../eslint.boundaries.mjs"
 
 /** Lint for sandbox MFE source — boundaries only. */
 export default [
@@ -10,19 +11,7 @@ export default [
   {
     files: ["**/*.js", "**/*.jsx", "**/*.mjs"],
     rules: {
-      "@nx/enforce-module-boundaries": [
-        "error",
-        {
-          enforceBuildableLibDependency: true,
-          allow: [],
-          depConstraints: [
-            {
-              sourceTag: "*",
-              onlyDependOnLibsWithTags: ["*"],
-            },
-          ],
-        },
-      ],
+      "@nx/enforce-module-boundaries": moduleBoundariesRule,
     },
   },
 ]

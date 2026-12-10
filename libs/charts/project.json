@@ -3,11 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/charts/src",
   "projectType": "library",
-  "tags": ["type:lib", "scope:shared"],
+  "tags": [
+    "scope:shared",
+    "stack:react",
+    "type:ui"
+  ],
   "targets": {
     "build": {
       "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/charts",
         "tsConfig": "libs/charts/tsconfig.lib.json"
@@ -21,7 +27,9 @@
     },
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
         "passWithNoTests": true,
         "reportsDirectory": "../../coverage/libs/charts"
@@ -29,14 +37,20 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
-        "lintFilePatterns": ["libs/charts/src/**/*.{ts,tsx,js,jsx}"]
+        "lintFilePatterns": [
+          "libs/charts/src/**/*.{ts,tsx,js,jsx}"
+        ]
       }
     },
     "typecheck": {
       "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/charts/tsc",
         "main": "libs/charts/src/index.ts",
