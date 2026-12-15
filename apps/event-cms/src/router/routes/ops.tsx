@@ -1,4 +1,4 @@
-import { OpsPage } from '../../features';
+import { MarketAnalysisPage, OpsPage } from '../../features';
 import { DashboardLayout } from '../../layouts';
 
 export const opsRoutes = [
@@ -9,6 +9,10 @@ export const opsRoutes = [
       {
         index: true,
         element: <OpsPage />,
+      },
+      {
+        path: 'market',
+        element: <MarketAnalysisPage />,
       },
     ],
   },

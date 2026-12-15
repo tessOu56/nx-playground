@@ -8,3 +8,4 @@ export { opsRoutes } from './ops';
 export { settingsRoutes } from './settings';
 export { demoRoutes } from './demo';
 export { systemRoutes } from './system';
+export { guideRoutes } from './guide';

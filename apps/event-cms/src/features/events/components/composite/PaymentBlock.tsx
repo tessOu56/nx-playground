@@ -26,8 +26,6 @@ export function PaymentBlock() {
   const {
     setEditingPaymentType,
     setEditingDescriptionType,
-    setOpenPreferAccount,
-    openPreferAccount,
     setHasError,
   } = usePreviewStore();
   const editingPaymentType = usePreviewStore(state => state.editingPaymentType);
@@ -35,7 +33,6 @@ export function PaymentBlock() {
   const editingDescriptionType = usePreviewStore(
     state => state.editingDescriptionType
   );
-  const preferPayment = usePreviewStore(state => state.preferPayment);
   const [allFreeTicket, setAllFreeTicket] = useState(true);
 
   useEffect(() => {
@@ -121,16 +118,14 @@ export function PaymentBlock() {
 
   if (allFreeTicket) return;
   return (
-    <div
-      className='flex flex-col w-full h-fit'
-      onClick={() => {
-        setOpenPreferAccount(false);
-      }}
-    >
+    <div className='flex flex-col w-full h-fit'>
       <div className='flex flex-row justify-between py-4'>
         <div className='flex flex-col gap-2'>
           <Text variant='title'>設定付款方式</Text>
           <Text variant='content'>選擇您希望如何收取活動費用</Text>
+          <Text variant='note'>
+            沙盒：常用帳戶與真實收款已關閉；請在 event-portal 使用 mock 結帳驗證付費流程。
+          </Text>
         </div>
       </div>
       <div className='flex flex-col gap-4'>
@@ -186,24 +181,6 @@ export function PaymentBlock() {
                         <Text variant='content' className='w-full text-start '>
                           收款帳戶
                         </Text>
-                        {/* 常用帳戶 */}
-                        {preferPayment.length > 0 && (
-                          <Button
-                            variant='primary'
-                            type='button'
-                            className=' px-2 py-3 gap-1 rounded-md'
-                            onClick={e => {
-                              e.stopPropagation();
-                              const isOpen = !openPreferAccount;
-                              setOpenPreferAccount(isOpen);
-                            }}
-                          >
-                            <span className='w-5 h-5 rounded-full bg-gray-200 inline-block' />
-                            <Text variant='content' color='white' className=''>
-                              常用帳戶
-                            </Text>
-                          </Button>
-                        )}
                       </div>
                       <div className='flex flex-col items-center justify-center rounded-xl p-4 gap-6 w-full'>
                         {/* bankName & branchName */}
@@ -343,30 +320,12 @@ export function PaymentBlock() {
                           className='px-2 py-3 gap-1 rounded-md'
                           onClick={e => {
                             e.stopPropagation();
-                            setOpenPreferAccount(false);
                             paymentInfoAction('bank', 'edit');
                           }}
                         >
                           <span className='w-5 h-5 rounded-full bg-gray-200 inline-block' />
                           <Text variant='content' color='white'>
                             編輯
-                          </Text>
-                        </Button>
-                        {/* 常用帳戶 */}
-                        <Button
-                          variant='primary'
-                          type='button'
-                          className=' px-2 py-3 gap-1 rounded-md'
-                          onClick={e => {
-                            e.stopPropagation();
-                            setEditingPaymentType('null');
-                            const isOpen = !openPreferAccount;
-                            setOpenPreferAccount(isOpen);
-                          }}
-                        >
-                          <span className='w-5 h-5 rounded-full bg-gray-200 inline-block' />
-                          <Text variant='content' color='white'>
-                            常用帳戶
                           </Text>
                         </Button>
                       </div>

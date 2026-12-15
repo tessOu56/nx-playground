@@ -15,3 +15,4 @@ export { I18nDemo } from './I18nDemo';
 export { SEO } from './SEO';
 export { ThemeSwitcher } from './ThemeSwitcher';
 export { TopBar } from './TopBar';
+export { SandboxBanner } from './SandboxBanner';

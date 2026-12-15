@@ -9,6 +9,7 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 | Piece | URL | Role |
 | --- | --- | --- |
 | Event portal | https://nx-event-portal.vercel.app/zh-TW/events | C-end labelled demo |
+| Event CMS (optional) | https://nx-event-cms.vercel.app | Organizer sandbox (static Vite; BFF needs separate wiring) |
 | Hobby api-mock | https://nx-event-stack-api.vercel.app/api | Memory catalog + mock pay / tickets |
 | Nest API (STOP-015 Render) | set after Blueprint apply (`nx-event-stack-nest`) | Interview / funds path (not the public URL) |
 
@@ -32,6 +33,7 @@ ADMIN_API_TOKEN=<local server-only token for cron/collector only>
 | Project | Root | Role |
 | --- | --- | --- |
 | `nx-event-portal` | monorepo (`vercel.event-portal.json`) | Public Next |
+| `nx-event-cms` | monorepo (`vercel.event-cms.json`) | Organizer CMS static build (`apps/event-cms/dist`) |
 | `nx-event-stack-api` | `apps/api-mock` | Mock only |
 | `nx-event-stack-nest` | repo `render.yaml` | Nest + Prisma + Neon `DATABASE_URL` |
 

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 
 import { OrganizerGate } from '../auth/OrganizerGate';
-import { Sidebar } from '../components';
+import { SandboxBanner, Sidebar } from '../components';
 
 export const DashboardLayout: React.FC = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -37,6 +37,7 @@ export const DashboardLayout: React.FC = () => {
 
       {/* Main Content */}
       <div className='flex-1 flex flex-col overflow-hidden'>
+        <SandboxBanner />
         {/* Mobile Menu Button */}
         <div className='md:hidden fixed top-4 left-4 z-50'>
           <Button

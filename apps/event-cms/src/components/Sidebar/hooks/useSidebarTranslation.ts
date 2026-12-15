@@ -8,6 +8,8 @@ export const useSidebarTranslation = createFeatureTranslation('sidebar', [
   'sidebar.navigation.users',
   'sidebar.navigation.forms',
   'sidebar.navigation.ops',
+  'sidebar.navigation.market',
+  'sidebar.navigation.guide',
   'sidebar.navigation.components',
   'sidebar.navigation.settings',
 ]);
