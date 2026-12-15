@@ -60,12 +60,36 @@ export function match(
   pathname: string
 ): { name: string; params: Record<string, string> } | null {
   const eventsId = pathname.match(/^\/api\/events\/([^/]+)$/);
+  const ordersConfirm = pathname.match(/^\/api\/orders\/([^/]+)\/confirm$/);
+  const ordersTickets = pathname.match(/^\/api\/orders\/([^/]+)\/tickets$/);
+  const ticketsCheckIn = pathname.match(/^\/api\/tickets\/([^/]+)\/check-in$/);
+  const ticketsVerify = pathname.match(/^\/api\/tickets\/([^/]+)\/verify$/);
+  const ticketsId = pathname.match(/^\/api\/tickets\/([^/]+)$/);
+  const ordersId = pathname.match(/^\/api\/orders\/([^/]+)$/);
 
   if (method === 'GET' && pathname === '/api/events') return { name: 'listEvents', params: {} };
   if (method === 'POST' && pathname === '/api/events') return { name: 'createEvent', params: {} };
   if (eventsId && method === 'GET') return { name: 'getEvent', params: { id: eventsId[1] } };
   if (eventsId && method === 'PUT') return { name: 'updateEvent', params: { id: eventsId[1] } };
   if (eventsId && method === 'DELETE') return { name: 'deleteEvent', params: { id: eventsId[1] } };
+  if (method === 'GET' && pathname === '/api/orders') return { name: 'listOrders', params: {} };
+  if (method === 'POST' && pathname === '/api/orders') return { name: 'createOrder', params: {} };
+  if (ordersConfirm && method === 'POST') {
+    return { name: 'confirmOrder', params: { id: ordersConfirm[1] } };
+  }
+  if (ordersTickets && method === 'GET') {
+    return { name: 'listOrderTickets', params: { id: ordersTickets[1] } };
+  }
+  if (ticketsCheckIn && method === 'POST') {
+    return { name: 'checkInTicket', params: { id: ticketsCheckIn[1] } };
+  }
+  if (ticketsVerify && method === 'GET') {
+    return { name: 'verifyTicket', params: { id: ticketsVerify[1] } };
+  }
+  if (ticketsId && method === 'GET') {
+    return { name: 'getTicket', params: { id: ticketsId[1] } };
+  }
+  if (ordersId && method === 'GET') return { name: 'getOrder', params: { id: ordersId[1] } };
   if (method === 'GET' && (pathname === '/' || pathname === '/api/health')) {
     return { name: 'health', params: {} };
   }
@@ -144,6 +168,7 @@ export async function handleEventStackHttp(
             typeof body.maxAttendees === 'number' ? body.maxAttendees : undefined,
           status: body.status as string | undefined,
           formId: body.formId as string | undefined,
+          data: body.data as Record<string, unknown> | undefined,
         });
         send(req, res, 201, created);
         return;
@@ -165,6 +190,97 @@ export async function handleEventStackHttp(
           return;
         }
         send(req, res, 200, { message: 'Event deleted successfully', id: route.params.id });
+        return;
+      }
+      case 'listOrders':
+        send(
+          req,
+          res,
+          200,
+          await store.listOrders({
+            userId: url.searchParams.get('userId') ?? undefined,
+            page: url.searchParams.get('page')
+              ? Number(url.searchParams.get('page'))
+              : undefined,
+            limit: url.searchParams.get('limit')
+              ? Number(url.searchParams.get('limit'))
+              : undefined,
+          })
+        );
+        return;
+      case 'createOrder': {
+        const body = await readJson(req);
+        const created = await store.createOrder({
+          eventId: String(body.eventId ?? ''),
+          userId: body.userId as string | undefined,
+          status: body.status as string | undefined,
+          data: body.data as Record<string, unknown> | undefined,
+          issueTickets: body.issueTickets === true,
+        });
+        if ('error' in created) {
+          send(req, res, 400, { message: created.error });
+          return;
+        }
+        send(req, res, 201, created);
+        return;
+      }
+      case 'getOrder': {
+        const order = await store.getOrder(route.params.id);
+        if (!order) {
+          send(req, res, 404, { message: `Order ${route.params.id} not found` });
+          return;
+        }
+        send(req, res, 200, order);
+        return;
+      }
+      case 'confirmOrder': {
+        const order = await store.confirmOrder(route.params.id);
+        if (!order) {
+          send(req, res, 404, { message: `Order ${route.params.id} not found` });
+          return;
+        }
+        send(req, res, 200, order);
+        return;
+      }
+      case 'listOrderTickets': {
+        const order = await store.getOrder(route.params.id);
+        if (!order) {
+          send(req, res, 404, { message: `Order ${route.params.id} not found` });
+          return;
+        }
+        const items = await store.listTicketsByOrder(route.params.id);
+        send(req, res, 200, { items, total: items.length });
+        return;
+      }
+      case 'getTicket': {
+        const ticket = await store.getTicket(route.params.id);
+        if (!ticket) {
+          send(req, res, 404, { message: `Ticket ${route.params.id} not found` });
+          return;
+        }
+        send(req, res, 200, ticket);
+        return;
+      }
+      case 'verifyTicket': {
+        const payload = await store.verifyTicket(route.params.id);
+        if (!payload) {
+          send(req, res, 404, { message: `Ticket ${route.params.id} not found` });
+          return;
+        }
+        send(req, res, 200, payload);
+        return;
+      }
+      case 'checkInTicket': {
+        const result = await store.checkInTicket(route.params.id);
+        if (result === undefined) {
+          send(req, res, 404, { message: `Ticket ${route.params.id} not found` });
+          return;
+        }
+        if ('error' in result) {
+          send(req, res, 400, { message: result.error });
+          return;
+        }
+        send(req, res, 200, result);
         return;
       }
       default:

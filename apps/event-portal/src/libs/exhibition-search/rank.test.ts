@@ -93,14 +93,14 @@ describe('scoreDocument / rankDocuments', () => {
     );
   });
 
-  it('ranks sample fixtures: design above unrelated art for "design"', () => {
+  it('ranks Metalcraft fixtures: anvil hits anvil open first', () => {
     const ranked = rankDocuments(sampleDocuments(), {
-      keyword: 'design',
+      keyword: 'anvil',
       now: NOW,
       limit: 10,
     });
     assert.ok(ranked.length > 0);
-    assert.equal(ranked[0].id, 'event_sample_huashan');
+    assert.equal(ranked[0].id, 'event_mc_anvil_open');
     assert.ok(ranked[0].rank >= (ranked[1]?.rank ?? 0));
   });
 
@@ -114,11 +114,11 @@ describe('scoreDocument / rankDocuments', () => {
       ranked.map(item => item.id),
       []
     );
-    const tfam = sampleDocuments().find(
-      item => item.id === 'event_sample_tfam'
+    const forged = sampleDocuments().find(
+      item => item.id === 'event_mc_forged_light'
     );
-    assert.ok(tfam);
-    assert.equal(hasKeywordMatch(tfam, 'zzzznotfoundxyz'), false);
-    assert.equal(hasKeywordMatch(tfam, 'tfam'), true);
+    assert.ok(forged);
+    assert.equal(hasKeywordMatch(forged, 'zzzznotfoundxyz'), false);
+    assert.equal(hasKeywordMatch(forged, 'forged'), true);
   });
 });

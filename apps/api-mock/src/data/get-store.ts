@@ -13,6 +13,14 @@ function memoryRepo(): EventStackRepo {
     createEvent: async input => store.createEvent(input),
     updateEvent: async (id, input) => store.updateEvent(id, input),
     deleteEvent: async id => store.deleteEvent(id),
+    listOrders: async query => store.listOrders(query),
+    createOrder: async input => store.createOrder(input),
+    getOrder: async id => store.getOrder(id),
+    confirmOrder: async id => store.confirmOrder(id),
+    listTicketsByOrder: async orderId => store.listTicketsByOrder(orderId),
+    getTicket: async id => store.getTicket(id),
+    verifyTicket: async id => store.verifyTicket(id),
+    checkInTicket: async id => store.checkInTicket(id),
   };
 }
 

@@ -9,7 +9,23 @@ import type { PageConfig } from '@/types';
 /**
  * 頁面類型預設配置
  */
+const checkout = {
+  dynamic: 'force-dynamic' as const,
+  revalidate: 0,
+  fetchCache: 'force-no-store' as const,
+  ssr: true,
+  isr: false as const,
+};
+
 export const PAGE_CONFIG_PRESETS = {
+  checkout,
+  orderDetail: {
+    dynamic: 'force-dynamic' as const,
+    revalidate: 0,
+    fetchCache: 'force-no-store' as const,
+    ssr: true,
+    isr: false as const,
+  },
   /** 靜態頁面 - 適合內容不變的頁面 */
   static: {
     dynamic: 'force-static' as const,

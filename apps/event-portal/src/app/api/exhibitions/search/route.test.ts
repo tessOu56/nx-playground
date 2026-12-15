@@ -18,7 +18,7 @@ describe('GET /api/exhibitions/search', () => {
     process.env.EXHIBITION_SEARCH_RATE_LIMIT = '0';
     delete process.env.DATABASE_URL;
     const response = await GET(
-      new Request('http://localhost/api/exhibitions/search?q=design&city=TAIPEI')
+      new Request('http://localhost/api/exhibitions/search?q=anvil&city=TAIPEI')
     );
     assert.equal(response.status, 200);
     const body = (await response.json()) as {
@@ -26,7 +26,7 @@ describe('GET /api/exhibitions/search', () => {
       items: Array<{ id: string; rank: number }>;
     };
     assert.equal(body.source, 'sample');
-    assert.equal(body.items[0]?.id, 'event_sample_huashan');
+    assert.equal(body.items[0]?.id, 'event_mc_anvil_open');
     assert.ok((body.items[0]?.rank ?? 0) > 0);
   });
 

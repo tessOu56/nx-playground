@@ -15,4 +15,3 @@ export * from './data';
 export * from './generate';
 
 // 導出測試
-export * from './test';

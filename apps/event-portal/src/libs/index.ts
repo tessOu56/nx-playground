@@ -24,3 +24,5 @@ export * from './constants';
 
 // 工具函數
 export * from './utils';
+
+export * from './qrcode';

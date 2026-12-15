@@ -1,10 +1,16 @@
 import { eventStackRequest, toQuery } from './http';
 import type {
   CreateEventDto,
+  CreateOrderDto,
   EventListResponse,
   EventStackEvent,
+  EventStackOrder,
+  EventStackTicket,
   ExhibitionRegion,
   EventStackStats,
+  OrderListResponse,
+  TicketListResponse,
+  TicketVerifyResponse,
   UserListResponse,
 } from './types';
 
@@ -53,4 +59,43 @@ export function listUsers(query?: {
 
 export function getStats(): Promise<EventStackStats> {
   return eventStackRequest('/stats');
+}
+
+export function createOrder(body: CreateOrderDto): Promise<EventStackOrder> {
+  return eventStackRequest('/orders', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function listOrders(query?: {
+  userId?: string;
+  page?: number;
+  limit?: number;
+}): Promise<OrderListResponse> {
+  return eventStackRequest(`/orders${toQuery(query ?? {})}`);
+}
+
+export function getOrder(id: string): Promise<EventStackOrder> {
+  return eventStackRequest(`/orders/${id}`);
+}
+
+export function confirmOrder(id: string): Promise<EventStackOrder> {
+  return eventStackRequest(`/orders/${id}/confirm`, { method: 'POST' });
+}
+
+export function listOrderTickets(orderId: string): Promise<TicketListResponse> {
+  return eventStackRequest(`/orders/${orderId}/tickets`);
+}
+
+export function getTicket(id: string): Promise<EventStackTicket> {
+  return eventStackRequest(`/tickets/${id}`);
+}
+
+export function verifyTicket(id: string): Promise<TicketVerifyResponse> {
+  return eventStackRequest(`/tickets/${id}/verify`);
+}
+
+export function checkInTicket(id: string): Promise<EventStackTicket> {
+  return eventStackRequest(`/tickets/${id}/check-in`, { method: 'POST' });
 }

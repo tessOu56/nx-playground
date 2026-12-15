@@ -10,12 +10,14 @@ export function labelledDemoEventRecords(): EventStackEvent[] {
 }
 
 export function labelledDemoPortalEvents() {
-  return toPublicCatalogEvents(labelledDemoEventRecords());
+  return toPublicCatalogEvents(
+    labelledDemoEventRecords().filter(event => event.source === 'metalcraft')
+  );
 }
 
 export function labelledDemoPortalEvent(eventId: string) {
   const event = labelledDemoEventRecords().find(row => row.id === eventId);
-  if (!event) {
+  if (!event || event.source !== 'metalcraft') {
     throw new Error(`labelled-demo event ${eventId} not found`);
   }
   return toPortalEventDetail(event);

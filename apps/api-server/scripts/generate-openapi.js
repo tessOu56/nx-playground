@@ -6,7 +6,11 @@ const { resolve } = require('path');
 function isEventStackPath(path) {
   return (
     path === '/events' ||
-    path.startsWith('/events/')
+    path.startsWith('/events/') ||
+    path === '/orders' ||
+    path.startsWith('/orders/') ||
+    path === '/tickets' ||
+    path.startsWith('/tickets/')
   );
 }
 

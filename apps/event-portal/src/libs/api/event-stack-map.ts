@@ -78,6 +78,7 @@ export function sanitizePlinthLotUrl(raw: unknown): string | undefined {
 }
 
 export function parseEventDomainKind(raw: unknown): EventDomainKind {
+  if (raw === 'workshop') return 'talk';
   if (
     raw === 'auction' ||
     raw === 'line_commerce' ||
@@ -393,9 +394,12 @@ export function toPortalEvent(api: EventStackEvent): Event {
 }
 
 export function isPublicCatalogEvent(
-  event: Pick<Event, 'domainKind'>
+  event: Pick<Event, 'domainKind' | 'sample'>
 ): boolean {
-  return event.domainKind === 'exhibition';
+  if (event.sample) return false;
+  return (
+    event.domainKind === 'exhibition' || event.domainKind === 'talk'
+  );
 }
 
 export function toPublicCatalogEvents(apiEvents: EventStackEvent[]): Event[] {

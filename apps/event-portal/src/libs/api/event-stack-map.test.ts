@@ -190,7 +190,7 @@ describe('event-stack catalog map', () => {
     assert.equal(event.image.startsWith('https://picsum.photos/'), true);
   });
 
-  it('keeps only exhibition listings on the public catalog', () => {
+  it('lists Metalcraft talks and exhibitions but drops sample rows and drafts', () => {
     const listed = toPublicCatalogEvents([
       {
         id: 'event_react19',
@@ -200,6 +200,7 @@ describe('event-stack catalog map', () => {
         status: 'published',
         createdAt: '2026-08-20T00:00:00.000Z',
         updatedAt: '2026-08-20T00:00:00.000Z',
+        source: 'metalcraft',
         data: { kind: 'talk' },
       },
       {
@@ -224,11 +225,7 @@ describe('event-stack catalog map', () => {
         data: { kind: 'exhibition' },
       },
     ]);
-    assert.deepEqual(
-      listed.map(event => event.id),
-      ['event_sample_tfam']
-    );
-    assert.equal(listed[0]?.sample, true);
-    assert.equal(listed[0]?.domainKind, 'exhibition');
+    assert.deepEqual(listed.map(event => event.id), ['event_react19']);
+    assert.equal(listed[0]?.domainKind, 'talk');
   });
 });

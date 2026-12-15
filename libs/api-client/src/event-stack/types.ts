@@ -72,6 +72,56 @@ export interface UserListResponse {
   totalPages: number;
 }
 
+export interface EventStackOrder {
+  id: string;
+  eventId: string;
+  userId: string;
+  status: string;
+  data: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EventStackTicket {
+  id: string;
+  orderId: string;
+  eventId: string;
+  type: string;
+  status: string;
+  checkedInAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateOrderDto {
+  eventId: string;
+  userId?: string;
+  status?: string;
+  issueTickets?: boolean;
+  data?: Record<string, unknown>;
+}
+
+export interface OrderListResponse {
+  items: EventStackOrder[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface TicketListResponse {
+  items: EventStackTicket[];
+  total: number;
+}
+
+export interface TicketVerifyResponse {
+  ticket: EventStackTicket;
+  event: EventStackEvent;
+  order: EventStackOrder;
+  isValid: boolean;
+  verificationTime: string;
+}
+
 export interface EventStackStats {
   events: number;
   users: number;

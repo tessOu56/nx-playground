@@ -131,7 +131,7 @@ describe('handleLineWebhookBody', () => {
               {
                 type: 'message',
                 replyToken: 'sample-search',
-                message: { type: 'text', text: '台北 design' },
+                message: { type: 'text', text: '台北 anvil' },
               },
               '01EVTSAMPLE'
             ),
@@ -148,7 +148,7 @@ describe('handleLineWebhookBody', () => {
       assert.equal(sent.length, 1);
       assert.equal(sent[0][0].type, 'flex');
       if (sent[0][0].type !== 'flex') return;
-      assert.match(JSON.stringify(sent[0][0]), /event_sample_huashan/);
+      assert.match(JSON.stringify(sent[0][0]), /event_mc_anvil_open/);
     } finally {
       if (previous === undefined) delete process.env.DATABASE_URL;
       else process.env.DATABASE_URL = previous;

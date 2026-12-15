@@ -1,30 +1,25 @@
-import { type Metadata } from 'next';
+import { Suspense } from 'react';
 
-import { RetiredFlow } from '@/app/[locale]/events/components/RetiredFlow';
-import { demoCopy } from '@/libs/i18n/demo-copy';
+import { OrderSkeleton, OrderDetail } from './components';
 
-export const dynamic = 'force-dynamic';
+import { orderStaticParams } from '@/libs/api/order-static-params';
+
 export const dynamicParams = true;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const copy = demoCopy(locale);
-  return {
-    title: `${copy.retiredOrdersTitle} | NX Playground`,
-    description: copy.retiredOrdersLead,
-    robots: 'noindex, nofollow',
-  };
+export async function generateStaticParams() {
+  return orderStaticParams();
 }
 
 export default async function OrderPage({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ orderId: string }>;
 }) {
-  const { locale } = await params;
-  return <RetiredFlow locale={locale} variant='orders' />;
+  const { orderId } = await params;
+
+  return (
+    <Suspense fallback={<OrderSkeleton />}>
+      <OrderDetail orderId={orderId} />
+    </Suspense>
+  );
 }
