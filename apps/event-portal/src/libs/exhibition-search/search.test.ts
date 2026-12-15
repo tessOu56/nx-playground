@@ -13,16 +13,16 @@ describe('searchExhibitions sample fallback', () => {
     else process.env.DATABASE_URL = previous;
   });
 
-  it('returns ranked sample exhibitions without DATABASE_URL', async () => {
+  it('returns ranked Metalcraft exhibitions without DATABASE_URL', async () => {
     delete process.env.DATABASE_URL;
     const result = await searchExhibitions({
-      keyword: 'design',
+      keyword: 'anvil',
       now: NOW,
       limit: 10,
     });
     assert.equal(result.source, 'sample');
     assert.ok(result.items.length >= 1);
-    assert.equal(result.items[0].id, 'event_sample_huashan');
+    assert.equal(result.items[0].id, 'event_mc_anvil_open');
     assert.ok(result.items[0].rank > 0);
   });
 
@@ -35,8 +35,9 @@ describe('searchExhibitions sample fallback', () => {
       now: NOW,
     });
     assert.equal(result.source, 'sample');
-    assert.ok(result.items.length >= 2);
+    assert.ok(result.items.length >= 1);
     assert.ok(result.items.every(item => item.region === 'TOKYO'));
+    assert.ok(result.items.some(item => item.id === 'event_mc_tokyo_showcase'));
   });
 
   it('returns no sample hits for a nonsense keyword', async () => {
@@ -50,11 +51,12 @@ describe('searchExhibitions sample fallback', () => {
     assert.equal(result.items.length, 0);
   });
 
-  it('looks up a sample exhibition by id', async () => {
+  it('looks up a Metalcraft exhibition by id', async () => {
     delete process.env.DATABASE_URL;
-    const found = await getExhibitionById('event_sample_tfam');
+    const found = await getExhibitionById('event_mc_forged_light');
     assert.equal(found?.source, 'sample');
-    assert.equal(found?.item.title.includes('TFAM'), true);
+    assert.equal(found?.item.title.includes('Forged Light'), true);
+    assert.equal(await getExhibitionById('event_sample_tfam'), null);
     assert.equal(await getExhibitionById('missing-id'), null);
   });
 

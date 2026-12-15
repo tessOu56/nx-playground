@@ -58,7 +58,7 @@ export class OrdersService {
     }
 
     const userId = dto.userId ?? DEMO_USER_ID;
-    let user = isLineAttendeeUserId(userId)
+    const user = isLineAttendeeUserId(userId)
       ? await this.prisma.user.upsert({
           where: { id: userId },
           create: stubLineAttendeeUser(userId),

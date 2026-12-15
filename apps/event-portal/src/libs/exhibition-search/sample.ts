@@ -1,4 +1,8 @@
-import { loadFixtureEvents, type EventRecord } from '@nx-playground/api-fixtures';
+import {
+  isMetalcraftPortalCatalogEvent,
+  loadFixtureEvents,
+  type EventRecord,
+} from '@nx-playground/api-fixtures';
 
 import { publicHttpsUrl } from './https-url';
 import type { ExhibitionDocument, ExhibitionRegion } from './types';
@@ -11,12 +15,8 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
 }
 
 export function documentFromRecord(event: EventRecord): ExhibitionDocument | null {
-  if (event.status === 'draft') return null;
+  if (!isMetalcraftPortalCatalogEvent(event)) return null;
   const data = asRecord(event.data) ?? {};
-  const kind = data.kind;
-  if (kind !== 'exhibition' && !event.id.startsWith('event_sample_')) {
-    return null;
-  }
   const venue = asRecord(data.venue);
   const region =
     event.region === 'TAIPEI' || event.region === 'TOKYO'

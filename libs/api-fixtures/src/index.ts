@@ -19,5 +19,6 @@ export {
   ticketIsValidForCheckIn,
   ticketSpecsFromOrderData,
 } from './ticket';
+export { isMetalcraftPortalCatalogEvent } from './portal-catalog';
 export { EventStackStore, loadFixtureEvents, loadFixtureUsers } from './store';
 export { createEventSchema, eventRecordSchema } from './schema';

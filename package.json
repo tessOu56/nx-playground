@@ -20,7 +20,6 @@
     "dev:event-cms": "NX_CLOUD_NO_TIMEOUTS=true nx serve @nx-playground/event-cms",
     "dev:auth": "NX_CLOUD_NO_TIMEOUTS=true nx serve @nx-playground/auth",
     "dev:event-portal": "nx serve @nx-playground/event-portal",
-    "dev:profile": "NX_CLOUD_NO_TIMEOUTS=true nx serve @nx-playground/profile",
     "dev:api": "nx serve @nx-playground/api-server",
     "dev:api-mock": "nx serve @nx-playground/api-mock",
     "collect:taipei": "pnpm exec tsx tools/collectors/moc-taipei/run.ts",

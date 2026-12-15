@@ -34,11 +34,11 @@
   "events": [
     {
       "id": "event_react19",
-      "title": "React 19 技術分享會",
-      "description": "從 compiler、Actions 到表單狀態，帶現場工程師把 React 19 接到現有 Next 專案。",
+      "title": "Plinth Studio — React 19 實作夜",
+      "description": "Metalcraft 主辦的技術夜：用活動報名頁走完 React 19 Actions 與表單狀態，現場付現。",
       "location": "台北市信義區松高路 1 號 12 樓",
-      "startDate": "2026-11-15T14:00:00.000Z",
-      "endDate": "2026-11-15T17:00:00.000Z",
+      "startDate": "2027-03-14T06:00:00.000Z",
+      "endDate": "2027-03-14T09:00:00.000Z",
       "maxAttendees": 80,
       "status": "published",
       "formId": "form_basic",
@@ -52,7 +52,7 @@
         "React",
         "Next.js"
       ],
-      "priceText": "NT$800",
+      "priceText": "NT$800 現場",
       "lastSeenAt": "2026-10-19T00:00:00.000Z",
       "data": {
         "image": "https://picsum.photos/seed/event_react19/1200/640",
@@ -62,8 +62,8 @@
           "React",
           "Next.js"
         ],
-        "saleStart": "2026-08-01T00:00:00.000Z",
-        "saleEnd": "2026-11-14T16:00:00.000Z",
+        "saleStart": "2027-01-15T00:00:00.000Z",
+        "saleEnd": "2027-03-14T05:00:00.000Z",
         "content": [
           {
             "type": "h2",
@@ -92,7 +92,7 @@
           {
             "id": "event_react19-session-a",
             "name": "下午場",
-            "date": "2026-11-15",
+            "date": "2027-03-14",
             "time": "14:00",
             "capacity": 50,
             "tickets": [
@@ -123,7 +123,7 @@
           {
             "id": "event_react19-session-b",
             "name": "晚場加開",
-            "date": "2026-11-15",
+            "date": "2027-03-14",
             "time": "18:30",
             "capacity": 30,
             "tickets": [
@@ -141,7 +141,7 @@
             ]
           }
         ],
-        "organizer": "Metalcraft · The Plinth Gallery",
+        "organizer": "Metalcraft · Plinth",
         "speakers": [
           {
             "name": "林可",
@@ -162,6 +162,551 @@
           "lat": 25.03396,
           "lng": 121.56447
         }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "metalcraft",
+        "2027"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_forged_light",
+      "title": "Forged Light — 金工年度主展",
+      "description": "金屬工藝與燈飾跨界，展出 40 件 Metalcraft 會員作品，憑 QR 入場，現場可購限量小物。",
+      "location": "台北市南港區市民大道八段 2 號",
+      "startDate": "2027-04-10T01:00:00.000Z",
+      "endDate": "2027-05-24T10:00:00.000Z",
+      "maxAttendees": 320,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-forged-light-2027",
+      "contentHash": "metalcraft:forged-light",
+      "priceText": "NT$200 現場",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "金屬工藝與燈飾跨界，展出 40 件 Metalcraft 會員作品，憑 QR 入場，現場可購限量小物。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運南港展覽館站 2 號出口步行 3 分鐘。",
+          "mapQuery": "南港展覽館2館",
+          "lat": 25.0559,
+          "lng": 121.6173
+        },
+        "sessions": [
+          {
+            "id": "event_mc_forged_light-session",
+            "name": "展期通票",
+            "date": "2027-04-10",
+            "time": "10:00",
+            "capacity": 320,
+            "tickets": [
+              {
+                "id": "event_mc_forged_light-ticket",
+                "name": "一般入場",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 200,
+                "totalQuantity": 320,
+                "availableQuantity": 320,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-05-24T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "展覽",
+        "image": "https://picsum.photos/seed/mc_forged_light/1200/640",
+        "tags": [
+          "exhibition",
+          "metalcraft"
+        ]
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "workshop",
+        "forge"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_anvil_open",
+      "title": "Anvil Open — 砧台公開日",
+      "description": "半日工作坊：安全鍛打基礎與熱處理示範，名額 24，材料費現場收取。",
+      "location": "新北市板橋區縣民大道二段 8 號 B1",
+      "startDate": "2027-04-25T02:30:00.000Z",
+      "endDate": "2027-04-25T08:30:00.000Z",
+      "maxAttendees": 24,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-anvil-open-2027",
+      "contentHash": "metalcraft:anvil-open",
+      "priceText": "NT$1,200 現場",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "半日工作坊：安全鍛打基礎與熱處理示範，名額 24，材料費現場收取。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "板橋車站步行 12 分鐘。",
+          "mapQuery": "板橋縣民大道",
+          "lat": 25.0136,
+          "lng": 121.4645
+        },
+        "sessions": [
+          {
+            "id": "event_mc_anvil_open-session",
+            "name": "上午場",
+            "date": "2027-04-25",
+            "time": "10:30",
+            "capacity": 24,
+            "tickets": [
+              {
+                "id": "event_mc_anvil_open-ticket",
+                "name": "工作坊席次",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 1200,
+                "totalQuantity": 24,
+                "availableQuantity": 24,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-04-25T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "workshop",
+        "category": "工作坊",
+        "image": "https://picsum.photos/seed/mc_anvil/1200/640"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "talk",
+        "studio"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_brass_talk",
+      "title": "Brass & Byte — 黃銅數位製造談",
+      "description": "Studio talk：CNC 與傳統鋸切如何並行，適合設計師與進階業餘玩家。免費報名。",
+      "location": "台北市中山區南京東路二段 45 號 8F",
+      "startDate": "2027-05-16T10:00:00.000Z",
+      "endDate": "2027-05-16T12:00:00.000Z",
+      "maxAttendees": 60,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-brass-talk-2027",
+      "contentHash": "metalcraft:brass-talk",
+      "priceText": "Free",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "Studio talk：CNC 與傳統鋸切如何並行，適合設計師與進階業餘玩家。免費報名。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運中山站 4 號出口。",
+          "mapQuery": "南京東路二段45號",
+          "lat": 25.0522,
+          "lng": 121.525
+        },
+        "sessions": [
+          {
+            "id": "event_mc_brass_talk-session",
+            "name": "晚間場",
+            "date": "2027-05-16",
+            "time": "18:00",
+            "capacity": 60,
+            "tickets": [
+              {
+                "id": "event_mc_brass_talk-ticket",
+                "name": "免費席",
+                "description": "免費入場，現場無線上刷卡",
+                "price": 0,
+                "totalQuantity": 60,
+                "availableQuantity": 60,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-05-16T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "talk",
+        "category": "講座",
+        "image": "https://picsum.photos/seed/mc_brass/1200/640"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "tokyo"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_tokyo_showcase",
+      "title": "Tokyo Craft Crossover — 展示週",
+      "description": "Metalcraft 東京夥伴場：小型金工與陶藝聯展，日英雙語導覽，現場日圓付費。",
+      "location": "東京都台東區上野公園 1-2",
+      "startDate": "2027-06-05T01:00:00.000Z",
+      "endDate": "2027-06-21T10:00:00.000Z",
+      "maxAttendees": 180,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-tokyo-showcase-2027",
+      "contentHash": "metalcraft:tokyo-showcase",
+      "priceText": "¥1,500 現地",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "Metalcraft 東京夥伴場：小型金工與陶藝聯展，日英雙語導覽，現場日圓付費。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "上野站公園口步行 5 分。",
+          "mapQuery": "上野公園",
+          "lat": 35.7156,
+          "lng": 139.7733
+        },
+        "sessions": [
+          {
+            "id": "event_mc_tokyo_showcase-session",
+            "name": "展期",
+            "date": "2027-06-05",
+            "time": "10:00",
+            "capacity": 180,
+            "tickets": [
+              {
+                "id": "event_mc_tokyo_showcase-ticket",
+                "name": "一般",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 1500,
+                "totalQuantity": 180,
+                "availableQuantity": 180,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-06-21T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "展覧会",
+        "image": "https://picsum.photos/seed/mc_tokyo/1200/640"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "workshop",
+        "enamel"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_enamel_lab",
+      "title": "Enamel Lab — 琺瑯上色實驗",
+      "description": "午後實驗坊：釉料試色與燒製流程，含坯體，12 人小班，費用現場繳交。",
+      "location": "台北市松山區南京東路四段 16 號",
+      "startDate": "2027-07-11T04:00:00.000Z",
+      "endDate": "2027-07-11T09:00:00.000Z",
+      "maxAttendees": 12,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-enamel-lab-2027",
+      "contentHash": "metalcraft:enamel-lab",
+      "priceText": "NT$2,400 現場",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "午後實驗坊：釉料試色與燒製流程，含坯體，12 人小班，費用現場繳交。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "南京三民站 1 號出口。",
+          "mapQuery": "南京東路四段16號",
+          "lat": 25.0518,
+          "lng": 121.555
+        },
+        "sessions": [
+          {
+            "id": "event_mc_enamel_lab-session",
+            "name": "午後班",
+            "date": "2027-07-11",
+            "time": "12:00",
+            "capacity": 12,
+            "tickets": [
+              {
+                "id": "event_mc_enamel_lab-ticket",
+                "name": "材料包＋教學",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 2400,
+                "totalQuantity": 12,
+                "availableQuantity": 12,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-07-11T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "workshop",
+        "category": "工作坊",
+        "image": "https://picsum.photos/seed/mc_enamel/1200/640"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "outdoor"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_riverside_fair",
+      "title": "Riverside Makers Fair — 河畔免費市集",
+      "description": "戶外 Maker 市集與示範鍛打，免費入場，Metalcraft 主辦。",
+      "location": "台北市大佳河濱公園震川段",
+      "startDate": "2027-08-22T02:00:00.000Z",
+      "endDate": "2027-08-22T11:00:00.000Z",
+      "maxAttendees": 500,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-riverside-fair-2027",
+      "contentHash": "metalcraft:riverside-fair",
+      "priceText": "Free",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "戶外 Maker 市集與示範鍛打，免費入場，Metalcraft 主辦。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運中山國小站轉公車至河濱。",
+          "mapQuery": "大佳河濱公園",
+          "lat": 25.075,
+          "lng": 121.53
+        },
+        "sessions": [
+          {
+            "id": "event_mc_riverside_fair-session",
+            "name": "全日",
+            "date": "2027-08-22",
+            "time": "10:00",
+            "capacity": 500,
+            "tickets": [
+              {
+                "id": "event_mc_riverside_fair-ticket",
+                "name": "免費入場",
+                "description": "免費入場，現場無線上刷卡",
+                "price": 0,
+                "totalQuantity": 500,
+                "availableQuantity": 500,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-08-22T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "市集",
+        "image": "https://picsum.photos/seed/mc_riverside/1200/640"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "talk",
+        "tour"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_studio_tour",
+      "title": "Studio Tour — 秋之工作室開放",
+      "description": "走讀三間合作工作室的設備與安全流程，適合欲入門金工者。",
+      "location": "台北市大同區承德路三段 28 號",
+      "startDate": "2027-09-19T03:00:00.000Z",
+      "endDate": "2027-09-19T07:00:00.000Z",
+      "maxAttendees": 40,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-studio-tour-2027",
+      "contentHash": "metalcraft:studio-tour",
+      "priceText": "NT$350 現場",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "走讀三間合作工作室的設備與安全流程，適合欲入門金工者。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運民權西路站 3 號出口。",
+          "mapQuery": "承德路三段28號",
+          "lat": 25.0625,
+          "lng": 121.5195
+        },
+        "sessions": [
+          {
+            "id": "event_mc_studio_tour-session",
+            "name": "下午導覽",
+            "date": "2027-09-19",
+            "time": "11:00",
+            "capacity": 40,
+            "tickets": [
+              {
+                "id": "event_mc_studio_tour-ticket",
+                "name": "導覽席",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 350,
+                "totalQuantity": 40,
+                "availableQuantity": 40,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-09-19T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "talk",
+        "category": "導覽",
+        "image": "https://picsum.photos/seed/mc_studio_tour/1200/640"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "salon"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_winter_salon",
+      "title": "Winter Salon — 金屬與玻璃沙龍展",
+      "description": "年末沙龍展，限量 80 席開幕酒會，平時免費參觀需預約 QR。",
+      "location": "台北市信義區松壽路 12 號 4F",
+      "startDate": "2027-12-05T11:00:00.000Z",
+      "endDate": "2028-01-18T10:00:00.000Z",
+      "maxAttendees": 200,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-winter-salon-2027",
+      "contentHash": "metalcraft:winter-salon",
+      "priceText": "Free（開幕酒會 NT$600 現場）",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "年末沙龍展，限量 80 席開幕酒會，平時免費參觀需預約 QR。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "台北 101/世貿站步行 8 分鐘。",
+          "mapQuery": "松壽路12號",
+          "lat": 25.035,
+          "lng": 121.566
+        },
+        "sessions": [
+          {
+            "id": "event_mc_winter_salon-session",
+            "name": "開幕夜",
+            "date": "2027-12-05",
+            "time": "19:00",
+            "capacity": 80,
+            "tickets": [
+              {
+                "id": "event_mc_winter_salon-ticket-opening",
+                "name": "開幕酒會",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 600,
+                "totalQuantity": 80,
+                "availableQuantity": 80,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-12-05T06:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "id": "event_mc_winter_salon-session-day",
+            "name": "平日參觀",
+            "date": "2027-12-10",
+            "time": "11:00",
+            "capacity": 120,
+            "tickets": [
+              {
+                "id": "event_mc_winter_salon-ticket-day",
+                "name": "免費參觀",
+                "description": "免費入場，現場無線上刷卡",
+                "price": 0,
+                "totalQuantity": 120,
+                "availableQuantity": 120,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2028-01-18T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "展覽",
+        "image": "https://picsum.photos/seed/mc_winter/1200/640"
       }
     },
     {

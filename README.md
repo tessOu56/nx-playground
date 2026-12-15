@@ -48,7 +48,7 @@ Interview second case after [AI Search Portal](https://github.com/tessOu56/ai-se
 - 🧪 **api-mock** — 同一份 event-stack OpenAPI 的 stateful mock（:3011）
 - 🔐 **auth** — redirects to event-portal Better Auth（:3004 → :3000/zh-TW/login）
 
-其餘 leftover（`profile`、`mobile-approvals`）仍在 `apps/`，轉型完成前**不加功能**。  
+Leftover `profile` 與 `mobile-approvals` 已移至 [`labs/`](labs/README.md)，不在 hosted deploy 路徑，**不加功能**。  
 Vue / Angular 鏡像已移到 [`labs/`](./labs/README.md)（legacy — do not extend）。Nx imports：[`apps/angular-dashboard`](./apps/angular-dashboard/README.md)（[angular-dashboard-sandbox](https://github.com/tessOu56/angular-dashboard-sandbox)，對齊本 repo Angular 20.3.3）、[`apps/vue-motion`](./apps/vue-motion/README.md)（[vue-motion-sandbox](https://github.com/tessOu56/vue-motion-sandbox)）、[`apps/mfe-host`](./apps/mfe-host/README.md) + [`apps/mfe-ui`](./apps/mfe-ui/README.md)（[micro_frontends](https://github.com/tessOu56/micro_frontends) 的 Nx Module Federation 重做）。
 
 ## 🚀 快速開始
@@ -112,7 +112,6 @@ nx-playground/
 │   ├── event-cms/          # 📊 活動 CMS (React + Vite, Port 3002)
 │   ├── event-portal/       # 🎫 展覽探索 + LINE (Next.js 15, Port 3000)
 │   ├── profile/            # 🎯 技術展示 (React + Vite, Port 3003) — no new features
-│   ├── mobile-approvals/   # leftover — no new features
 │   ├── angular-dashboard/  # Angular ops sandbox import (Port 4200)
 │   ├── vue-motion/         # Vue motion sandbox import (Port 8080)
 │   ├── mfe-host/           # Module Federation host (Port 5173)
@@ -202,7 +201,7 @@ pnpm dev:my-new-app
 - [apps/auth/README.md](apps/auth/README.md) - 認證服務
 - [apps/console/README.md](apps/console/README.md) - 控制台
 - [apps/events/README.md](apps/events/README.md) - 活動管理
-- [apps/profile/README.md](apps/profile/README.md) - 技術展示
+- [labs/profile/README.md](labs/profile/README.md) - 封存技術展示（非產品路徑）
 - [labs/README.md](labs/README.md) - archived Vue / Angular mirrors
 
 ### 函式庫文檔

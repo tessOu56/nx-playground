@@ -8,11 +8,14 @@ describe('resolvePortalExhibition', () => {
     const previous = process.env.DATABASE_URL;
     process.env.DATABASE_URL = '';
     try {
-      const found = await resolvePortalExhibition('event_sample_tfam');
+      const found = await resolvePortalExhibition('event_mc_forged_light');
       assert.equal(found.status, 'ok');
       if (found.status === 'ok') {
-        assert.equal(found.event.id, 'event_sample_tfam');
+        assert.equal(found.event.id, 'event_mc_forged_light');
       }
+
+      const sampleIntel = await resolvePortalExhibition('event_sample_tfam');
+      assert.equal(sampleIntel.status, 'missing');
 
       const missing = await resolvePortalExhibition('does-not-exist');
       assert.equal(missing.status, 'missing');
