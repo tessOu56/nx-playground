@@ -4,13 +4,13 @@
 
 Nx monorepo for the **event + commerce integration stack**: `event-portal`, `event-cms`, `api-server`, `auth`.
 
-**Planning SSOT is not this repo.** Stages and tickets live in private **platform-command** (`planning/projects/nx-playground.md`, `planning/portfolio-velocity.md`). Public `docs/PROJECT-PLAN.md` is setup/ports only.
+**Planning SSOT is not this repo.** Stages and tickets live in private **platform-command** (`planning/projects/nx-playground.md`). Setup: `docs/DEV-ENVIRONMENT.md`, `docs/EVENT-STACK-DEMO.md`, `docs/CONTRACT-PIPELINE.md` — not a public roadmap.
 
 **Tickets are not tracked here.** Paste the central ticket when implementing.
 
 ## Before coding
 
-1. Runnable how-to: `docs/EVENT-STACK-DEMO.md` (interview path) · `docs/PROJECT-PLAN.md` (ports) · `docs/DEV-ENVIRONMENT.md` · `docs/CONTRACT-PIPELINE.md`.
+1. Runnable how-to: `docs/EVENT-STACK-DEMO.md` (interview path) · `docs/DEV-ENVIRONMENT.md` · `docs/CONTRACT-PIPELINE.md`.
 2. Mirror status: `docs/ECOSYSTEM.md` — Angular/Vue independent repos; do not double-write.
 3. Design system: consume `explore-design-sdk`; this repo’s `libs/design-system` is one adapter.
 4. Long specs → link only; do not revive a public roadmap.

@@ -8,7 +8,7 @@ Location: `dist/apps/profile/`
 
 **Build Command**: `pnpm nx build profile --configuration=production`
 **Build Output**: `dist/apps/profile`
-**Node Version**: 20
+**Node Version**: 24
 
 ## Environment Variables
 

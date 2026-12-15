@@ -1,0 +1,11 @@
+---
+description: Professional engineering norms for agents (no internal planning).
+alwaysApply: true
+---
+
+# Engineering agent norms
+
+- **Node 24** Active LTS (`.nvmrc` / `engines`); never downgrade.
+- Minimal clean code; self-review before PR. Run project CI targets before push.
+- **Production deploy URLs are read-only** for testing — no writes or payment/submit flows without owner direction; use local dev or preview + fixtures.
+- Planning and tickets: private **platform-command** only. This repo: [docs/EVENT-STACK-DEMO.md](../../docs/EVENT-STACK-DEMO.md), [docs/DEV-ENVIRONMENT.md](../../docs/DEV-ENVIRONMENT.md).
