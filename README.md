@@ -1,6 +1,6 @@
-# NX Playground
+# Metalcraft event operations (nx-playground)
 
-> Event + commerce integration on Nx — C-end portal, React ops CMS, Nest API, auth/LIFF.  
+> Metalcraft / Plinth **event + exhibition operations** on Nx — attendee portal, organizer CMS, Nest API, LINE/LIFF registration (no online payments).  
 > **Planning SSOT**: private platform-command (`planning/projects/nx-playground.md`). This README is how-to.  
 > Local run: [`docs/EVENT-STACK-DEMO.md`](./docs/EVENT-STACK-DEMO.md). Hosted: [`docs/HOSTED-DEMO.md`](./docs/HOSTED-DEMO.md).  
 > Angular / Vue live in [angular-dashboard-sandbox](https://github.com/tessOu56/angular-dashboard-sandbox) and [vue-motion-sandbox](https://github.com/tessOu56/vue-motion-sandbox) (canonical after mirror inversion). Design tokens: [explore-design-sdk](https://github.com/tessOu56/explore-design-sdk).
@@ -11,9 +11,24 @@ Taiwan **event product slice** in one Nx repo: public C-end (Next.js) + organize
 
 | Proof | Honest bound |
 |-------|----------------|
-| **Hosted C-end** | [https://nx-event-portal.vercel.app/zh-TW/events](https://nx-event-portal.vercel.app/zh-TW/events) — exhibition catalog. Hobby **memory fixtures** when that host is healthy; otherwise same-origin portal BFF. |
-| **Contracts** | Same OpenAPI for mock and Nest; Orval client for events. |
-| **Not claimed** | Hosted Nest + Postgres is the catalog write path, not a payments API. |
+| **Hosted C-end** | [https://nx-event-portal.vercel.app/zh-TW/events](https://nx-event-portal.vercel.app/zh-TW/events) — Metalcraft activities + Taipei/Tokyo market intel rows. Hobby **memory fixtures**; registration issues e-tickets (free / pay on site). |
+| **Contracts** | Same OpenAPI for mock and Nest (`/events`, `/orders`, `/tickets` — no `/payments`). |
+| **Not claimed** | Online checkout, hosted Nest as public write path, or production money API. |
+
+### Stable deep links (storefront & AI Search Portal)
+
+Base host: `https://nx-event-portal.vercel.app` (local: `http://localhost:3000`).
+
+| Surface | Pattern | Example |
+|--------|---------|---------|
+| Event catalog | `/{locale}/events` | `/zh-TW/events` |
+| Event detail | `/{locale}/events/{eventId}` | `/zh-TW/events/event_react19` |
+| Registration | `/{locale}/events/{eventId}/checkout` | `/zh-TW/events/event_react19/checkout` |
+| Order / tickets | `/{locale}/orders/{orderId}` | `/zh-TW/orders/order_demo_1` |
+| QR check-in | `/{locale}/orders/{orderId}/tickets/{ticketId}/check-in` | door demo |
+| Ticket verify (staff) | `/{locale}/tickets/verify/{ticketId}` | `/zh-TW/tickets/verify/{ticketId}` |
+
+`locale` is `zh-TW`, `en`, or `ja`. Use **Metalcraft-owned** `eventId` values (fixture `source: metalcraft`) for Plinth/storefront CTAs; Taipei/Tokyo sample rows are for market reference only.
 
 Interview second case after [AI Search Portal](https://github.com/tessOu56/ai-search-portal). Do not describe Hobby mock as production money API.
 
