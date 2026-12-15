@@ -5,6 +5,7 @@ import { HealthModule } from './health/health.module';
 import { IdentityModule } from './identity.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { EventsModule } from './modules/events/events.module';
+import { OrdersModule } from './modules/orders/orders.module';
 import { StatsModule } from './modules/stats/stats.module';
 import { UsersModule } from './modules/users/users.module';
 
@@ -13,6 +14,7 @@ import { UsersModule } from './modules/users/users.module';
     PrismaModule,
     HealthModule,
     EventsModule,
+    OrdersModule,
     UsersModule,
     StatsModule,
     CatalogModule,

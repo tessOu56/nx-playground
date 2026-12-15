@@ -44,7 +44,7 @@
       "formId": "form_basic",
       "region": "TAIPEI",
       "timezone": "Asia/Taipei",
-      "source": "legacy-seed",
+      "source": "metalcraft",
       "sourceUrl": null,
       "externalId": "event_react19",
       "contentHash": "legacy:event_react19",
@@ -141,7 +141,7 @@
             ]
           }
         ],
-        "organizer": "Event Stack 社群",
+        "organizer": "Metalcraft · The Plinth Gallery",
         "speakers": [
           {
             "name": "林可",

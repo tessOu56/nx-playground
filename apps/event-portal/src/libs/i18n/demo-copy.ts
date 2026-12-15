@@ -23,9 +23,9 @@ export function demoCopy(locale: string | undefined) {
   return {
     siteName: t(
       locale,
-      'NX Playground 展覽',
-      'NX Playground Exhibitions',
-      'NX Playground 展覧会'
+      'Metalcraft 活動 · Plinth',
+      'Metalcraft Events · Plinth',
+      'Metalcraft 活動 · Plinth'
     ),
     navEvents: t(locale, '展覽', 'Exhibitions', '展覧会'),
     navLine: t(locale, 'LINE', 'LINE', 'LINE'),
@@ -129,26 +129,45 @@ export function demoCopy(locale: string | undefined) {
       'The catalog includes sample rows and open-data summaries. Confirm hours and admission on the official page.',
       'カタログにはサンプル行とオープンデータの要約があります。開館と料金は公式ページで確認してください。'
     ),
-    checkoutBannerTitle: t(locale, '售票已下線', 'Ticketing closed', 'チケット販売は終了'),
+    checkoutBannerTitle: t(
+      locale,
+      '無線上收款',
+      'No online payments',
+      'オンライン決済なし'
+    ),
     checkoutBannerBody: t(
       locale,
-      '這個站改為展覽發現，不再處理購票或訂單。',
-      'This site is now exhibition discovery. It no longer handles tickets or orders.',
-      'このサイトは展覧会発見に切り替わり、チケットや注文は扱いません。'
+      '活動為免費或現場付費。完成報名即發電子票，不包含刷卡或轉帳。',
+      'Events are free or pay on site. Registration issues e-tickets only—no card or transfer checkout.',
+      '無料または現地払いです。申込みで電子チケットを発行し、カード決済はありません。'
     ),
-    checkoutTitle: t(locale, '售票已下線', 'Ticketing closed', 'チケット販売は終了しました'),
+    checkoutTitle: t(locale, '活動報名', 'Event registration', 'イベント申込'),
     checkoutLead: t(
       locale,
-      '請回到展覽目錄，或到官方來源確認入場方式。',
-      'Return to the catalog, or confirm admission on the official source.',
-      '展覧会一覧に戻るか、公式情報で入場方法を確認してください。'
+      '選擇票種並確認。無線上金流。',
+      'Choose a ticket type and confirm. No online payment.',
+      '券種を選んで確定。オンライン決済はありません。'
     ),
-    retiredOrdersTitle: t(locale, '訂單已下線', 'Orders closed', '注文は終了しました'),
+    registerCtaTitle: t(locale, '報名參加', 'Register', '申し込む'),
+    registerCtaHint: t(
+      locale,
+      'Metalcraft 主辦活動：免費或現場付費，報名後取得 QR 票券。',
+      'Metalcraft-hosted: free or pay on site—get a QR ticket after you register.',
+      'Metalcraft 主催：無料または現地払い。申込み後 QR チケット。'
+    ),
+    registerCtaButton: t(locale, '前往報名', 'Register now', '申し込みへ'),
+    marketEventHint: t(
+      locale,
+      '此行銷／競品參考資料來自台北／東京展覽開放資料，請至官方來源確認。',
+      'Market intel from Taipei/Tokyo open data—confirm details on the official source.',
+      '台北・東京のオープンデータによる市場参考。詳細は公式で確認してください。'
+    ),
+    retiredOrdersTitle: t(locale, '找不到訂單', 'Order not found', '注文が見つかりません'),
     retiredOrdersLead: t(
       locale,
-      '公開站不再顯示購票訂單。改從目錄或 LINE 找展覽。',
-      'The public site no longer shows ticket orders. Use the catalog or LINE instead.',
-      '公開サイトではチケット注文を表示しません。一覧か LINE で探してください。'
+      '請從「我的報名」或報名完成信中的連結開啟訂單。',
+      'Open the order from your registration confirmation or account.',
+      '申込み完了メールまたはアカウントから注文を開いてください。'
     ),
     plinthLot: t(
       locale,

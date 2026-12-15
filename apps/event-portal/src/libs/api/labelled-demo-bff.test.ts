@@ -18,15 +18,30 @@ describe('labelled-demo BFF', () => {
     assert.equal(catalog.items.some(event => event.id === 'event_react19'), true);
   });
 
-  it('returns 404 for retired checkout routes', async () => {
+  it('creates orders and issues tickets without payments', async () => {
+    resetLabelledDemoStore();
     const created = await handleLabelledDemoRequest(
       new Request('https://nx-event-portal.vercel.app/api/orders', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ eventId: 'event_react19' }),
+        body: JSON.stringify({
+          eventId: 'event_react19',
+          issueTickets: true,
+          data: { tickets: { 'event_react19-ticket-general': 1 }, settlement: 'free' },
+        }),
       })
     );
-    assert.equal(created.status, 404);
+    assert.equal(created.status, 201);
+    const order = (await created.json()) as { id: string; status: string };
+    assert.equal(order.status, 'confirmed');
+    const tickets = await handleLabelledDemoRequest(
+      new Request(
+        `https://nx-event-portal.vercel.app/api/orders/${order.id}/tickets`
+      )
+    );
+    assert.equal(tickets.status, 200);
+    const payload = (await tickets.json()) as { items: unknown[] };
+    assert.ok(payload.items.length >= 1);
   });
 
   it('returns 404 for unknown paths', async () => {

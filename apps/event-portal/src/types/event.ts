@@ -112,6 +112,8 @@ export interface Event {
   priceText?: string;
   /** Fixture / sample row — not an official listing */
   sample?: boolean;
+  /** Legacy mock-only field */
+  registrationFormTemplate?: unknown;
 }
 
 // UI 顯示用的 Event 類型（包含完整資訊）

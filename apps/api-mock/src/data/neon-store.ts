@@ -271,5 +271,33 @@ export function createNeonStore(databaseUrl: string): EventStackRepo {
       `) as { id: string }[];
       return rows.length > 0;
     },
+    async listOrders() {
+      throw new Error(
+        'Orders API requires EVENT_STACK_STORE=memory on Hobby mock'
+      );
+    },
+    async createOrder() {
+      throw new Error(
+        'Orders API requires EVENT_STACK_STORE=memory on Hobby mock'
+      );
+    },
+    async getOrder() {
+      return undefined;
+    },
+    async confirmOrder() {
+      return undefined;
+    },
+    async listTicketsByOrder() {
+      return [];
+    },
+    async getTicket() {
+      return undefined;
+    },
+    async verifyTicket() {
+      return undefined;
+    },
+    async checkInTicket() {
+      return undefined;
+    },
   };
 }

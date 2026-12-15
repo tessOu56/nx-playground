@@ -27,6 +27,12 @@ function match(
   pathname: string
 ): { name: string; params: Record<string, string> } | null {
   const eventsId = pathname.match(/^\/api\/events\/([^/]+)$/);
+  const ordersConfirm = pathname.match(/^\/api\/orders\/([^/]+)\/confirm$/);
+  const ordersTickets = pathname.match(/^\/api\/orders\/([^/]+)\/tickets$/);
+  const ticketsCheckIn = pathname.match(/^\/api\/tickets\/([^/]+)\/check-in$/);
+  const ticketsVerify = pathname.match(/^\/api\/tickets\/([^/]+)\/verify$/);
+  const ticketsId = pathname.match(/^\/api\/tickets\/([^/]+)$/);
+  const ordersId = pathname.match(/^\/api\/orders\/([^/]+)$/);
 
   if (method === 'GET' && pathname === '/api/events') {
     return { name: 'listEvents', params: {} };
@@ -34,12 +40,35 @@ function match(
   if (eventsId && method === 'GET') {
     return { name: 'getEvent', params: { id: eventsId[1] } };
   }
+  if (method === 'GET' && pathname === '/api/orders') {
+    return { name: 'listOrders', params: {} };
+  }
+  if (method === 'POST' && pathname === '/api/orders') {
+    return { name: 'createOrder', params: {} };
+  }
+  if (ordersConfirm && method === 'POST') {
+    return { name: 'confirmOrder', params: { id: ordersConfirm[1] } };
+  }
+  if (ordersTickets && method === 'GET') {
+    return { name: 'listOrderTickets', params: { id: ordersTickets[1] } };
+  }
+  if (ticketsCheckIn && method === 'POST') {
+    return { name: 'checkInTicket', params: { id: ticketsCheckIn[1] } };
+  }
+  if (ticketsVerify && method === 'GET') {
+    return { name: 'verifyTicket', params: { id: ticketsVerify[1] } };
+  }
+  if (ticketsId && method === 'GET') {
+    return { name: 'getTicket', params: { id: ticketsId[1] } };
+  }
+  if (ordersId && method === 'GET') {
+    return { name: 'getOrder', params: { id: ordersId[1] } };
+  }
   return null;
 }
 
 /**
- * Memory fixture BFF for the public labelled demo catalog.
- * Events only — checkout and payments are retired.
+ * Memory fixture BFF for the public labelled demo (catalog + registration, no payments).
  */
 export async function handleLabelledDemoRequest(
   request: Request
@@ -80,6 +109,82 @@ export async function handleLabelledDemoRequest(
         return json(404, { message: `Event ${route.params.id} not found` });
       }
       return json(200, event);
+    }
+    case 'listOrders':
+      return json(
+        200,
+        demoStore.listOrders({
+          userId: url.searchParams.get('userId') ?? undefined,
+          page: url.searchParams.get('page')
+            ? Number(url.searchParams.get('page'))
+            : undefined,
+          limit: url.searchParams.get('limit')
+            ? Number(url.searchParams.get('limit'))
+            : undefined,
+        })
+      );
+    case 'createOrder': {
+      const body = (await request.json().catch(() => ({}))) as Record<
+        string,
+        unknown
+      >;
+      const created = demoStore.createOrder({
+        eventId: String(body.eventId ?? ''),
+        userId: body.userId as string | undefined,
+        status: body.status as string | undefined,
+        data: body.data as Record<string, unknown> | undefined,
+        issueTickets: body.issueTickets === true,
+      });
+      if ('error' in created) {
+        return json(400, { message: created.error });
+      }
+      return json(201, created);
+    }
+    case 'getOrder': {
+      const order = demoStore.getOrder(route.params.id);
+      if (!order) {
+        return json(404, { message: `Order ${route.params.id} not found` });
+      }
+      return json(200, order);
+    }
+    case 'confirmOrder': {
+      const order = demoStore.confirmOrder(route.params.id);
+      if (!order) {
+        return json(404, { message: `Order ${route.params.id} not found` });
+      }
+      return json(200, order);
+    }
+    case 'listOrderTickets': {
+      const order = demoStore.getOrder(route.params.id);
+      if (!order) {
+        return json(404, { message: `Order ${route.params.id} not found` });
+      }
+      const items = demoStore.listTicketsByOrder(route.params.id);
+      return json(200, { items, total: items.length });
+    }
+    case 'getTicket': {
+      const ticket = demoStore.getTicket(route.params.id);
+      if (!ticket) {
+        return json(404, { message: `Ticket ${route.params.id} not found` });
+      }
+      return json(200, ticket);
+    }
+    case 'verifyTicket': {
+      const payload = demoStore.verifyTicket(route.params.id);
+      if (!payload) {
+        return json(404, { message: `Ticket ${route.params.id} not found` });
+      }
+      return json(200, payload);
+    }
+    case 'checkInTicket': {
+      const result = demoStore.checkInTicket(route.params.id);
+      if (result === undefined) {
+        return json(404, { message: `Ticket ${route.params.id} not found` });
+      }
+      if ('error' in result) {
+        return json(400, { message: result.error });
+      }
+      return json(200, result);
     }
     default:
       return json(501, { message: `No labelled-demo handler for ${route.name}` });

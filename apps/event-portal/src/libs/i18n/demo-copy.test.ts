@@ -50,7 +50,7 @@ describe('demo-copy', () => {
     assert.match(demoCopy('en').sessionNotFresh, /Sign in again/);
   });
 
-  it('localizes Japanese discovery copy and retired ticketing keys', () => {
+  it('localizes Japanese discovery and registration copy', () => {
     const copy = demoCopy('ja');
     assert.equal(copy.navEvents, '展覧会');
     assert.equal(copy.venue, '会場');
@@ -60,7 +60,7 @@ describe('demo-copy', () => {
     assert.equal(copy.searchEvents, '展覧会を検索');
     assert.equal(copy.skipToContent, '本文へスキップ');
     assert.equal(copy.langJa, '日本語');
-    assert.equal(copy.checkoutTitle, 'チケット販売は終了しました');
+    assert.equal(copy.checkoutTitle, 'イベント申込');
     assert.equal(copy.cash, '現地払い');
     assert.equal(copy.region.TOKYO, '東京');
   });
