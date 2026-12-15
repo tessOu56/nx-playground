@@ -9,6 +9,7 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 | Piece | URL | Role |
 | --- | --- | --- |
 | Event portal | https://nx-event-portal.vercel.app/zh-TW/events | C-end labelled demo |
+| Event CMS (optional) | https://nx-event-cms.vercel.app | Organizer sandbox (static Vite; BFF needs separate wiring) |
 | Hobby api-mock | https://nx-event-stack-api.vercel.app/api | Memory catalog + mock pay / tickets |
 | Nest API (STOP-015 Render) | set after Blueprint apply (`nx-event-stack-nest`) | Interview / funds path (not the public URL) |
 
@@ -32,6 +33,7 @@ ADMIN_API_TOKEN=<local server-only token for cron/collector only>
 | Project | Root | Role |
 | --- | --- | --- |
 | `nx-event-portal` | monorepo (`vercel.event-portal.json`) | Public Next |
+| `nx-event-cms` | monorepo (`vercel.event-cms.json`) | Organizer CMS static build (`dist/apps/event-cms`) |
 | `nx-event-stack-api` | `apps/api-mock` | Mock only |
 | `nx-event-stack-nest` | repo `render.yaml` | Nest + Prisma + Neon `DATABASE_URL` |
 
@@ -42,6 +44,28 @@ Hosted portal without owner LIFF env is a **labelled demo** (`user_demo`). Bindi
 Taipei catalog rows are collected from [文化部開放資料](https://cloud.culture.tw/) exhibition JSON (Taipei City only; summary + link, not full copyrighted text). Cron: `.github/workflows/collect-taipei.yml` (secret `COLLECTOR_DATABASE_URL`, role `event_collector`). Tokyo rows use official museum/RSS/open-data collectors (`.github/workflows/collect-tokyo.yml`; sources in `tools/collectors/tokyo/SOURCES.md`). See [`docs/runbooks/line-bot.md`](./runbooks/line-bot.md) for the one-time role password + secret steps.
 
 Public C-end uses Hobby **memory** api-mock for the fixture catalog. Nest + Neon is the write path for CMS and collectors.
+
+### One-time: Vercel project `nx-event-cms` (no CLI token on agent VMs)
+
+Cloudflare Pages in this repo only builds sandbox demos (`pages.yml`: angular-dashboard / vue-motion / MFE), **not** event-cms. Use a second Vercel project on the same GitHub repo:
+
+| Setting | Value |
+| --- | --- |
+| Project name | `nx-event-cms` |
+| Framework | Other |
+| Root directory | repository root |
+| Build & development settings | Import `vercel.event-cms.json` **or** set Install `pnpm install --frozen-lockfile`, Build `pnpm exec nx build @nx-playground/event-cms --skip-nx-cache`, Output `dist/apps/event-cms` |
+| SPA routing | Rewrite `/(.*)` → `/index.html` (included in `vercel.event-cms.json`) |
+
+**Production env (minimum for sandbox UI + fixture market view):**
+
+| Variable | Example | Notes |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | `https://nx-event-stack-api.vercel.app/api` | Mock BFF when wired; for labelled-demo-only, point at a mock that serves `GET /events` |
+| `VITE_AUTH_URL` | `https://nx-event-portal.vercel.app` | Better Auth UI origin for organizer login redirect |
+| `VITE_EVENT_STACK_LABELLED_DEMO_BFF` | `1` | Optional: align with portal labelled-demo fixtures when Nest is unreachable |
+
+Organizer **write** paths still need local Nest or hosted Nest (`EVENT_STACK_NEST_URL` on the CMS Vite BFF in dev; production wiring is owner-driven). The **Market analysis** page (`/ops/market`) reads the full catalog (including Taipei/Tokyo `source: sample` rows); the public portal lists **Metalcraft** fixtures only.
 
 ## Reset
 

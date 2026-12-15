@@ -11,6 +11,7 @@ import {
   settingsRoutes,
   demoRoutes,
   systemRoutes,
+  guideRoutes,
 } from './routes';
 
 export const router: ReturnType<typeof createBrowserRouter> =
@@ -25,4 +26,5 @@ export const router: ReturnType<typeof createBrowserRouter> =
     ...settingsRoutes,
     ...demoRoutes,
     ...systemRoutes,
+    ...guideRoutes,
   ]);

@@ -6,6 +6,8 @@
   "sidebar.navigation.users": "用戶管理",
   "sidebar.navigation.forms": "表單模板",
   "sidebar.navigation.ops": "營運殼（mock）",
+  "sidebar.navigation.market": "市場／競品概覽",
+  "sidebar.navigation.guide": "主辦指南（沙盒）",
   "sidebar.navigation.components": "組件範例",
   "sidebar.navigation.settings": "系統設定"
 }

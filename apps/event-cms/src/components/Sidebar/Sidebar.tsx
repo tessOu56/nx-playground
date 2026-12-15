@@ -12,6 +12,8 @@ import {
   X,
   Bell,
   ShieldAlert,
+  BookOpen,
+  BarChart3,
 } from 'lucide-react';
 import * as React from 'react';
 import { NavLink } from 'react-router-dom';
@@ -64,6 +66,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
       path: '/ops',
       label: t('sidebar.navigation.ops') as string,
       icon: ShieldAlert,
+    },
+    {
+      path: '/ops/market',
+      label: t('sidebar.navigation.market') as string,
+      icon: BarChart3,
+    },
+    {
+      path: '/guide',
+      label: t('sidebar.navigation.guide') as string,
+      icon: BookOpen,
     },
     {
       path: '/components',

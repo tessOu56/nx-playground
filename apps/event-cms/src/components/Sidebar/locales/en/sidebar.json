@@ -6,6 +6,8 @@
   "sidebar.navigation.users": "Users",
   "sidebar.navigation.forms": "Form Templates",
   "sidebar.navigation.ops": "Ops (mock)",
+  "sidebar.navigation.market": "Market snapshot",
+  "sidebar.navigation.guide": "Organizer guide (sandbox)",
   "sidebar.navigation.components": "Components",
   "sidebar.navigation.settings": "Settings"
 }
