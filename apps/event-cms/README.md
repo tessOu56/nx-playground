@@ -55,9 +55,11 @@ BETTER_AUTH_URL=http://localhost:3000
 - 專案名稱：`nx-event-cms`
 - 設定檔：repo 根 [`vercel.event-cms.json`](../../vercel.event-cms.json)
 - 建置：`pnpm exec nx build @nx-playground/event-cms`
-- 輸出：`apps/event-cms/dist`
+- 輸出：`dist/apps/event-cms`
 
-靜態託管不含 dev-only 的 `/cms-api` BFF；hosted 測試仍需對應的 API 與 auth 轉發策略（見 `docs/HOSTED-DEMO.md`）。
+靜態託管不含 dev-only 的 `/cms-api` BFF；hosted 測試仍需對應的 API 與 auth 轉發策略（見 [`docs/HOSTED-DEMO.md`](../../docs/HOSTED-DEMO.md) 的一次性 Vercel 表）。
+
+**Hosted URL（建立專案後）：** `https://nx-event-cms.vercel.app`
 
 ## 快速開始（本機）
 
