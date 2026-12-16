@@ -36,9 +36,18 @@ Extensions in baseline: **`pg_trgm`**, **`vector`**, plus SQL function `exhibiti
 
 **IAM:** `gcloud secrets versions access` needs **`roles/secretmanager.secretAccessor`** on `DATABASE_URL` for the deploy SA (viewer alone is not enough).
 
-## Reset + seed (PR B)
+## Reset + seed
 
-Operator workflow (manual `workflow_dispatch`): dry-run inventory, then `reset` with `confirm: RESET ep-broad-moon` (host guard). See workflow docs when merged.
+Workflow: [`.github/workflows/db-reset-seed.yml`](../../.github/workflows/db-reset-seed.yml) (`workflow_dispatch`).
+
+| Input | Meaning |
+|-------|---------|
+| `mode: dry-run` (default) | List schemas, tables, row estimates, `_prisma_migrations` — read-only |
+| `mode: reset` | Requires `confirm` = **`RESET ep-broad-moon`**; DSN host must contain **`ep-broad-moon-awmq3y5u`** |
+
+Reset steps: `DROP SCHEMA public CASCADE` → `CREATE SCHEMA public` → `prisma migrate deploy` → `SEED_MODE=prod-demo` seed ([`apps/api-server/prisma/seed.cjs`](../../apps/api-server/prisma/seed.cjs)).
+
+Then run [**Deploy event-stack API (Cloud Run)**](../../.github/workflows/deploy-api-cloud-run.yml) (`workflow_dispatch`).
 
 ## Related
 
