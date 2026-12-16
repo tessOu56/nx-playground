@@ -37,8 +37,9 @@ export function SessionSelector({ event }: SessionSelectorProps) {
     );
   };
 
-  // Check if session has any available tickets
+  // Sessions awaiting ticket types stay selectable so checkout can show empty state
   const hasAvailableTickets = (session: Session) => {
+    if (!session.tickets?.length) return true;
     return getRemainingTickets(session) > 0;
   };
 
