@@ -19,7 +19,11 @@ export function TicketSelector({ event }: TicketSelectorProps) {
     useCheckoutStore();
   const { addToast } = useToast();
 
-  if (!selectedSession) {
+  const selectedSessionData = event.sessions?.find(
+    (session: Session) => session.id === selectedSession
+  );
+
+  if (!selectedSession || !selectedSessionData) {
     return <TicketError type='no-session-selected' />;
   }
 
@@ -52,11 +56,6 @@ export function TicketSelector({ event }: TicketSelectorProps) {
     }
   };
 
-  // 找到選中的場次
-  const selectedSessionData = event.sessions?.find(
-    (session: Session) => session.id === selectedSession
-  );
-
   // 檢查是否有票券資料
   const hasTickets =
     selectedSessionData?.tickets && selectedSessionData.tickets.length > 0;
@@ -67,7 +66,7 @@ export function TicketSelector({ event }: TicketSelectorProps) {
 
   return (
     <div className='bg-white rounded-lg shadow-md p-6' data-ticket-selector>
-      <h2 className='text-xl font-semibold text-gray-900 mb-4'>選擇票卷</h2>
+      <h2 className='text-xl font-semibold text-gray-900 mb-4'>選擇票券</h2>
 
       <div className='space-y-4'>
         {selectedSessionData.tickets.map(ticket => {

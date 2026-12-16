@@ -1,25 +1,26 @@
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
 
-// import type { PaymentMethod } from '@/types';
+import {
+  getScopedTicketDetails,
+  getScopedTotalAmount,
+  getScopedTotalTickets,
+  reconcileCheckoutScope,
+} from './checkoutSelection';
+
+import type { Event, Session } from '@/types';
 
 // SSR 安全檢查
 const isClient = () => typeof window !== 'undefined';
 
 interface CheckoutUIState {
-  // 選中的場次 ID
+  eventId: string | null;
   selectedSession: string | null;
-
-  // 選中的票券數量 { ticketId: quantity }
   selectedTickets: { [key: string]: number };
-
-  // 選中的付款方式
   selectedPaymentMethod: string | null;
-
-  // 是否正在處理結帳
   isProcessing: boolean;
 
-  // Actions
+  reconcileEventContext: (eventId: string, sessions: Session[] | undefined) => void;
   setSelectedSession: (sessionId: string | null) => void;
   setSelectedTickets: (tickets: { [key: string]: number }) => void;
   updateTicketQuantity: (ticketId: string, quantity: number) => void;
@@ -27,14 +28,11 @@ interface CheckoutUIState {
   setProcessing: (processing: boolean) => void;
   clearCheckoutData: () => void;
 
-  // 計算總金額和總票數的輔助方法
-  getTotalAmount: (event: unknown) => number;
-  getTotalTickets: () => number;
-  canProceed: () => boolean;
-
-  // 獲取選中的場次和票券詳情
-  getSelectedSessionData: (event: unknown) => unknown;
-  getSelectedTicketDetails: (event: unknown) => Array<{
+  getTotalAmount: (event: Event) => number;
+  getTotalTickets: (event: Event) => number;
+  canProceed: (event: Event) => boolean;
+  getSelectedSessionData: (event: Event) => Session | null;
+  getSelectedTicketDetails: (event: Event) => Array<{
     name: string;
     quantity: number;
     price: number;
@@ -42,33 +40,25 @@ interface CheckoutUIState {
   }>;
 }
 
-// 創建 SSR 安全的 store
+const emptyCheckoutState = {
+  eventId: null as string | null,
+  selectedSession: null as string | null,
+  selectedTickets: {} as { [key: string]: number },
+  selectedPaymentMethod: null as string | null,
+  isProcessing: false,
+};
+
 const createCheckoutStore = () => {
   if (!isClient()) {
-    // SSR 階段：返回空的 store 實例
     return create<CheckoutUIState>()(() => ({
-      selectedSession: null,
-      selectedTickets: {},
-      selectedPaymentMethod: null,
-      isProcessing: false,
-      setSelectedSession: (_sessionId: string | null) => {
-        // SSR placeholder
-      },
-      setSelectedTickets: (_tickets: { [key: string]: number }) => {
-        // SSR placeholder
-      },
-      updateTicketQuantity: (_ticketId: string, _quantity: number) => {
-        // SSR placeholder
-      },
-      setSelectedPaymentMethod: (_method: string | null) => {
-        // SSR placeholder
-      },
-      setProcessing: (_processing: boolean) => {
-        // SSR placeholder
-      },
-      clearCheckoutData: () => {
-        // SSR placeholder
-      },
+      ...emptyCheckoutState,
+      reconcileEventContext: () => {},
+      setSelectedSession: () => {},
+      setSelectedTickets: () => {},
+      updateTicketQuantity: () => {},
+      setSelectedPaymentMethod: () => {},
+      setProcessing: () => {},
+      clearCheckoutData: () => {},
       getTotalAmount: () => 0,
       getTotalTickets: () => 0,
       canProceed: () => false,
@@ -77,26 +67,47 @@ const createCheckoutStore = () => {
     }));
   }
 
-  // 客戶端：使用完整的 store 配置
   return create<CheckoutUIState>()(
     devtools(
       persist(
         (set, get) => ({
-          selectedSession: null,
-          selectedTickets: {},
-          selectedPaymentMethod: null,
-          isProcessing: false,
+          ...emptyCheckoutState,
+
+          reconcileEventContext: (eventId, sessions) => {
+            const current = get();
+            const next = reconcileCheckoutScope(eventId, sessions, {
+              eventId: current.eventId,
+              selectedSession: current.selectedSession,
+              selectedTickets: current.selectedTickets,
+            });
+            if (
+              next.eventId === current.eventId &&
+              next.selectedSession === current.selectedSession &&
+              JSON.stringify(next.selectedTickets) ===
+                JSON.stringify(current.selectedTickets)
+            ) {
+              return;
+            }
+            set(
+              {
+                eventId: next.eventId,
+                selectedSession: next.selectedSession,
+                selectedTickets: next.selectedTickets,
+                ...(current.eventId !== eventId
+                  ? { selectedPaymentMethod: null }
+                  : {}),
+              },
+              false,
+              'reconcileEventContext'
+            );
+          },
 
           setSelectedSession: (sessionId: string | null) => {
-            set({ selectedSession: sessionId }, false, 'setSelectedSession');
-            // 選擇新場次時清空票券選擇
-            if (sessionId) {
-              set(
-                { selectedTickets: {} },
-                false,
-                'clearTicketsOnSessionChange'
-              );
-            }
+            set(
+              { selectedSession: sessionId, selectedTickets: {} },
+              false,
+              'setSelectedSession'
+            );
           },
 
           setSelectedTickets: (tickets: { [key: string]: number }) => {
@@ -129,100 +140,52 @@ const createCheckoutStore = () => {
           },
 
           clearCheckoutData: () => {
-            set(
-              {
-                selectedSession: null,
-                selectedTickets: {},
-                selectedPaymentMethod: null,
-                isProcessing: false,
-              },
-              false,
-              'clearCheckoutData'
+            set({ ...emptyCheckoutState }, false, 'clearCheckoutData');
+          },
+
+          getTotalAmount: (event: Event) => {
+            const { selectedSession, selectedTickets } = get();
+            return getScopedTotalAmount(event, selectedSession, selectedTickets);
+          },
+
+          getTotalTickets: (event: Event) => {
+            const { selectedSession, selectedTickets } = get();
+            return getScopedTotalTickets(
+              event,
+              selectedSession,
+              selectedTickets
             );
           },
 
-          getTotalAmount: (event: unknown) => {
-            const { selectedTickets } = get();
-            const eventData = event as {
-              sessions?: Array<{
-                tickets?: Array<{ id: string; price: number }>;
-              }>;
-            };
-            return Object.entries(selectedTickets).reduce(
-              (sum, [ticketId, quantity]) => {
-                const ticket = eventData?.sessions
-                  ?.flatMap(s => s.tickets ?? [])
-                  .find(t => t.id === ticketId);
-                return sum + (ticket ? ticket.price * quantity : 0);
-              },
-              0
-            );
-          },
-
-          getTotalTickets: () => {
-            const { selectedTickets } = get();
-            return Object.values(selectedTickets).reduce(
-              (sum, quantity) => sum + quantity,
-              0
-            );
-          },
-
-          canProceed: () => {
+          canProceed: (event: Event) => {
             const { selectedSession, selectedPaymentMethod } = get();
-            const totalTickets = get().getTotalTickets();
+            const totalTickets = get().getTotalTickets(event);
             return Boolean(
               selectedSession && totalTickets > 0 && selectedPaymentMethod
             );
           },
 
-          getSelectedSessionData: (event: unknown) => {
+          getSelectedSessionData: (event: Event) => {
             const { selectedSession } = get();
-            const eventData = event as {
-              sessions?: Array<{ id: string; name: string; time: string }>;
-            };
             return (
-              eventData?.sessions?.find(
-                session => session.id === selectedSession
-              ) ?? null
+              event.sessions?.find(session => session.id === selectedSession) ??
+              null
             );
           },
 
-          getSelectedTicketDetails: (event: unknown) => {
+          getSelectedTicketDetails: (event: Event) => {
             const { selectedSession, selectedTickets } = get();
-            const eventData = event as {
-              currency?: 'TWD' | 'JPY';
-              sessions?: Array<{
-                id: string;
-                tickets?: Array<{
-                  id: string;
-                  name: string;
-                  price: number;
-                  currency?: 'TWD' | 'JPY';
-                }>;
-              }>;
-            };
-
-            const selectedSessionData = eventData?.sessions?.find(
-              session => session.id === selectedSession
-            );
-            const eventCurrency = eventData?.currency ?? 'TWD';
-
-            return (
-              selectedSessionData?.tickets
-                ?.filter(ticket => selectedTickets[ticket.id] > 0)
-                .map(ticket => ({
-                  name: ticket.name,
-                  quantity: selectedTickets[ticket.id],
-                  price: ticket.price,
-                  currency: ticket.currency ?? eventCurrency,
-                })) ?? []
+            return getScopedTicketDetails(
+              event,
+              selectedSession,
+              selectedTickets
             );
           },
         }),
         {
-          name: 'checkout-ui-store',
-          // 持久化結帳狀態，但不持久化處理狀態
+          name: 'checkout-ui-store-v2',
           partialize: state => ({
+            eventId: state.eventId,
             selectedSession: state.selectedSession,
             selectedTickets: state.selectedTickets,
             selectedPaymentMethod: state.selectedPaymentMethod,

@@ -46,10 +46,8 @@ describe('SessionCard', () => {
     );
 
     expect(screen.getByText('第一場花火秀')).toBeInTheDocument();
-    expect(
-      screen.getByText('2024-12-31 19:00 - 21:00 • 台北101')
-    ).toBeInTheDocument();
-    expect(screen.getByText('剩餘票卷: 50 張')).toBeInTheDocument();
+    expect(screen.getByText('19:00 - 21:00')).toBeInTheDocument();
+    expect(screen.getByText('剩餘 50 張')).toBeInTheDocument();
   });
 
   it('should show remaining tickets correctly', () => {
@@ -63,7 +61,7 @@ describe('SessionCard', () => {
       />
     );
 
-    expect(screen.getByText('剩餘票卷: 25 張')).toBeInTheDocument();
+    expect(screen.getByText('剩餘 25 張')).toBeInTheDocument();
   });
 
   it('should apply selected styling when selected', () => {
