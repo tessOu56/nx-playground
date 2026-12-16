@@ -92,7 +92,9 @@ Node **24**, multi-stage, non-root `nestjs`, `0.0.0.0:$PORT`. Health: `GET /heal
 
 ## Point frontends at the new API
 
-`https://<cloud-run-url>/api` → `NEXT_PUBLIC_API_BASE_URL`, `VITE_API_BASE_URL`, `EVENT_STACK_NEST_URL`.
+Operator checklist: [vercel-cloud-run-cutover.md](vercel-cloud-run-cutover.md).
+
+`https://<cloud-run-url>/api` → Vercel `NEXT_PUBLIC_API_BASE_URL` (portal), `EVENT_STACK_NEST_URL` (CMS BFF). Set `EVENT_STACK_LABELLED_DEMO_BFF=0` on portal when using Nest.
 
 ## Cost guard ($5/month)
 

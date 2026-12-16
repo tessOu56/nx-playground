@@ -14,7 +14,7 @@ function envApiBase(env: NodeJS.ProcessEnv | undefined): string {
 /**
  * Public C-end on Vercel should not call the mis-deployed Hobby mock host
  * (it is the Next portal). Same-origin labelled-demo BFF is memory fixtures,
- * not the Nest funds path. Render / localhost Nest URLs are left alone.
+ * not the Nest funds path. Explicit https API bases (e.g. Cloud Run) are left alone.
  */
 export function shouldUseLabelledDemoBff(
   env: NodeJS.ProcessEnv | undefined = typeof process !== 'undefined'
