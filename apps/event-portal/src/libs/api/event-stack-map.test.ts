@@ -138,7 +138,7 @@ describe('event-stack catalog map', () => {
 
   it('maps exhibition catalog fields and does not invent tickets', () => {
     const event = toPortalEvent({
-      id: 'event_sample_tfam',
+      id: 'event_ext_tfam_ispy_love',
       title: '[Sample] TFAM — Contemporary Taiwan',
       description: 'Sample catalog data',
       location: '台北市中山區中山北路三段181號',
@@ -173,7 +173,7 @@ describe('event-stack catalog map', () => {
 
   it('does not render javascript or localhost images from catalog JSON', () => {
     const event = toPortalEvent({
-      id: 'event_sample_tfam',
+      id: 'event_ext_tfam_ispy_love',
       title: 'TFAM',
       startDate: '2026-10-04T01:00:00.000Z',
       endDate: '2026-12-27T10:00:00.000Z',
@@ -204,7 +204,7 @@ describe('event-stack catalog map', () => {
         data: { kind: 'exhibition' },
       },
       {
-        id: 'event_sample_tfam',
+        id: 'event_ext_tfam_ispy_love',
         title: '[Sample] TFAM — Contemporary Taiwan',
         startDate: '2026-10-04T01:00:00.000Z',
         endDate: '2026-12-27T10:00:00.000Z',

@@ -11,7 +11,7 @@ describe('labelled-demo catalog fallback', () => {
       const events = await fetchPortalEvents();
       assert.ok(events.length >= 8);
       assert.equal(events.every(event => event.sample !== true), true);
-      assert.equal(events.some(event => event.id === 'event_sample_tfam'), false);
+      assert.equal(events.some(event => event.id === 'event_ext_tfam_ispy_love'), false);
       assert.equal(
         events.some(event => event.id === 'event_mc_forged_light'),
         true
@@ -35,13 +35,13 @@ describe('labelled-demo catalog fallback', () => {
     process.env.EVENT_STACK_LABELLED_DEMO_BFF = '1';
     try {
       const anvil = await fetchPortalEvent('event_mc_anvil_open');
-      assert.deepEqual(anvil.faq, []);
-      assert.deepEqual(anvil.speakers, []);
+      assert.ok(anvil.faq.length >= 1);
+      assert.ok(anvil.speakers.length >= 1);
       assert.equal(anvil.price, 1200);
 
       const forged = await fetchPortalEvent('event_mc_forged_light');
-      assert.deepEqual(forged.faq, []);
-      assert.deepEqual(forged.speakers, []);
+      assert.ok(forged.faq.length >= 1);
+      assert.ok(forged.speakers.length >= 1);
       assert.equal(forged.price, 200);
       assert.ok(forged.venue.mapQuery);
 

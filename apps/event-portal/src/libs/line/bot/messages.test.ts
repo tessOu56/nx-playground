@@ -19,7 +19,7 @@ describe('LINE reply messages', () => {
     const message = exhibitionCarousel(
       [
         {
-          id: 'event_sample_tfam',
+          id: 'event_ext_tfam_ispy_love',
           title: 'TFAM',
           location: '台北市中山區中山北路三段181號',
           startDate: new Date('2026-10-04T01:00:00.000Z'),
@@ -42,7 +42,7 @@ describe('LINE reply messages', () => {
     assert.match(json, /NT\$30/);
     assert.match(
       json,
-      /https:\/\/nx-event-portal\.vercel\.app\/ja\/events\/event_sample_tfam/
+      /https:\/\/nx-event-portal\.vercel\.app\/ja\/events\/event_ext_tfam_ispy_love/
     );
   });
 });
