@@ -38,8 +38,8 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   } | null;
   const selectedTicketDetails = getSelectedTicketDetails(event);
   const totalAmount = getTotalAmount(event);
-  const totalTickets = getTotalTickets();
-  const canProceedToNext = canProceed();
+  const totalTickets = getTotalTickets(event);
+  const canProceedToNext = canProceed(event);
 
   // 檢查是否有錯誤狀態
   const hasError = !event?.sessions || event.sessions.length === 0;
@@ -129,7 +129,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
           {/* 總計 */}
           <div className='flex items-center justify-between pt-2 border-t border-gray-200'>
             <div className='text-sm text-gray-600'>
-              {totalTickets > 0 ? `共 ${totalTickets} 張票卷` : '尚未選擇票卷'}
+              {totalTickets > 0 ? `共 ${totalTickets} 張票券` : '尚未選擇票券'}
             </div>
             <div className='text-xl font-bold text-blue-600'>
               {formatMoney(totalAmount, summaryCurrency, locale)}
@@ -161,7 +161,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
           </p>
         ) : !canProceedToNext ? (
           <p className='text-xs text-gray-500 mt-2 text-center'>
-            請先選擇場次、票卷和付款方式
+            請先選擇場次、票券和付款方式
           </p>
         ) : null}
       </div>

@@ -33,7 +33,7 @@ export function TicketCard({
         <div className='flex-1'>
           <h4 className='font-medium text-gray-900 text-lg'>{ticket.name}</h4>
           <p className='text-sm text-gray-600'>
-            {ticket.description ?? '標準票卷'}
+            {ticket.description ?? '標準票券'}
           </p>
         </div>
         <div className='text-right'>

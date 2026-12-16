@@ -21,6 +21,7 @@ import {
 import { useToast } from '@/components';
 import { useEvent } from '@/libs/api/hooks';
 import { useCheckoutStore } from '@/stores/checkoutStore';
+import { shouldShowOrderSummary } from '@/stores/checkoutSelection';
 import { canSellTicket } from '@/libs/utils/eventUtils';
 import type { Session, SessionTicket, PaymentMethod } from '@/types';
 
@@ -43,10 +44,18 @@ export function CheckoutClient({
   const { addToast } = useToast();
 
   // 使用 checkout store
-  const { setSelectedSession, setSelectedTickets } = useCheckoutStore();
+  const { reconcileEventContext, setSelectedSession, setSelectedTickets } =
+    useCheckoutStore();
+  const selectedSession = useCheckoutStore(state => state.selectedSession);
 
   // 從快取讀取事件資料
   const { data: event, isLoading, error } = useEvent(eventId);
+
+  useEffect(() => {
+    if (event?.sessions) {
+      reconcileEventContext(eventId, event.sessions);
+    }
+  }, [eventId, event?.sessions, reconcileEventContext]);
 
   // 從 URL 參數中獲取預選的場次和票券
   useEffect(() => {
@@ -122,11 +131,16 @@ export function CheckoutClient({
     );
   }
 
-  const canRegister = event.sessions.some(session =>
-    session.tickets.some(ticket =>
+  const canRegister = event.sessions.some(session => {
+    if (!session.tickets?.length) {
+      return true;
+    }
+    return session.tickets.some(ticket =>
       canSellTicket(event.date, ticket.availableQuantity, ticket)
-    )
-  );
+    );
+  });
+
+  const showOrderSummary = shouldShowOrderSummary(event, selectedSession);
 
   if (!canRegister) {
     return (
@@ -150,8 +164,9 @@ export function CheckoutClient({
       {/* 付款方式選擇 */}
       <PaymentMethodSelector paymentMethods={paymentMethods} />
 
-      {/* 訂單總計 */}
-      <OrderSummary event={event} locale={locale} />
+      {showOrderSummary ? (
+        <OrderSummary event={event} locale={locale} />
+      ) : null}
     </div>
   );
 }

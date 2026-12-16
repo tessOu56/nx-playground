@@ -586,6 +586,346 @@
       "currency": "TWD"
     },
     {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "workshop",
+        "jewelry",
+        "taipei"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_taipei_silver_ring",
+      "title": "Silver Ring Lab — 銀戒鍛造入門",
+      "description": "週末兩日班：鋸切、退火、敲圓到拋光，完成一枚純銀戒指；費用含材料，NT$ 現場收取。",
+      "location": "台北市萬華區西園路一段 278 號 3F",
+      "startDate": "2027-03-14T02:00:00.000Z",
+      "endDate": "2027-03-15T09:00:00.000Z",
+      "maxAttendees": 16,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-taipei-silver-ring-2027",
+      "contentHash": "metalcraft:taipei-silver-ring",
+      "priceText": "NT$3,200 現場",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "週末兩日班：鋸切、退火、敲圓到拋光，完成一枚純銀戒指；費用含材料，NT$ 現場收取。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "龍山寺站 3 號出口步行 8 分鐘。",
+          "mapQuery": "西園路一段278號",
+          "lat": 25.0355,
+          "lng": 121.4998
+        },
+        "sessions": [
+          {
+            "id": "event_mc_taipei_silver_ring-session-sat",
+            "name": "週六全天班",
+            "date": "2027-03-14",
+            "time": "10:00",
+            "capacity": 8,
+            "tickets": [
+              {
+                "id": "event_mc_taipei_silver_ring-ticket-sat",
+                "name": "材料包＋教學",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 3200,
+                "totalQuantity": 8,
+                "availableQuantity": 8,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-03-14T06:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "id": "event_mc_taipei_silver_ring-session-sun",
+            "name": "週日全天班",
+            "date": "2027-03-15",
+            "time": "10:00",
+            "capacity": 8,
+            "tickets": [
+              {
+                "id": "event_mc_taipei_silver_ring-ticket-sun",
+                "name": "材料包＋教學",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 3200,
+                "totalQuantity": 8,
+                "availableQuantity": 8,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-03-15T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "workshop",
+        "category": "珠寶金工",
+        "image": "https://picsum.photos/seed/mc_silver_ring/1200/640"
+      },
+      "currency": "TWD"
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "workshop",
+        "jewelry",
+        "tokyo"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_tokyo_pierce",
+      "title": "Tokyo Pierce Studio — ピアス彫金一日講座",
+      "description": "東京谷中銀座の小さな工房で、真鍮からピアスを一枚完成。材料込み、円現地払い。日英對應。",
+      "location": "東京都台東區谷中 3-16-17",
+      "startDate": "2027-05-09T01:00:00.000Z",
+      "endDate": "2027-05-09T06:30:00.000Z",
+      "maxAttendees": 10,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-tokyo-pierce-2027",
+      "contentHash": "metalcraft:tokyo-pierce",
+      "priceText": "¥8,800 現地",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "東京谷中銀座の小さな工房で、真鍮からピアスを一枚完成。材料込み、円現地払い。日英対應。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "日暮里站西口步行 5 分。",
+          "mapQuery": "谷中三丁目",
+          "lat": 35.724,
+          "lng": 139.765
+        },
+        "sessions": [
+          {
+            "id": "event_mc_tokyo_pierce-session",
+            "name": "午後班",
+            "date": "2027-05-09",
+            "time": "13:00",
+            "capacity": 10,
+            "tickets": [
+              {
+                "id": "event_mc_tokyo_pierce-ticket",
+                "name": "ワークショップ席",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 8800,
+                "totalQuantity": 10,
+                "availableQuantity": 10,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-05-09T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "workshop",
+        "category": "珠寶金工",
+        "image": "https://picsum.photos/seed/mc_tokyo_pierce/1200/640"
+      },
+      "currency": "JPY"
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "market",
+        "taipei"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_huashan_market",
+      "title": "Huashan Forge Market — 華山金工小物市集",
+      "description": "華山文創園區北側走廊：20 攤金工與首飾獨立品牌，示範鍛打與拉絲，免費入場。",
+      "location": "台北市中正區八德路一段 1 號",
+      "startDate": "2027-06-20T03:00:00.000Z",
+      "endDate": "2027-06-20T11:00:00.000Z",
+      "maxAttendees": 800,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-huashan-market-2027",
+      "contentHash": "metalcraft:huashan-market",
+      "priceText": "Free",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "華山文創園區北側走廊：20 攤金工與首飾獨立品牌，示範鍛打與拉絲，免費入場。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運善導寺站 6 號出口。",
+          "mapQuery": "華山1914",
+          "lat": 25.0442,
+          "lng": 121.5296
+        },
+        "sessions": [
+          {
+            "id": "event_mc_huashan_market-session",
+            "name": "市集日",
+            "date": "2027-06-20",
+            "time": "11:00",
+            "capacity": 800,
+            "tickets": [
+              {
+                "id": "event_mc_huashan_market-ticket",
+                "name": "免費入場",
+                "description": "免費入場，現場無線上刷卡",
+                "price": 0,
+                "totalQuantity": 800,
+                "availableQuantity": 800,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-06-20T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "市集",
+        "image": "https://picsum.photos/seed/mc_huashan_market/1200/640"
+      },
+      "currency": "TWD"
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "tokyo"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_tokyo_gallery_night",
+      "title": "Tokyo Gallery Night — 金工夜間導覽",
+      "description": "清澄白河ギャラリー連携：6 室の小型金工展、ナイトツアー付き。現地円払い。",
+      "location": "東京都江東區清澄 3-8-10",
+      "startDate": "2027-07-18T09:00:00.000Z",
+      "endDate": "2027-07-18T12:00:00.000Z",
+      "maxAttendees": 45,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-tokyo-gallery-night-2027",
+      "contentHash": "metalcraft:tokyo-gallery-night",
+      "priceText": "¥2,200 現地",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "清澄白河ギャラリー連携：6 室の小型金工展、ナイトツアー付き。現地円払い。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "清澄白河站 A1 出口步行 4 分。",
+          "mapQuery": "清澄白河",
+          "lat": 35.6828,
+          "lng": 139.7986
+        },
+        "sessions": [
+          {
+            "id": "event_mc_tokyo_gallery_night-session",
+            "name": "夜間導覽",
+            "date": "2027-07-18",
+            "time": "18:00",
+            "capacity": 45,
+            "tickets": [
+              {
+                "id": "event_mc_tokyo_gallery_night-ticket",
+                "name": "導覽＋入場",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 2200,
+                "totalQuantity": 45,
+                "availableQuantity": 45,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-07-18T06:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "展覽",
+        "image": "https://picsum.photos/seed/mc_tokyo_gallery/1200/640"
+      },
+      "currency": "JPY"
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "workshop",
+        "tickets-pending"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_ticket_tbd",
+      "title": "Hammer & Fire II — 進階鍛接（票種待公告）",
+      "description": "第二梯進階鍛接與火法上色，主辦方正在確認席次與材料費；可先收藏活動，票種上架後開放報名。",
+      "location": "新北市三重區重新路四段 12 號",
+      "startDate": "2027-10-24T02:00:00.000Z",
+      "endDate": "2027-10-24T08:00:00.000Z",
+      "maxAttendees": 18,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-hammer-fire-ii-2027",
+      "contentHash": "metalcraft:hammer-fire-ii",
+      "priceText": "票價待公告",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "第二梯進階鍛接與火法上色，主辦方正在確認席次與材料費；可先收藏活動，票種上架後開放報名。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運先嗇宮站 1 號出口。",
+          "mapQuery": "重新路四段12號",
+          "lat": 25.065,
+          "lng": 121.485
+        },
+        "sessions": [
+          {
+            "id": "event_mc_ticket_tbd-session",
+            "name": "全日班（席次待確認）",
+            "date": "2027-10-24",
+            "time": "10:00",
+            "capacity": 18,
+            "tickets": []
+          }
+        ],
+        "kind": "workshop",
+        "category": "工作坊",
+        "image": "https://picsum.photos/seed/mc_hammer_fire2/1200/640"
+      },
+      "currency": "TWD"
+    },
+    {
       "id": "event_nestjs",
       "title": "NestJS 實戰工作坊",
       "description": "一天把 OpenAPI、Prisma 與模組邊界走完。報名已截止，活動尚未舉行。",

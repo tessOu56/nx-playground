@@ -153,9 +153,9 @@ export function demoCopy(locale: string | undefined) {
     registerCtaTitle: t(locale, '報名參加', 'Register', '申し込む'),
     registerCtaHint: t(
       locale,
-      'Metalcraft 主辦活動：免費或現場付費，報名後取得 QR 票券。',
-      'Metalcraft-hosted: free or pay on site—get a QR ticket after you register.',
-      'Metalcraft 主催：無料または現地払い。申込み後 QR チケット。'
+      'Metalcraft 主辦活動：免費或現場付費。此處模擬報名，不會扣款；票價為現場費用。',
+      'Metalcraft-hosted: free or pay on site. Registration here is simulated—no charge; admission is paid on site.',
+      'Metalcraft 主催：無料または現地払い。ここでは申込みを模擬し、課金はありません。料金は現地払いです。'
     ),
     registerCtaButton: t(locale, '前往報名', 'Register now', '申し込みへ'),
     marketEventHint: t(
