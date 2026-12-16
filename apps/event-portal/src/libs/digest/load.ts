@@ -34,9 +34,12 @@ function toDigestExhibition(
   row: Record<string, unknown>
 ): DigestExhibition | null {
   const city = asCity(row.region ?? row.city);
-  const startDate = asDate(row.startDate);
-  const endDate = asDate(row.endDate);
-  const createdAt = asDate(row.createdAt) ?? asDate(row.lastSeenAt) ?? startDate;
+  const startDate = asDate(row.startDate ?? row.start_date);
+  const endDate = asDate(row.endDate ?? row.end_date);
+  const createdAt =
+    asDate(row.createdAt ?? row.created_at) ??
+    asDate(row.lastSeenAt ?? row.last_seen_at) ??
+    startDate;
   const id = typeof row.id === 'string' ? row.id.trim() : '';
   const title = typeof row.title === 'string' ? row.title.trim() : '';
   if (!city || !startDate || !endDate || !createdAt || !id || !title) {
@@ -92,19 +95,19 @@ export async function loadDigestExhibitionsSql(
       id,
       title,
       location,
-      "startDate",
-      "endDate",
+      start_date,
+      end_date,
       region,
-      "createdAt",
-      "lastSeenAt"
+      created_at,
+      last_seen_at
     FROM events
     WHERE status = 'published'
       AND region::text IN ('TAIPEI', 'TOKYO')
       AND (
-        ("startDate" >= ${window.weekStart} AND "startDate" < ${window.weekEnd})
-        OR ("createdAt" >= ${window.lookbackStart} AND "createdAt" <= ${window.weekStart})
+        (start_date >= ${window.weekStart} AND start_date < ${window.weekEnd})
+        OR (created_at >= ${window.lookbackStart} AND created_at <= ${window.weekStart})
       )
-    ORDER BY "startDate" ASC
+    ORDER BY start_date ASC
     LIMIT 80
   `;
   return rows

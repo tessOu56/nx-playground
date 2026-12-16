@@ -65,12 +65,15 @@ function mapRow(row: Record<string, unknown>): CatalogEvent {
     id: String(row.id),
     title: String(row.title),
     location: row.location == null ? null : String(row.location),
-    startDate: asDate(row.startDate),
-    endDate: asDate(row.endDate),
+    startDate: asDate(row.startDate ?? row.start_date),
+    endDate: asDate(row.endDate ?? row.end_date),
     timezone: row.timezone == null ? null : String(row.timezone),
-    priceText: row.priceText == null ? null : String(row.priceText),
+    priceText:
+      row.priceText == null && row.price_text == null
+        ? null
+        : String(row.priceText ?? row.price_text),
     region: row.region === 'TOKYO' || row.region === 'TAIPEI' ? row.region : null,
-    sourceUrl: publicHttpsUrl(row.sourceUrl),
+    sourceUrl: publicHttpsUrl(row.sourceUrl ?? row.source_url),
     tags: asTags(row.tags),
     imageUrl: publicHttpsUrl(row.imageUrl),
     rank: Number(row.rank ?? 0),
@@ -90,12 +93,12 @@ async function searchRegion(
       id,
       title,
       location,
-      "startDate",
-      "endDate",
+      start_date,
+      end_date,
       timezone,
-      "priceText",
+      price_text,
       region,
-      "sourceUrl",
+      source_url,
       tags,
       data->>'image' AS "imageUrl",
       GREATEST(
@@ -106,8 +109,8 @@ async function searchRegion(
     FROM events
     WHERE status = 'published'
       AND region::text = ${region}
-      AND "endDate" >= ${window.start}
-      AND "startDate" <= ${window.end}
+      AND end_date >= ${window.start}
+      AND start_date <= ${window.end}
       AND (
         ${keyword} = ''
         OR title ILIKE ${like}
@@ -117,7 +120,7 @@ async function searchRegion(
         OR similarity(COALESCE(location, ''), ${keyword}) >= 0.12
         OR similarity(array_to_string(tags, ' '), ${keyword}) >= 0.12
       )
-    ORDER BY rank DESC, "startDate" ASC
+    ORDER BY rank DESC, start_date ASC
     LIMIT ${limit}
   `;
   return rows.map(mapRow);

@@ -6,5 +6,4 @@ if [ -z "${DATABASE_URL:-}" ]; then
   exit 1
 fi
 
-npx prisma migrate deploy --schema=apps/api-server/prisma/schema.prisma
 exec node dist/apps/api-server/main.js

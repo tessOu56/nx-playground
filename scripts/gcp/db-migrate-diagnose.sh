@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 SCHEMA=apps/api-server/prisma/schema.prisma
-FAILED_MIGRATION='20261019120000_exhibition_catalog'
+BASELINE_MIGRATION='20261216150000_baseline'
 
 if [[ -z "${DATABASE_URL:-}" ]]; then
   echo 'DATABASE_URL is not set (workflow should load from Secret Manager).' >&2
@@ -18,7 +18,6 @@ if ! command -v psql >/dev/null 2>&1; then
   exit 1
 fi
 
-# Connect via DATABASE_URL env (masked in CI). Avoid echoing the URL.
 psql_q() {
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -q "$@"
 }
@@ -45,38 +44,33 @@ ORDER BY started_at;
 "
 
 echo
-echo "== _prisma_migrations row: ${FAILED_MIGRATION} =="
+echo "== Baseline row: ${BASELINE_MIGRATION} =="
 psql_q -c "
-SELECT
-  migration_name,
-  started_at,
-  finished_at,
-  rolled_back_at,
-  applied_steps_count,
-  CASE WHEN logs IS NULL THEN NULL ELSE left(logs, 500) END AS logs_preview
+SELECT migration_name, started_at, finished_at, rolled_back_at
 FROM \"_prisma_migrations\"
-WHERE migration_name = '${FAILED_MIGRATION}';
+WHERE migration_name = '${BASELINE_MIGRATION}';
 "
 
 echo
-echo "== Artifact checks for ${FAILED_MIGRATION} (see migration.sql) =="
-
-echo '-- Expected enum "ExhibitionRegion" (TAIPEI, TOKYO):'
+echo '== Core tables (public) =='
 psql_q -c "
-SELECT t.typname AS enum_name, e.enumlabel AS label
-FROM pg_type t
-JOIN pg_enum e ON e.enumtypid = t.oid
-WHERE t.typname = 'ExhibitionRegion'
-ORDER BY e.enumsortorder;
-" || echo '(query failed — enum may be missing)'
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE'
+ORDER BY table_name;
+"
 
+echo
+echo '== events catalog columns (snake_case baseline) =='
 expected_columns=(
-  region timezone source sourceUrl externalId contentHash tags priceText lastSeenAt
+  region timezone source source_url external_id content_hash tags price_text last_seen_at
+  search_document search_tsv
 )
 cols_csv=$(IFS=,; echo "${expected_columns[*]}")
-echo "-- Expected columns on public.events: ${cols_csv}"
+echo "-- Expected: ${cols_csv}"
 psql_q -c "
-SELECT column_name, data_type, udt_name, is_nullable, column_default
+SELECT column_name, data_type, udt_name
 FROM information_schema.columns
 WHERE table_schema = 'public'
   AND table_name = 'events'
@@ -84,25 +78,23 @@ WHERE table_schema = 'public'
 ORDER BY column_name;
 "
 
-echo '-- Expected indexes on events:'
+echo '-- Key indexes on events:'
 psql_q -c "
-SELECT indexname, indexdef
+SELECT indexname
 FROM pg_indexes
 WHERE schemaname = 'public'
   AND tablename = 'events'
   AND indexname IN (
-    'events_source_externalId_key',
-    'events_region_idx',
-    'events_lastSeenAt_idx'
+    'events_source_external_id_key',
+    'events_search_tsv_idx',
+    'events_title_trgm_idx'
   )
 ORDER BY indexname;
 "
 
 echo
-echo '== Summary hints (operator applies fix manually; this script does not mutate DB) =='
-echo "If enum, columns, and indexes above all match migration.sql → likely use:"
-echo "  prisma migrate resolve --applied ${FAILED_MIGRATION}"
-echo "If artifacts are missing or partial → inspect logs_preview, then likely:"
-echo "  prisma migrate resolve --rolled-back ${FAILED_MIGRATION}"
-echo '  (repair schema manually if needed) then prisma migrate deploy'
-echo 'See docs/deploy/neon-migration-p3009.md'
+echo '== Extensions =='
+psql_q -c "SELECT extname FROM pg_extension WHERE extname IN ('vector', 'pg_trgm') ORDER BY extname;"
+
+echo
+echo 'See docs/deploy/neon-migration-p3009.md (fresh prod DB + reset workflow).'

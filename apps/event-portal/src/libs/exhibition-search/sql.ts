@@ -70,13 +70,16 @@ export function mapExhibitionRow(
     title: String(row.title),
     description: row.description == null ? null : String(row.description),
     location: row.location == null ? null : String(row.location),
-    startDate: asDate(row.startDate),
-    endDate: asDate(row.endDate),
+    startDate: asDate(row.startDate ?? row.start_date),
+    endDate: asDate(row.endDate ?? row.end_date),
     timezone: row.timezone == null ? null : String(row.timezone),
-    priceText: row.priceText == null ? null : String(row.priceText),
+    priceText:
+      row.priceText == null && row.price_text == null
+        ? null
+        : String(row.priceText ?? row.price_text),
     region:
       row.region === 'TOKYO' || row.region === 'TAIPEI' ? row.region : null,
-    sourceUrl: publicHttpsUrl(row.sourceUrl),
+    sourceUrl: publicHttpsUrl(row.sourceUrl ?? row.source_url),
     source: row.source == null ? null : String(row.source),
     tags: asTags(row.tags),
     imageUrl: image,
@@ -91,8 +94,14 @@ export function mapExhibitionRow(
     status: String(row.status ?? 'published'),
     sample: data.sample === true || row.source === 'sample',
     data,
-    createdAt: row.createdAt ? asDate(row.createdAt) : undefined,
-    updatedAt: row.updatedAt ? asDate(row.updatedAt) : undefined,
+    createdAt:
+      row.createdAt || row.created_at
+        ? asDate(row.createdAt ?? row.created_at)
+        : undefined,
+    updatedAt:
+      row.updatedAt || row.updated_at
+        ? asDate(row.updatedAt ?? row.updated_at)
+        : undefined,
   };
 }
 
@@ -208,20 +217,20 @@ async function queryWindow(
         events.title,
         events.description,
         events.location,
-        events."startDate",
-        events."endDate",
+        events.start_date,
+        events.end_date,
         events.timezone,
-        events."priceText",
+        events.price_text,
         events.region,
-        events."sourceUrl",
+        events.source_url,
         events.source,
         events.tags,
         events.status,
         events.data,
         events.data->>'image' AS "imageUrl",
         events.data->>'category' AS category,
-        events."createdAt",
-        events."updatedAt",
+        events.created_at,
+        events.updated_at,
         (
           ${HYBRID_FTS_WEIGHT} * (
             CASE WHEN ${args.keyword} = '' THEN 0
@@ -246,8 +255,8 @@ async function queryWindow(
        AND ee.dimensions = ${args.embedding.dimensions}
       WHERE events.status = 'published'
         AND events.region::text = ${args.region}
-        AND events."endDate" >= ${args.from}
-        AND events."startDate" <= ${args.to}
+        AND events.end_date >= ${args.from}
+        AND events.start_date <= ${args.to}
         AND (
           ${args.category} = ''
           OR COALESCE(events.data->>'category', '') = ${args.category}
@@ -267,7 +276,7 @@ async function queryWindow(
             AND 1 - (ee.embedding <=> CAST(${vec} AS vector)) >= ${VECTOR_RECALL_MIN_COSINE}
           )
         )
-      ORDER BY rank DESC, events."startDate" ASC
+      ORDER BY rank DESC, events.start_date ASC
       LIMIT ${args.limit}
     `;
     return toHits(rows);
@@ -279,20 +288,20 @@ async function queryWindow(
       title,
       description,
       location,
-      "startDate",
-      "endDate",
+      start_date,
+      end_date,
       timezone,
-      "priceText",
+      price_text,
       region,
-      "sourceUrl",
+      source_url,
       source,
       tags,
       status,
       data,
       data->>'image' AS "imageUrl",
       data->>'category' AS category,
-      "createdAt",
-      "updatedAt",
+      created_at,
+      updated_at,
       (
         CASE WHEN ${args.keyword} = '' THEN 0
         ELSE GREATEST(
@@ -306,8 +315,8 @@ async function queryWindow(
     FROM events
     WHERE status = 'published'
       AND region::text = ${args.region}
-      AND "endDate" >= ${args.from}
-      AND "startDate" <= ${args.to}
+      AND end_date >= ${args.from}
+      AND start_date <= ${args.to}
       AND (
         ${args.category} = ''
         OR COALESCE(data->>'category', '') = ${args.category}
@@ -323,7 +332,7 @@ async function queryWindow(
         OR similarity(COALESCE(location, ''), ${args.keyword}) >= 0.12
         OR similarity(array_to_string(tags, ' '), ${args.keyword}) >= 0.12
       )
-    ORDER BY rank DESC, "startDate" ASC
+    ORDER BY rank DESC, start_date ASC
     LIMIT ${args.limit}
   `;
   return toHits(rows);
@@ -345,20 +354,20 @@ async function queryDateMode(
         events.title,
         events.description,
         events.location,
-        events."startDate",
-        events."endDate",
+        events.start_date,
+        events.end_date,
         events.timezone,
-        events."priceText",
+        events.price_text,
         events.region,
-        events."sourceUrl",
+        events.source_url,
         events.source,
         events.tags,
         events.status,
         events.data,
         events.data->>'image' AS "imageUrl",
         events.data->>'category' AS category,
-        events."createdAt",
-        events."updatedAt",
+        events.created_at,
+        events.updated_at,
         (
           ${HYBRID_FTS_WEIGHT} * (
             CASE WHEN ${args.keyword} = '' THEN 0
@@ -385,9 +394,9 @@ async function queryDateMode(
         AND (${args.region} = '' OR events.region::text = ${args.region})
         AND (
           ${args.dateMode} = 'all'
-          OR (${args.dateMode} = 'now' AND events."startDate" <= ${args.now} AND events."endDate" >= ${args.now})
-          OR (${args.dateMode} = 'upcoming' AND events."startDate" > ${args.now})
-          OR (${args.dateMode} = 'past' AND events."endDate" < ${args.now})
+          OR (${args.dateMode} = 'now' AND events.start_date <= ${args.now} AND events.end_date >= ${args.now})
+          OR (${args.dateMode} = 'upcoming' AND events.start_date > ${args.now})
+          OR (${args.dateMode} = 'past' AND events.end_date < ${args.now})
         )
         AND (
           ${args.category} = ''
@@ -408,7 +417,7 @@ async function queryDateMode(
             AND 1 - (ee.embedding <=> CAST(${vec} AS vector)) >= ${VECTOR_RECALL_MIN_COSINE}
           )
         )
-      ORDER BY rank DESC, events."startDate" ASC
+      ORDER BY rank DESC, events.start_date ASC
       LIMIT ${args.limit}
     `;
     return toHits(rows);
@@ -420,20 +429,20 @@ async function queryDateMode(
       title,
       description,
       location,
-      "startDate",
-      "endDate",
+      start_date,
+      end_date,
       timezone,
-      "priceText",
+      price_text,
       region,
-      "sourceUrl",
+      source_url,
       source,
       tags,
       status,
       data,
       data->>'image' AS "imageUrl",
       data->>'category' AS category,
-      "createdAt",
-      "updatedAt",
+      created_at,
+      updated_at,
       (
         CASE WHEN ${args.keyword} = '' THEN 0
         ELSE GREATEST(
@@ -449,9 +458,9 @@ async function queryDateMode(
       AND (${args.region} = '' OR region::text = ${args.region})
       AND (
         ${args.dateMode} = 'all'
-        OR (${args.dateMode} = 'now' AND "startDate" <= ${args.now} AND "endDate" >= ${args.now})
-        OR (${args.dateMode} = 'upcoming' AND "startDate" > ${args.now})
-        OR (${args.dateMode} = 'past' AND "endDate" < ${args.now})
+        OR (${args.dateMode} = 'now' AND start_date <= ${args.now} AND end_date >= ${args.now})
+        OR (${args.dateMode} = 'upcoming' AND start_date > ${args.now})
+        OR (${args.dateMode} = 'past' AND end_date < ${args.now})
       )
       AND (
         ${args.category} = ''
@@ -468,7 +477,7 @@ async function queryDateMode(
         OR similarity(COALESCE(location, ''), ${args.keyword}) >= 0.12
         OR similarity(array_to_string(tags, ' '), ${args.keyword}) >= 0.12
       )
-    ORDER BY rank DESC, "startDate" ASC
+    ORDER BY rank DESC, start_date ASC
     LIMIT ${args.limit}
   `;
   return toHits(rows);
@@ -486,20 +495,20 @@ export async function getExhibitionSqlById(
       title,
       description,
       location,
-      "startDate",
-      "endDate",
+      start_date,
+      end_date,
       timezone,
-      "priceText",
+      price_text,
       region,
-      "sourceUrl",
+      source_url,
       source,
       tags,
       status,
       data,
       data->>'image' AS "imageUrl",
       data->>'category' AS category,
-      "createdAt",
-      "updatedAt"
+      created_at,
+      updated_at
     FROM events
     WHERE id = ${safeId}
       AND status = 'published'
