@@ -64,7 +64,7 @@ npm install --omit=dev
 gcloud functions deploy "$FUNCTION" \
   --gen2 \
   --region="$GCP_REGION" \
-  --runtime=nodejs20 \
+  --runtime=nodejs24 \
   --source=. \
   --entry-point=budgetKillSwitch \
   --trigger-topic="$TOPIC" \

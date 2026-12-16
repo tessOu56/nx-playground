@@ -10,6 +10,7 @@ on:
       - 'libs/logger/**'
       - 'libs/exhibition-embeddings/**'
       - '.github/workflows/deploy-api-cloud-run.yml'
+      - 'scripts/gcp/resolve-cloud-run-env.sh'
       - 'pnpm-lock.yaml'
   workflow_dispatch:
 
@@ -80,16 +81,26 @@ jobs:
         env:
           IMAGE: ${{ steps.params.outputs.image }}
           SERVICE: ${{ steps.params.outputs.service }}
-          CORS: ${{ steps.params.outputs.cors }}
+          CORS_ORIGIN: ${{ steps.params.outputs.cors }}
           RUNTIME_SA: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          AUTH_JWT_AUDIENCE: ${{ vars.AUTH_JWT_AUDIENCE }}
+          AUTH_JWT_ISSUER: ${{ vars.AUTH_JWT_ISSUER }}
+          AUTH_JWKS_URL: ${{ vars.AUTH_JWKS_URL }}
+          BETTER_AUTH_URL: ${{ vars.BETTER_AUTH_URL }}
+          EVENT_STACK_CMS_DEV_AUTH: ${{ vars.EVENT_STACK_CMS_DEV_AUTH }}
         run: |
           set -euo pipefail
+          # shellcheck source=scripts/gcp/resolve-cloud-run-env.sh
+          source scripts/gcp/resolve-cloud-run-env.sh
+          echo "Cloud Run env (names): $(echo "$CLOUD_RUN_ENV_VARS" | tr ',' '\n' | cut -d= -f1 | paste -sd, -)"
+          echo "Cloud Run secrets (names): $(echo "$CLOUD_RUN_SECRETS" | tr ',' '\n' | cut -d= -f1 | paste -sd, -)"
           sa_args=()
           if [ -n "${RUNTIME_SA}" ]; then
             sa_args=(--service-account="$RUNTIME_SA")
           fi
           gcloud run deploy "$SERVICE" \
-            --project="${{ vars.GCP_PROJECT_ID }}" \
+            --project="${GCP_PROJECT_ID}" \
             --region="${GCP_REGION}" \
             --platform=managed \
             --image="$IMAGE" \
@@ -105,8 +116,8 @@ jobs:
             --cpu-throttling \
             --execution-environment=gen2 \
             --startup-probe=initialDelaySeconds=0,timeoutSeconds=240,periodSeconds=10,failureThreshold=3,httpGet.path=/health,httpGet.port=8080 \
-            --set-env-vars="NODE_ENV=production,AUTH_JWT_AUDIENCE=event-stack-api,CORS_ORIGIN=${CORS}" \
-            --set-secrets="DATABASE_URL=DATABASE_URL:latest,ADMIN_API_TOKEN=ADMIN_API_TOKEN:latest,AUTH_JWKS_URL=AUTH_JWKS_URL:latest,AUTH_JWT_ISSUER=AUTH_JWT_ISSUER:latest,BETTER_AUTH_URL=BETTER_AUTH_URL:latest"
+            --set-env-vars="$CLOUD_RUN_ENV_VARS" \
+            --set-secrets="$CLOUD_RUN_SECRETS"
 
       - name: Verify health
         run: |

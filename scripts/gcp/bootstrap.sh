@@ -148,23 +148,25 @@ ensure_secret_container() {
 }
 
 ensure_app_secrets() {
-  log "Secret Manager containers (paste values from Render → nx-event-stack-nest)"
-  local names=(
-    DATABASE_URL
+  log "Secret Manager containers"
+  ensure_secret_container DATABASE_URL
+  local optional_api=(
     ADMIN_API_TOKEN
     AUTH_JWKS_URL
     AUTH_JWT_ISSUER
     BETTER_AUTH_URL
-    GITHUB_BUDGET_PAT
   )
-  for s in "${names[@]}"; do
+  for s in "${optional_api[@]}"; do
     ensure_secret_container "$s"
   done
+  ensure_secret_container GITHUB_BUDGET_PAT
   cat <<EOF
 
-  Add secret versions (never commit values), e.g.:
-    printf '%s' 'YOUR_NEON_DSN' | gcloud secrets versions add DATABASE_URL --data-file=- --project=${GCP_PROJECT_ID}
-  GITHUB_BUDGET_PAT: fine-grained PAT with issues:write on ${GITHUB_REPOSITORY} (budget kill switch only).
+  Required for Cloud Run deploy: add a version to DATABASE_URL (Neon DSN).
+  Optional API secrets: CI mounts ADMIN_API_TOKEN, AUTH_JWKS_URL, AUTH_JWT_ISSUER,
+  BETTER_AUTH_URL only when a version exists; otherwise use GitHub repo variables
+  (see docs/deploy/gcp-cloud-run.md).
+  GITHUB_BUDGET_PAT: budget kill switch only (not mounted on the API service).
 
 EOF
 }
