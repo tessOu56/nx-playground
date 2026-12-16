@@ -1,0 +1,12 @@
+{
+  "name": "nx-budget-killswitch",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.4.5",
+    "@google-cloud/run": "^2.0.0"
+  }
+}
