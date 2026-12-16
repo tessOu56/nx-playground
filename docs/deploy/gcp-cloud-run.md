@@ -28,7 +28,7 @@ What the Nest app reads and whether it **boots** without each value (startup onl
 
 | Name | Required to boot? | Role |
 |------|-------------------|------|
-| `DATABASE_URL` | **Yes** | Postgres (Neon). Prisma + migrations at container start. |
+| `DATABASE_URL` | **Yes** | Postgres (Neon). Migrations run in **deploy workflow** before Cloud Run rollout (not in the container). |
 | `CORS_ORIGIN` | No | Browser CORS allowlist (comma-separated). Defaults in code to Vercel portal + localhost if unset. |
 | `AUTH_JWT_AUDIENCE` | No | Better Auth JWT `aud` verification. Default `event-stack-api`. |
 | `AUTH_JWT_ISSUER` | No | JWT issuer URL. With `AUTH_JWKS_URL` / `BETTER_AUTH_URL`, enables user JWT auth. |
@@ -80,7 +80,7 @@ printf '%s' 'NEON_DSN' | gcloud secrets versions add DATABASE_URL --data-file=- 
 
 Until `GCP_PROJECT_ID`, `GCP_WIF_PROVIDER`, and `GCP_DEPLOY_SERVICE_ACCOUNT` are set, [deploy workflow](../../.github/workflows/deploy-api-cloud-run.yml) **skips deploy** without failing.
 
-If deploy fails at startup with Prisma **P3009** (failed migration `20261019120000_exhibition_catalog`), see [neon-migration-p3009.md](neon-migration-p3009.md) and run the read-only [db-migrate-diagnose](../../.github/workflows/db-migrate-diagnose.yml) workflow (manual dispatch).
+Fresh prod DB baseline and reset flow: [neon-migration-p3009.md](neon-migration-p3009.md). Read-only checks: [db-migrate-diagnose](../../.github/workflows/db-migrate-diagnose.yml) workflow.
 
 ## Container image
 

@@ -62,7 +62,6 @@ async function main() {
 
     await prisma.event.deleteMany();
     await prisma.form.deleteMany();
-    await prisma.session.deleteMany();
     await prisma.user.deleteMany();
 
     for (const user of usersSeed.users) {

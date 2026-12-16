@@ -11,6 +11,7 @@ on:
       - 'libs/exhibition-embeddings/**'
       - '.github/workflows/deploy-api-cloud-run.yml'
       - 'scripts/gcp/resolve-cloud-run-env.sh'
+      - 'apps/api-server/prisma/**'
       - 'pnpm-lock.yaml'
   workflow_dispatch:
 
@@ -79,6 +80,39 @@ jobs:
 
       - name: Push container image
         run: docker push "${{ steps.params.outputs.image }}"
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies (Prisma migrate)
+        run: pnpm install --frozen-lockfile
+
+      - name: Load DATABASE_URL from Secret Manager (masked)
+        id: dburl
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          DSN="$(gcloud secrets versions access latest --secret=DATABASE_URL --project="${GCP_PROJECT_ID}")"
+          echo "::add-mask::${DSN}"
+          {
+            echo 'url<<DBURL_EOF'
+            echo "${DSN}"
+            echo 'DBURL_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Apply database migrations
+        env:
+          DATABASE_URL: ${{ steps.dburl.outputs.url }}
+        run: |
+          pnpm exec prisma generate --schema=apps/api-server/prisma/schema.prisma
+          pnpm exec prisma migrate deploy --schema=apps/api-server/prisma/schema.prisma
 
       - name: Deploy to Cloud Run
         env:

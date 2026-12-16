@@ -138,8 +138,8 @@ export async function backfillExhibitionEmbeddings(
       e.description,
       e.location,
       e.tags,
-      e."priceText" AS "priceText",
-      e."contentHash" AS "contentHash",
+      e.price_text AS "priceText",
+      e.content_hash AS "contentHash",
       ee.content_hash AS "storedHash",
       ee.model AS "storedModel"
     FROM events e
@@ -148,10 +148,10 @@ export async function backfillExhibitionEmbeddings(
       AND (
         ee.event_id IS NULL
         OR ee.embedding IS NULL
-        OR ee.content_hash IS DISTINCT FROM e."contentHash"
+        OR ee.content_hash IS DISTINCT FROM e.content_hash
         OR ee.model IS DISTINCT FROM ${provider.model}
       )
-    ORDER BY e."updatedAt" DESC
+    ORDER BY e.updated_at DESC
     LIMIT ${limit}
   `) as StaleRow[];
 
