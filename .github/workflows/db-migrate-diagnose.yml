@@ -1,0 +1,83 @@
+# Read-only Prisma / Neon migration diagnosis for the shared event-stack DATABASE_URL.
+# Manual only (operator dispatch). Does not run migrate deploy, resolve, or any writes.
+name: Diagnose DB migrations (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  GCP_REGION: ${{ vars.GCP_REGION || 'asia-east1' }}
+
+jobs:
+  diagnose:
+    name: Read-only migration status
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    if: >-
+      ${{ vars.GCP_PROJECT_ID != '' &&
+      vars.GCP_WIF_PROVIDER != '' &&
+      vars.GCP_DEPLOY_SERVICE_ACCOUNT != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: google-github-actions/auth@b7593ed2efd1c1617e1b0254da33b86225adb2a5 # v2.1.12
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2.2.1
+
+      - name: Load DATABASE_URL from Secret Manager (masked)
+        id: dburl
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          DSN="$(gcloud secrets versions access latest --secret=DATABASE_URL --project="${GCP_PROJECT_ID}")"
+          echo "::add-mask::${DSN}"
+          {
+            echo 'url<<DBURL_EOF'
+            echo "${DSN}"
+            echo 'DBURL_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies (Prisma CLI)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+
+      - name: Run read-only diagnosis
+        env:
+          DATABASE_URL: ${{ steps.dburl.outputs.url }}
+        run: bash scripts/gcp/db-migrate-diagnose.sh
+
+  gate:
+    name: Diagnose gate (skipped when GCP vars unset)
+    runs-on: ubuntu-latest
+    if: >-
+      ${{ vars.GCP_PROJECT_ID == '' ||
+      vars.GCP_WIF_PROVIDER == '' ||
+      vars.GCP_DEPLOY_SERVICE_ACCOUNT == '' }}
+    steps:
+      - run: |
+          echo 'Migration diagnose skipped: set GCP_PROJECT_ID, GCP_WIF_PROVIDER, GCP_DEPLOY_SERVICE_ACCOUNT.'
+          echo 'See docs/deploy/neon-migration-p3009.md'

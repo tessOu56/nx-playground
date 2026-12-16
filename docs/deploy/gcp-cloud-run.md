@@ -80,6 +80,8 @@ printf '%s' 'NEON_DSN' | gcloud secrets versions add DATABASE_URL --data-file=- 
 
 Until `GCP_PROJECT_ID`, `GCP_WIF_PROVIDER`, and `GCP_DEPLOY_SERVICE_ACCOUNT` are set, [deploy workflow](../../.github/workflows/deploy-api-cloud-run.yml) **skips deploy** without failing.
 
+If deploy fails at startup with Prisma **P3009** (failed migration `20261019120000_exhibition_catalog`), see [neon-migration-p3009.md](neon-migration-p3009.md) and run the read-only [db-migrate-diagnose](../../.github/workflows/db-migrate-diagnose.yml) workflow (manual dispatch).
+
 ## Container image
 
 ```bash
