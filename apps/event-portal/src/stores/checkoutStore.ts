@@ -38,6 +38,7 @@ interface CheckoutUIState {
     name: string;
     quantity: number;
     price: number;
+    currency: 'TWD' | 'JPY';
   }>;
 }
 
@@ -189,12 +190,14 @@ const createCheckoutStore = () => {
           getSelectedTicketDetails: (event: unknown) => {
             const { selectedSession, selectedTickets } = get();
             const eventData = event as {
+              currency?: 'TWD' | 'JPY';
               sessions?: Array<{
                 id: string;
                 tickets?: Array<{
                   id: string;
                   name: string;
                   price: number;
+                  currency?: 'TWD' | 'JPY';
                 }>;
               }>;
             };
@@ -202,6 +205,7 @@ const createCheckoutStore = () => {
             const selectedSessionData = eventData?.sessions?.find(
               session => session.id === selectedSession
             );
+            const eventCurrency = eventData?.currency ?? 'TWD';
 
             return (
               selectedSessionData?.tickets
@@ -210,6 +214,7 @@ const createCheckoutStore = () => {
                   name: ticket.name,
                   quantity: selectedTickets[ticket.id],
                   price: ticket.price,
+                  currency: ticket.currency ?? eventCurrency,
                 })) ?? []
             );
           },

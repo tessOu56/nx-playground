@@ -73,16 +73,16 @@ describe('event-stack fixtures', () => {
   });
 
   it('published catalog events carry sessions and prices in data', () => {
-    const react = loadFixtureEvents().find(event => event.id === 'event_react19');
-    const catalog = react?.data as { sessions?: { tickets?: { price?: number }[] }[] };
-    assert.ok(catalog?.sessions && catalog.sessions.length >= 2);
-    assert.equal(catalog.sessions[0]?.tickets?.[0]?.price, 800);
-    const catalogRich = react?.data as {
-      speakers?: { name?: string }[];
-      venue?: { mapQuery?: string };
+    const forged = loadFixtureEvents().find(
+      event => event.id === 'event_mc_forged_light'
+    );
+    const catalog = forged?.data as {
+      sessions?: { tickets?: { price?: number }[] }[];
     };
-    assert.equal(catalogRich.speakers?.[0]?.name, '林可');
-    assert.ok(catalogRich.venue?.mapQuery);
+    assert.ok(catalog?.sessions && catalog.sessions.length >= 1);
+    assert.equal(catalog.sessions[0]?.tickets?.[0]?.price, 200);
+    const catalogRich = forged?.data as { venue?: { mapQuery?: string } };
+    assert.ok(catalogRich.venue?.mapQuery?.includes('南港'));
     const archived = loadFixtureEvents().find(
       event => event.id === 'event_archived'
     );

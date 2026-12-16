@@ -2,6 +2,8 @@
 
 import { Button } from '@nx-playground/ui-components';
 
+import { formatMoney } from '@/libs/money/currency';
+
 import { useOrderTickets, shareQRCodeToVendor } from '@/libs';
 import { useLocalizedRouter } from '@/libs/i18n';
 import { getOrderItemStatusLabel, getOrderItemStatusColor } from '@/libs/utils';
@@ -9,9 +11,15 @@ import type { OrderItem } from '@/types';
 
 interface OrderItemCardProps {
   item: OrderItem;
+  currency?: 'TWD' | 'JPY';
+  locale?: string;
 }
 
-export function OrderItemCard({ item }: OrderItemCardProps) {
+export function OrderItemCard({
+  item,
+  currency = 'TWD',
+  locale = 'zh-TW',
+}: OrderItemCardProps) {
   const router = useLocalizedRouter();
 
   // 獲取訂單的所有票券
@@ -117,8 +125,8 @@ export function OrderItemCard({ item }: OrderItemCardProps) {
         </div>
         <div className='text-right'>
           <p className='text-sm text-gray-600'>
-            數量: {item?.quantity ?? 0} 張 • 單價: NT${' '}
-            {item?.unitPrice?.toLocaleString() ?? 0}
+            數量: {item?.quantity ?? 0} 張 • 單價:{' '}
+            {formatMoney(item?.unitPrice ?? 0, currency, locale)}
           </p>
           <p className={`text-sm ${getOrderItemStatusColor(item.status)}`}>
             {ticket

@@ -2,7 +2,7 @@
   "orders": [
     {
       "id": "order_demo_1",
-      "eventId": "event_react19",
+      "eventId": "event_mc_forged_light",
       "userId": "user_demo",
       "status": "confirmed",
       "data": {
@@ -11,7 +11,7 @@
         "phone": "0912345678",
         "note": "期待參加！",
         "settlement": "free",
-        "tickets": { "event_react19-ticket-general": 1 }
+        "tickets": { "event_mc_forged_light-ticket": 1 }
       }
     },
     {

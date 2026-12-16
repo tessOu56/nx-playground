@@ -193,15 +193,15 @@ describe('event-stack catalog map', () => {
   it('lists Metalcraft talks and exhibitions but drops sample rows and drafts', () => {
     const listed = toPublicCatalogEvents([
       {
-        id: 'event_react19',
-        title: 'React 19 技術分享會',
-        startDate: '2026-11-15T14:00:00.000Z',
-        endDate: '2026-11-15T17:00:00.000Z',
+        id: 'event_mc_forged_light',
+        title: 'Forged Light — 金工年度主展',
+        startDate: '2027-04-10T01:00:00.000Z',
+        endDate: '2027-05-24T10:00:00.000Z',
         status: 'published',
         createdAt: '2026-08-20T00:00:00.000Z',
         updatedAt: '2026-08-20T00:00:00.000Z',
         source: 'metalcraft',
-        data: { kind: 'talk' },
+        data: { kind: 'exhibition' },
       },
       {
         id: 'event_sample_tfam',
@@ -225,7 +225,7 @@ describe('event-stack catalog map', () => {
         data: { kind: 'exhibition' },
       },
     ]);
-    assert.deepEqual(listed.map(event => event.id), ['event_react19']);
-    assert.equal(listed[0]?.domainKind, 'talk');
+    assert.deepEqual(listed.map(event => event.id), ['event_mc_forged_light']);
+    assert.equal(listed[0]?.domainKind, 'exhibition');
   });
 });

@@ -1,8 +1,11 @@
 'use client';
 
+import { useParams } from 'next/navigation';
+
 import { Button } from '@nx-playground/ui-components';
 
 import { useLocalizedRouter } from '@/libs';
+import { formatMoney } from '@/libs/money/currency';
 import type { OrderListItem } from '@/types';
 
 interface OrderCardProps {
@@ -11,7 +14,9 @@ interface OrderCardProps {
 }
 
 export function OrderCard({ order, getUserName }: OrderCardProps) {
+  const locale = String(useParams()?.locale ?? 'zh-TW');
   const router = useLocalizedRouter();
+  const currency = order.currency ?? 'TWD';
 
   const getStatusBadge = (status: string) => {
     const statusMap = {
@@ -104,7 +109,7 @@ export function OrderCard({ order, getUserName }: OrderCardProps) {
             <div>
               <span className='text-gray-600'>付款金額:</span>
               <span className='ml-2 font-medium text-red-600'>
-                NT$ {order.totalAmount.toLocaleString()}
+                {formatMoney(order.totalAmount, currency, locale)}
               </span>
             </div>
             <div>

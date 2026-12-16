@@ -22,7 +22,7 @@ export async function generateMetadata({
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
-    keywords: ['Taipei', 'Tokyo', 'exhibition', 'LINE', 'NX Playground'],
+    keywords: ['Taipei', 'Tokyo', 'exhibition', 'LINE', 'Metalcraft', 'Plinth'],
     openGraph: {
       title: copy.metaTitle,
       description: copy.metaDescription,

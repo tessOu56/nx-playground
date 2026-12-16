@@ -1,13 +1,15 @@
 import Script from 'next/script';
 
+import { PORTAL_BRAND, PORTAL_PUBLIC_ORIGIN } from './site-brand';
+
 // 組織結構化資料
 export const OrganizationJsonLd = () => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'NX Playground',
-    url: 'https://nx-playground.local',
-    logo: 'https://events.nx-playground.local/logo.png',
+    name: PORTAL_BRAND.orgName,
+    url: PORTAL_PUBLIC_ORIGIN,
+    logo: `${PORTAL_PUBLIC_ORIGIN}/logo512.png`,
     description: '專業的活動管理平台',
     sameAs: ['https://twitter.com/nx-playground', 'https://facebook.com/nx-playground'],
   };
@@ -26,10 +28,10 @@ export const WebApplicationJsonLd = () => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'NX Playground Events',
+    name: PORTAL_BRAND.appNameEn,
     description:
-      'Labelled Hobby demo of the Taiwan event stack. In-memory fixtures, not the Nest funds API.',
-    url: 'https://events.nx-playground.local',
+      'Metalcraft / Plinth exhibition catalog for Taipei and Tokyo. Labelled demo fixtures on Hobby hosting.',
+    url: PORTAL_PUBLIC_ORIGIN,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web Browser',
     offers: {
@@ -68,7 +70,7 @@ export const EventJsonLd = ({ event }: { event: any }) => {
     },
     organizer: {
       '@type': 'Organization',
-      name: event.organizer || 'NX Playground',
+      name: event.organizer || PORTAL_BRAND.orgName,
     },
     offers: {
       '@type': 'Offer',
@@ -118,13 +120,13 @@ export const WebsiteJsonLd = () => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'NX Playground Events',
-    url: 'https://events.nx-playground.local',
+    name: PORTAL_BRAND.appNameEn,
+    url: PORTAL_PUBLIC_ORIGIN,
     description:
-      'Labelled Hobby demo of the Taiwan event stack. In-memory fixtures, not the Nest funds API.',
+      'Metalcraft / Plinth exhibition catalog for Taipei and Tokyo. Labelled demo fixtures on Hobby hosting.',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://events.nx-playground.local/search?q={search_term_string}',
+      target: `${PORTAL_PUBLIC_ORIGIN}/search?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };

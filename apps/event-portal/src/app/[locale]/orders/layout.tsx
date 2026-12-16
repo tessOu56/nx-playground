@@ -6,9 +6,9 @@ import { PageConfigs } from '@/libs';
 export const { dynamic, revalidate, fetchCache, ssr } = PageConfigs.dynamic;
 
 export const metadata: Metadata = {
-  title: '我的訂單 - NX Playground Events',
+  title: '我的訂單 - Metalcraft 活動 · Plinth',
   description: '查看您的所有活動訂單',
-  keywords: ['訂單', '我的訂單', '活動訂單', 'NX Playground'],
+  keywords: ['訂單', '我的訂單', '活動訂單', 'Metalcraft', 'Plinth'],
 };
 
 export default function OrdersLayout({

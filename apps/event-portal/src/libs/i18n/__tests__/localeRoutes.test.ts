@@ -92,8 +92,8 @@ describe('localeRoutes', () => {
     it('should swap locale and keep the rest of the path', () => {
       assert.equal(replaceLocale('/zh-TW/events', 'en'), '/en/events');
       assert.equal(
-        replaceLocale('/en/events/event_react19', 'zh-TW'),
-        '/zh-TW/events/event_react19'
+        replaceLocale('/en/events/event_mc_forged_light', 'zh-TW'),
+        '/zh-TW/events/event_mc_forged_light'
       );
       assert.equal(replaceLocale('/ja/events', 'en'), '/en/events');
       assert.equal(replaceLocale('/en/events', 'ja'), '/ja/events');

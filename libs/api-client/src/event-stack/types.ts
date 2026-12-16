@@ -18,6 +18,8 @@ export interface CreateEventDto {
   contentHash?: string;
   tags?: string[];
   priceText?: string;
+  /** ISO 4217 — TWD, JPY */
+  currency?: string;
   lastSeenAt?: string;
 }
 
@@ -40,6 +42,7 @@ export interface EventStackEvent {
   contentHash?: string | null;
   tags?: string[];
   priceText?: string | null;
+  currency?: string | null;
   lastSeenAt?: string | null;
   createdAt: string;
   updatedAt: string;

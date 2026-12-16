@@ -31,7 +31,7 @@ export const ENV_CONFIG = {
   ENABLE_MOCK_DATA: process.env.NEXT_PUBLIC_ENABLE_MOCK_DATA === 'true',
 
   // 其他配置
-  APP_NAME: process.env.NEXT_PUBLIC_APP_NAME ?? 'NX Playground Events',
+  APP_NAME: process.env.NEXT_PUBLIC_APP_NAME ?? 'Metalcraft Events · Plinth',
   APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION ?? '1.0.0',
 } as const;
 

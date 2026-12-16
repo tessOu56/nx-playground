@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components';
+import { formatMoney } from '@/libs/money/currency';
 import { canSellTicket } from '@/libs/utils/eventUtils';
 import type { Event, SessionTicket } from '@/types';
 
@@ -8,6 +9,7 @@ interface TicketCardProps {
   event: Event;
   ticket: SessionTicket;
   quantity: number;
+  locale: string;
   onQuantityChange: (ticketId: string, change: number) => void;
 }
 
@@ -15,9 +17,11 @@ export function TicketCard({
   event,
   ticket,
   quantity,
+  locale,
   onQuantityChange,
 }: TicketCardProps) {
   const canSell = canSellTicket(event.date, ticket.availableQuantity, ticket);
+  const currency = ticket.currency ?? event.currency ?? 'TWD';
 
   return (
     <div
@@ -34,7 +38,7 @@ export function TicketCard({
         </div>
         <div className='text-right'>
           <p className='text-xl font-bold text-blue-600'>
-            NT$ {ticket.price.toLocaleString()}
+            {formatMoney(ticket.price, currency, locale)}
           </p>
           <p className='text-sm text-gray-500'>
             剩餘 {ticket.availableQuantity} 張

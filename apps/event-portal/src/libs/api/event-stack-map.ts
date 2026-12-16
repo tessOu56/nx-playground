@@ -1,5 +1,10 @@
 import type { EventStackEvent } from '@nx-playground/api-client/event-stack';
 
+import {
+  parseIsoCurrency,
+  resolveEventCurrency,
+  type IsoCurrency,
+} from '../money/currency';
 import { publicHttpsUrl } from '../exhibition-search/https-url';
 import type {
   Event,
@@ -190,7 +195,8 @@ function mapTicket(
   raw: Record<string, unknown>,
   sessionId: string,
   eventEnd: string,
-  kind: EventDisplayKind
+  kind: EventDisplayKind,
+  eventCurrency: IsoCurrency
 ): SessionTicket {
   const saleEndTime =
     typeof raw.saleEndTime === 'string' ? raw.saleEndTime : eventEnd;
@@ -216,6 +222,7 @@ function mapTicket(
         : new Date(0).toISOString(),
     saleEndTime,
     type: raw.type as SessionTicket['type'],
+    currency: parseIsoCurrency(raw.currency) ?? eventCurrency,
   };
 }
 
@@ -223,7 +230,8 @@ function mapSession(
   raw: Record<string, unknown>,
   eventId: string,
   eventEnd: string,
-  kind: EventDisplayKind
+  kind: EventDisplayKind,
+  eventCurrency: IsoCurrency
 ): Session {
   const id = String(raw.id ?? `${eventId}-session`);
   const ticketsRaw = Array.isArray(raw.tickets) ? raw.tickets : [];
@@ -247,11 +255,15 @@ function mapSession(
     tickets: ticketsRaw
       .map(item => asRecord(item))
       .filter((item): item is Record<string, unknown> => Boolean(item))
-      .map(ticket => mapTicket(ticket, id, eventEnd, kind)),
+      .map(ticket => mapTicket(ticket, id, eventEnd, kind, eventCurrency)),
   };
 }
 
-function fallbackSession(api: EventStackEvent, kind: EventDisplayKind): Session {
+function fallbackSession(
+  api: EventStackEvent,
+  kind: EventDisplayKind,
+  eventCurrency: IsoCurrency
+): Session {
   const sessionId = `${api.id}-session`;
   const ticketId = `${api.id}-ticket`;
   const capacity = api.maxAttendees ?? 50;
@@ -277,6 +289,7 @@ function fallbackSession(api: EventStackEvent, kind: EventDisplayKind): Session 
         status: stopped ? 'stopped' : 'selling',
         saleStartTime: new Date(0).toISOString(),
         saleEndTime: api.endDate,
+        currency: eventCurrency,
       },
     ],
   };
@@ -317,19 +330,27 @@ function portalStatus(
 
 export function toPortalEvent(api: EventStackEvent): Event {
   const catalog = catalogOf(api);
+  const region = parseExhibitionRegion(api.region);
+  const eventCurrency = resolveEventCurrency({
+    currency: api.currency,
+    region,
+    data: catalog as Record<string, unknown>,
+  });
   const kind = eventDisplayKind(api);
   const domainKind = parseEventDomainKind(catalog.kind);
   const sessionsRaw = Array.isArray(catalog.sessions) ? catalog.sessions : [];
   const mappedSessions = sessionsRaw
     .map(item => asRecord(item))
     .filter((item): item is Record<string, unknown> => Boolean(item))
-    .map(session => mapSession(session, api.id, api.endDate, kind));
+    .map(session =>
+      mapSession(session, api.id, api.endDate, kind, eventCurrency)
+    );
   const sessions =
     mappedSessions.length > 0
       ? mappedSessions
       : domainKind === 'exhibition'
         ? []
-        : [fallbackSession(api, kind)];
+        : [fallbackSession(api, kind, eventCurrency)];
   const prices = sessions.flatMap(session =>
     session.tickets.map(ticket => ticket.price)
   );
@@ -349,7 +370,6 @@ export function toPortalEvent(api: EventStackEvent): Event {
       : '';
   const venueHint = transportHint.length > 0 ? transportHint : undefined;
   const plinthLotUrl = sanitizePlinthLotUrl(catalog.plinthLotUrl);
-  const region = parseExhibitionRegion(api.region);
   const sourceUrl = sanitizeSourceUrl(api.sourceUrl);
   const priceText =
     typeof api.priceText === 'string' && api.priceText.trim()
@@ -389,6 +409,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
     timezone,
     sourceUrl,
     priceText,
+    currency: eventCurrency,
     sample,
   };
 }

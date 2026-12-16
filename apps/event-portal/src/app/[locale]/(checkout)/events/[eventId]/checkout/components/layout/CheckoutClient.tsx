@@ -1,6 +1,6 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 import {
@@ -39,6 +39,7 @@ export function CheckoutClient({
   paymentMethods,
 }: CheckoutClientProps) {
   const searchParams = useSearchParams();
+  const locale = String(useParams()?.locale ?? 'zh-TW');
   const { addToast } = useToast();
 
   // 使用 checkout store
@@ -150,7 +151,7 @@ export function CheckoutClient({
       <PaymentMethodSelector paymentMethods={paymentMethods} />
 
       {/* 訂單總計 */}
-      <OrderSummary event={event} />
+      <OrderSummary event={event} locale={locale} />
     </div>
   );
 }

@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
 
   const secret = process.env.LINE_CHANNEL_SECRET?.trim() ?? '';
   if (!secret) {
-    return new Response('Webhook is not configured', { status: 500 });
+    return new Response('Webhook is not configured', { status: 503 });
   }
 
   const rawBuffer = Buffer.from(await request.arrayBuffer());

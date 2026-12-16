@@ -3,6 +3,8 @@ import { Inter } from 'next/font/google';
 import { type ReactNode } from 'react';
 import './globals.css';
 
+import { PORTAL_BRAND, PORTAL_PUBLIC_ORIGIN } from '@/libs/seo/site-brand';
+
 // Inter is a handful of latin files. Noto Sans/Serif TC via next/font/google
 // expands to 200+ unicode-range woff2 fetches at build time; one failed
 // fonts.gstatic.com request fails the whole Vercel compile.
@@ -12,29 +14,30 @@ const sans = Inter({
   variable: '--font-sans',
 });
 
-const SITE_TITLE = 'NX Playground — exhibitions in Taipei and Tokyo';
-const SITE_DESCRIPTION =
-  'Search exhibitions in Taipei and Tokyo, then confirm on the official page or LINE. The catalog includes sample rows and open-data summaries.';
-
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
-      default: SITE_TITLE,
-      template: '%s | NX Playground',
+      default: PORTAL_BRAND.titleZh,
+      template: `%s | ${PORTAL_BRAND.short}`,
     },
-    description: SITE_DESCRIPTION,
-    keywords: ['Taipei', 'Tokyo', 'exhibition', 'LINE', 'NX Playground'],
-    authors: [{ name: 'NX Playground' }],
-    creator: 'NX Playground',
-    publisher: 'NX Playground',
+    description: PORTAL_BRAND.descriptionZh,
+    keywords: [
+      'Taipei',
+      'Tokyo',
+      'exhibition',
+      'LINE',
+      'Metalcraft',
+      'Plinth',
+    ],
+    authors: [{ name: PORTAL_BRAND.orgName }],
+    creator: PORTAL_BRAND.orgName,
+    publisher: PORTAL_BRAND.orgName,
     formatDetection: {
       email: false,
       address: false,
       telephone: false,
     },
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nx-event-portal.vercel.app'
-    ),
+    metadataBase: new URL(PORTAL_PUBLIC_ORIGIN),
     icons: {
       icon: [
         { url: '/icon.svg', type: 'image/svg+xml' },
@@ -49,23 +52,23 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       locale: 'zh_TW',
       alternateLocale: ['en_US', 'ja_JP'],
-      url: 'https://nx-event-portal.vercel.app',
-      siteName: 'NX Playground',
-      title: SITE_TITLE,
-      description: SITE_DESCRIPTION,
+      url: PORTAL_PUBLIC_ORIGIN,
+      siteName: PORTAL_BRAND.appNameZh,
+      title: PORTAL_BRAND.titleZh,
+      description: PORTAL_BRAND.descriptionZh,
       images: [
         {
           url: '/icon.svg',
           width: 512,
           height: 512,
-          alt: 'NX Playground exhibitions',
+          alt: PORTAL_BRAND.titleZh,
         },
       ],
     },
     twitter: {
       card: 'summary',
-      title: SITE_TITLE,
-      description: SITE_DESCRIPTION,
+      title: PORTAL_BRAND.titleZh,
+      description: PORTAL_BRAND.descriptionZh,
       images: ['/icon.svg'],
     },
     robots: {
@@ -79,7 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang='zh-TW'
-      data-app='nx-event'
+      data-app='metalcraft-events'
       className={sans.variable}
       suppressHydrationWarning
     >

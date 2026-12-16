@@ -12,7 +12,10 @@ describe('labelled-demo catalog fallback', () => {
       assert.ok(events.length >= 8);
       assert.equal(events.every(event => event.sample !== true), true);
       assert.equal(events.some(event => event.id === 'event_sample_tfam'), false);
-      assert.equal(events.some(event => event.id === 'event_react19'), true);
+      assert.equal(
+        events.some(event => event.id === 'event_mc_forged_light'),
+        true
+      );
       assert.equal(events.some(event => event.id.startsWith('event_mc_')), true);
       assert.equal(
         events.every(
@@ -36,10 +39,11 @@ describe('labelled-demo catalog fallback', () => {
       assert.deepEqual(anvil.speakers, []);
       assert.equal(anvil.price, 1200);
 
-      const react = await fetchPortalEvent('event_react19');
-      assert.ok(react.speakers.length > 0);
-      assert.ok(react.faq.length > 0);
-      assert.ok(react.price > 0);
+      const forged = await fetchPortalEvent('event_mc_forged_light');
+      assert.deepEqual(forged.faq, []);
+      assert.deepEqual(forged.speakers, []);
+      assert.equal(forged.price, 200);
+      assert.ok(forged.venue.mapQuery);
 
       await assert.rejects(
         () => fetchPortalEvent('does-not-exist'),

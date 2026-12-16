@@ -1,8 +1,11 @@
 'use client';
 
+import { useParams } from 'next/navigation';
+
 import { OrderItemCard } from './OrderItemCard';
 
 import { useUser } from '@/libs';
+import { formatMoney } from '@/libs/money/currency';
 import { getBillStatusLabel } from '@/libs/utils';
 import type { Order, OrderItem, Bill } from '@/types';
 
@@ -19,7 +22,9 @@ export function OrderInfoHeader({
   orderItems,
   bill,
 }: OrderInfoHeaderProps) {
+  const locale = String(useParams()?.locale ?? 'zh-TW');
   const { data: user } = useUser(order.userId);
+  const displayCurrency = order.currency ?? 'TWD';
   const getPaymentMethodText = (paymentMethod: string) => {
     switch (paymentMethod) {
       case 'cash':
@@ -184,7 +189,12 @@ export function OrderInfoHeader({
       {/* 訂單明細 */}
       <div className='space-y-3'>
         {orderItems.map(item => (
-          <OrderItemCard key={item.id} item={item} />
+          <OrderItemCard
+            key={item.id}
+            item={item}
+            currency={displayCurrency}
+            locale={locale}
+          />
         ))}
       </div>
 
@@ -199,7 +209,7 @@ export function OrderInfoHeader({
         </div>
         <div className='text-right'>
           <p className='text-2xl font-bold text-blue-900'>
-            NT$ {totalAmount.toLocaleString()}
+            {formatMoney(totalAmount, displayCurrency, locale)}
           </p>
         </div>
       </div>

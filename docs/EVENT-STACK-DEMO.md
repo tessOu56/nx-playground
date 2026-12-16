@@ -27,7 +27,7 @@ make db-up            # local Postgres :5433 if you are not using Neon
 make seed             # prisma migrate deploy + seed
 ```
 
-Seeded published titles include **React 19 技術分享會** (`event_react19`).
+Seeded Metalcraft titles include **Forged Light — 金工年度主展** (`event_mc_forged_light`).
 
 ## Happy path (one line)
 

@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 
 // 固定 metadata
 export const metadata: Metadata = {
-  title: '票券驗證 | NX Playground',
+  title: '票券驗證 | Metalcraft · Plinth',
   description: '驗證票券有效性',
   robots: 'noindex, nofollow',
 };

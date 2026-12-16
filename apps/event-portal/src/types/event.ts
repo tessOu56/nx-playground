@@ -19,6 +19,8 @@ export interface SessionTicket {
   name: string;
   description?: string;
   price: number;
+  /** ISO 4217 — inherited from the event */
+  currency?: 'TWD' | 'JPY';
   totalQuantity: number; // 總票數上限
   availableQuantity: number; // 可售票數
   status: 'selling' | 'sold_out' | 'stopped'; // 售票狀態：發售、售完、停售
@@ -110,6 +112,8 @@ export interface Event {
   sourceUrl?: string;
   /** Free-text admission as published by the source */
   priceText?: string;
+  /** ISO 4217 for on-site / display amounts */
+  currency?: 'TWD' | 'JPY';
   /** Fixture / sample row — not an official listing */
   sample?: boolean;
   /** Legacy mock-only field */
