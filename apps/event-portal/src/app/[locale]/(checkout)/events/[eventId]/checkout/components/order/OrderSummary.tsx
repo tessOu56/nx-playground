@@ -3,6 +3,7 @@
 import { Button, useToast } from '@/components';
 import { useCreateOrder } from '@/libs/api/hooks/useOrders';
 import { useLocalizedRouter } from '@/libs/i18n';
+import { formatMoney } from '@/libs/money/currency';
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import { useOrderStore } from '@/stores/orderStore';
@@ -10,10 +11,12 @@ import type { Event, PaymentMethod } from '@/types';
 
 interface OrderSummaryProps {
   event: Event;
+  locale: string;
 }
 
-export function OrderSummary({ event }: OrderSummaryProps) {
+export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const router = useLocalizedRouter();
+  const summaryCurrency = event.currency ?? 'TWD';
   const { addToast } = useToast();
   const createOrderMutation = useCreateOrder();
   const { isReady, isLiffIdentity } = useAttendeeUserId();
@@ -57,6 +60,7 @@ export function OrderSummary({ event }: OrderSummaryProps) {
       paymentMethod: selectedPaymentMethod as PaymentMethod,
       totalAmount,
       totalTickets,
+      currency: summaryCurrency,
     };
 
     try {
@@ -111,7 +115,11 @@ export function OrderSummary({ event }: OrderSummaryProps) {
                     {ticket.name} × {ticket.quantity}
                   </span>
                   <span className='font-medium'>
-                    NT$ {(ticket.price * ticket.quantity).toLocaleString()}
+                    {formatMoney(
+                      ticket.price * ticket.quantity,
+                      ticket.currency ?? summaryCurrency,
+                      locale
+                    )}
                   </span>
                 </div>
               ))}
@@ -124,7 +132,7 @@ export function OrderSummary({ event }: OrderSummaryProps) {
               {totalTickets > 0 ? `共 ${totalTickets} 張票卷` : '尚未選擇票卷'}
             </div>
             <div className='text-xl font-bold text-blue-600'>
-              NT$ {totalAmount.toLocaleString()}
+              {formatMoney(totalAmount, summaryCurrency, locale)}
             </div>
           </div>
         </div>

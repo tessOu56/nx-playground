@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { listEvents, listOrders } from '@nx-playground/api-client/event-stack';
 
+import { toPortalEvent } from '../event-stack-map';
 import { toPortalOrderListItem } from '../map-event-stack-order';
 import { mockBills } from '../../mock/bills';
 import { mockOrders } from '../../mock/orders';
@@ -21,9 +22,11 @@ export function useOrdersListByUser(
         listEvents({ limit: 50 }),
       ]);
       const eventsById = new Map(events.items.map(event => [event.id, event]));
-      return orders.items.map(order =>
-        toPortalOrderListItem(order, eventsById.get(order.eventId))
-      );
+      return orders.items.map(order => {
+        const rawEvent = eventsById.get(order.eventId);
+        const portalEvent = rawEvent ? toPortalEvent(rawEvent) : undefined;
+        return toPortalOrderListItem(order, portalEvent);
+      });
     },
     staleTime: 5 * 60 * 1000,
     enabled: !!userId && (options?.enabled ?? true),

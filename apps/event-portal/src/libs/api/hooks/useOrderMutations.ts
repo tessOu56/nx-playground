@@ -45,6 +45,7 @@ export function useCreateOrder() {
       paymentMethod: PaymentMethod;
       totalAmount: number;
       totalTickets: number;
+      currency?: 'TWD' | 'JPY';
     }) => {
       if (!isReady) {
         throw new Error('Attendee identity is not ready');
@@ -62,6 +63,7 @@ export function useCreateOrder() {
           paymentMethod: orderData.paymentMethod,
           totalAmount: orderData.totalAmount,
           totalTickets: orderData.totalTickets,
+          ...(orderData.currency ? { currency: orderData.currency } : {}),
         },
       });
 
@@ -79,6 +81,7 @@ export function useCreateOrder() {
         userId: confirmed.userId,
         quantity: orderData.totalTickets,
         totalAmount: orderData.totalAmount,
+        currency: orderData.currency,
         status: 'confirmed',
         paymentMethod: orderData.paymentMethod,
         createdAt: now,

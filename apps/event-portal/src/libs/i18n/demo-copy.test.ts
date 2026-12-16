@@ -5,8 +5,8 @@ import { catalogPriceLabel, demoCopy, priceFromLabel } from './demo-copy';
 
 describe('demo-copy', () => {
   it('localizes exhibition discovery copy in zh-TW and en', () => {
-    assert.equal(priceFromLabel(800, 'zh-TW'), 'NT$ 800 起');
-    assert.equal(priceFromLabel(800, 'en'), 'From NT$ 800');
+    assert.match(priceFromLabel(800, 'zh-TW'), /800.*起/);
+    assert.match(priceFromLabel(800, 'en'), /From.*800/);
     assert.equal(priceFromLabel(0, 'en'), 'Free');
     assert.equal(
       catalogPriceLabel({ price: 0, priceText: '¥1,800' }, 'en'),
@@ -60,7 +60,7 @@ describe('demo-copy', () => {
     assert.equal(copy.searchEvents, '展覧会を検索');
     assert.equal(copy.skipToContent, '本文へスキップ');
     assert.equal(copy.langJa, '日本語');
-    assert.equal(copy.checkoutTitle, 'イベント申込');
+    assert.equal(copy.checkoutTitle, '模擬申込');
     assert.equal(copy.cash, '現地払い');
     assert.equal(copy.region.TOKYO, '東京');
   });

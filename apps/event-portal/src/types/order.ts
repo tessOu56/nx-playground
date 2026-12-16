@@ -10,6 +10,7 @@ export interface Order {
   userId: string;
   quantity: number; // 總購買數量
   totalAmount: number;
+  currency?: 'TWD' | 'JPY';
   status: OrderStatus;
   paymentMethod: PaymentMethod; // 用戶選擇的付款方式
   createdAt: string;

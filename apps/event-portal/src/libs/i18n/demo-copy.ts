@@ -1,3 +1,5 @@
+import { formatMoneyFrom, type IsoCurrency } from '../money/currency';
+
 export type DemoLocale = 'zh-TW' | 'en' | 'ja';
 
 export function isEnLocale(locale: string | undefined): boolean {
@@ -131,17 +133,17 @@ export function demoCopy(locale: string | undefined) {
     ),
     checkoutBannerTitle: t(
       locale,
-      '無線上收款',
-      'No online payments',
-      'オンライン決済なし'
+      '模擬報名',
+      'Registration (simulated)',
+      '模擬申込'
     ),
     checkoutBannerBody: t(
       locale,
-      '活動為免費或現場付費。完成報名即發電子票，不包含刷卡或轉帳。',
-      'Events are free or pay on site. Registration issues e-tickets only—no card or transfer checkout.',
-      '無料または現地払いです。申込みで電子チケットを発行し、カード決済はありません。'
+      '此處模擬報名，不會扣款；票價為現場費用。',
+      'Registration is simulated here—no charge; admission is paid on site.',
+      'ここでは申込みを模擬します。課金はなく、料金は現地払いです。'
     ),
-    checkoutTitle: t(locale, '活動報名', 'Event registration', 'イベント申込'),
+    checkoutTitle: t(locale, '模擬報名', 'Registration (simulated)', '模擬申込'),
     checkoutLead: t(
       locale,
       '選擇票種並確認。無線上金流。',
@@ -200,9 +202,9 @@ export function demoCopy(locale: string | undefined) {
     howTitle: t(locale, '怎麼用', 'How it works', '使い方'),
     howLead: t(
       locale,
-      '發現、打開詳情、再到官方或 LINE。這個站不售票。',
-      'Find a listing, open the detail, then go to the official source or LINE. This site does not sell tickets.',
-      '探して、詳細を開き、公式か LINE へ。このサイトではチケットを販売しません。'
+      '發現、打開詳情、再到官方或 LINE。此處模擬報名，不會扣款；票價為現場費用。',
+      'Find a listing, open the detail, then confirm on the official source or LINE. Registration here is simulated—no charge; admission is paid on site.',
+      '探して詳細を開き、公式か LINE へ。ここでの申込みは模擬で課金はありません。料金は現地払いです。'
     ),
     step1Title: t(locale, '搜尋展覽', 'Search exhibitions', '展覧会を探す'),
     step1Body: t(
@@ -400,9 +402,9 @@ export function demoCopy(locale: string | undefined) {
     reloadPage: t(locale, '重新整理', 'Reload', '再読み込み'),
     footerNote: t(
       locale,
-      '這個站不售票。入場與開放時間以官方頁面為準。',
-      'This site does not sell tickets. Confirm hours and admission on the official page.',
-      'このサイトではチケットを販売しません。開館と料金は公式ページで確認してください。'
+      '此處模擬報名，不會扣款；票價為現場費用。入場與開放時間以官方頁面為準。',
+      'Registration here is simulated—no charge; admission is paid on site. Confirm hours on the official page.',
+      'ここでの申込みは模擬で課金はありません。料金は現地払いです。開館時間は公式ページで確認してください。'
     ),
     featuredTaipei: t(locale, '台北展覽', 'Taipei', '台北'),
     featuredTokyo: t(locale, '東京展覽', 'Tokyo', '東京'),
@@ -583,16 +585,24 @@ export function demoCopy(locale: string | undefined) {
   };
 }
 
-export function priceFromLabel(price: number, locale: string | undefined): string {
+export function priceFromLabel(
+  price: number,
+  locale: string | undefined,
+  currency: IsoCurrency = 'TWD'
+): string {
   const copy = demoCopy(locale);
-  return price > 0 ? copy.priceFrom(price.toLocaleString('zh-TW')) : copy.free;
+  if (price <= 0) return copy.free;
+  return formatMoneyFrom(price, currency, locale);
 }
 
 export function catalogPriceLabel(
-  event: { price: number; priceText?: string },
+  event: { price: number; priceText?: string; currency?: IsoCurrency },
   locale: string | undefined
 ): string {
+  if (event.price > 0 && event.currency) {
+    return priceFromLabel(event.price, locale, event.currency);
+  }
   const text = event.priceText?.trim();
   if (text) return text;
-  return priceFromLabel(event.price, locale);
+  return priceFromLabel(event.price, locale, event.currency ?? 'TWD');
 }

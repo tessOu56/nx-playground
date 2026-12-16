@@ -3,6 +3,8 @@
 import { TicketCard } from './TicketCard';
 import { TicketError } from './TicketError';
 
+import { useParams } from 'next/navigation';
+
 import { useToast } from '@/components';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import type { Event, Session, SessionTicket } from '@/types';
@@ -12,6 +14,7 @@ interface TicketSelectorProps {
 }
 
 export function TicketSelector({ event }: TicketSelectorProps) {
+  const locale = String(useParams()?.locale ?? 'zh-TW');
   const { selectedSession, selectedTickets, updateTicketQuantity } =
     useCheckoutStore();
   const { addToast } = useToast();
@@ -76,6 +79,7 @@ export function TicketSelector({ event }: TicketSelectorProps) {
               event={event}
               ticket={ticket}
               quantity={quantity}
+              locale={locale}
               onQuantityChange={handleTicketQuantityChange}
             />
           );
