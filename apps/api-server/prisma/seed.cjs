@@ -4,17 +4,13 @@ const { existsSync, readFileSync } = require('fs');
 const { resolve } = require('path');
 const { PrismaClient } = require('@prisma/client');
 
+const {
+  includeEventForSeed,
+  isProdDemoSeed,
+} = require('./seed-filter.cjs');
+
 const REGISTRATION_DISCLAIMER =
   '此處模擬報名，不會扣款；票價為現場費用。';
-
-/** Curated prod Neon demo (ep-broad-moon). Local dev seeds all fixtures when unset. */
-const PROD_DEMO_ALWAYS_IDS = new Set([
-  'event_mc_anvil_open',
-  'event_mc_tokyo_showcase',
-  'event_mc_ticket_tbd',
-  'event_nestjs',
-  'event_summer',
-]);
 
 function loadRootEnv(cwd = process.cwd()) {
   for (const name of ['.env', '.env.local']) {
@@ -61,18 +57,6 @@ function assertPostgresUrl(url) {
 
 function readJson(relPath) {
   return JSON.parse(readFileSync(resolve(__dirname, relPath), 'utf8'));
-}
-
-function isProdDemoSeed() {
-  return process.env.SEED_MODE === 'prod-demo';
-}
-
-function includeEventForSeed(event) {
-  if (!isProdDemoSeed()) return true;
-  if (PROD_DEMO_ALWAYS_IDS.has(event.id)) return true;
-  if (event.source === 'metalcraft' && event.status === 'published') return true;
-  if (event.source === 'sample' && event.status === 'published') return true;
-  return false;
 }
 
 function enrichEventData(data) {
@@ -197,7 +181,9 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error('Seed failed:', error);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error('Seed failed:', error);
+    process.exit(1);
+  });
+}
