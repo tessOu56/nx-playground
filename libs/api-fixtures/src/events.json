@@ -88,8 +88,7 @@
                 "availableQuantity": 320,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-05-24T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-05-24T06:00:00.000Z"
               }
             ]
           }
@@ -100,8 +99,7 @@
         "tags": [
           "exhibition",
           "metalcraft"
-        ],
-        "currency": "TWD"
+        ]
       },
       "currency": "TWD"
     },
@@ -160,16 +158,14 @@
                 "availableQuantity": 24,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-04-25T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-04-25T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "workshop",
         "category": "工作坊",
-        "image": "https://picsum.photos/seed/mc_anvil/1200/640",
-        "currency": "TWD"
+        "image": "https://picsum.photos/seed/mc_anvil/1200/640"
       },
       "currency": "TWD"
     },
@@ -228,16 +224,14 @@
                 "availableQuantity": 60,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-05-16T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-05-16T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "talk",
         "category": "講座",
-        "image": "https://picsum.photos/seed/mc_brass/1200/640",
-        "currency": "TWD"
+        "image": "https://picsum.photos/seed/mc_brass/1200/640"
       },
       "currency": "TWD"
     },
@@ -296,16 +290,14 @@
                 "availableQuantity": 180,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-06-21T06:00:00.000Z",
-                "currency": "JPY"
+                "saleEndTime": "2027-06-21T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "exhibition",
         "category": "展覧会",
-        "image": "https://picsum.photos/seed/mc_tokyo/1200/640",
-        "currency": "JPY"
+        "image": "https://picsum.photos/seed/mc_tokyo/1200/640"
       },
       "currency": "JPY"
     },
@@ -364,16 +356,14 @@
                 "availableQuantity": 12,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-07-11T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-07-11T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "workshop",
         "category": "工作坊",
-        "image": "https://picsum.photos/seed/mc_enamel/1200/640",
-        "currency": "TWD"
+        "image": "https://picsum.photos/seed/mc_enamel/1200/640"
       },
       "currency": "TWD"
     },
@@ -432,16 +422,14 @@
                 "availableQuantity": 500,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-08-22T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-08-22T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "exhibition",
         "category": "市集",
-        "image": "https://picsum.photos/seed/mc_riverside/1200/640",
-        "currency": "TWD"
+        "image": "https://picsum.photos/seed/mc_riverside/1200/640"
       },
       "currency": "TWD"
     },
@@ -500,16 +488,14 @@
                 "availableQuantity": 40,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-09-19T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-09-19T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "talk",
         "category": "導覽",
-        "image": "https://picsum.photos/seed/mc_studio_tour/1200/640",
-        "currency": "TWD"
+        "image": "https://picsum.photos/seed/mc_studio_tour/1200/640"
       },
       "currency": "TWD"
     },
@@ -568,8 +554,7 @@
                 "availableQuantity": 80,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-12-05T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2027-12-05T06:00:00.000Z"
               }
             ]
           },
@@ -589,16 +574,14 @@
                 "availableQuantity": 120,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2028-01-18T06:00:00.000Z",
-                "currency": "TWD"
+                "saleEndTime": "2028-01-18T06:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "exhibition",
         "category": "展覽",
-        "image": "https://picsum.photos/seed/mc_winter/1200/640",
-        "currency": "TWD"
+        "image": "https://picsum.photos/seed/mc_winter/1200/640"
       },
       "currency": "TWD"
     },
@@ -1047,8 +1030,7 @@
           "mapQuery": "国立新美術館",
           "lat": 35.6653,
           "lng": 139.7264
-        },
-        "currency": "JPY"
+        }
       },
       "currency": "JPY"
     },
@@ -1101,8 +1083,7 @@
           "mapQuery": "森美術館",
           "lat": 35.6606,
           "lng": 139.7292
-        },
-        "currency": "JPY"
+        }
       },
       "currency": "JPY"
     }

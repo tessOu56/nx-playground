@@ -21,6 +21,7 @@ export const eventRecordSchema = {
     contentHash: { type: ['string', 'null'] },
     tags: { type: 'array', items: { type: 'string' } },
     priceText: { type: ['string', 'null'] },
+    currency: { type: ['string', 'null'], enum: ['TWD', 'JPY', null] },
     lastSeenAt: { type: ['string', 'null'] },
     createdAt: { type: 'string' },
     updatedAt: { type: 'string' },
@@ -49,6 +50,7 @@ export const createEventSchema = {
     contentHash: { type: ['string', 'null'] },
     tags: { type: 'array', items: { type: 'string' } },
     priceText: { type: ['string', 'null'] },
+    currency: { type: ['string', 'null'], enum: ['TWD', 'JPY', null] },
     lastSeenAt: { type: ['string', 'null'] },
   },
 } as const;
