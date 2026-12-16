@@ -72,7 +72,26 @@ for plain_key in AUTH_JWT_ISSUER AUTH_JWKS_URL BETTER_AUTH_URL EVENT_STACK_CMS_D
   append_plain_env "$plain_key"
 done
 
-CLOUD_RUN_SECRETS="$(IFS=,; echo "${secret_parts[*]}")"
-CLOUD_RUN_ENV_VARS="$(IFS=,; echo "${env_parts[*]}")"
+# gcloud --set-env-vars uses commas between keys; CORS_ORIGIN values contain commas.
+# https://cloud.google.com/sdk/gcloud/reference/topic/escaping
+format_gcloud_dict_arg() {
+  local delim="$1"
+  shift
+  local -a pairs=("$@")
+  local out="^${delim}^"
+  local i pair
+  for i in "${!pairs[@]}"; do
+    pair="${pairs[$i]}"
+    if (( i > 0 )); then
+      out+="${delim}"
+    fi
+    out+="${pair}"
+  done
+  printf '%s' "$out"
+}
 
-export CLOUD_RUN_SECRETS CLOUD_RUN_ENV_VARS
+CLOUD_RUN_SECRETS="$(IFS=,; echo "${secret_parts[*]}")"
+CLOUD_RUN_ENV_VARS="$(format_gcloud_dict_arg '@' "${env_parts[@]}")"
+CLOUD_RUN_ENV_VAR_NAMES="$(printf '%s\n' "${env_parts[@]%%=*}" | paste -sd, -)"
+
+export CLOUD_RUN_SECRETS CLOUD_RUN_ENV_VARS CLOUD_RUN_ENV_VAR_NAMES
