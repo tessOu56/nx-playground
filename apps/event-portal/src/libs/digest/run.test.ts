@@ -11,8 +11,8 @@ const ORIGIN = 'https://nx-event-portal.vercel.app';
 describe('sampleDigestExhibitions', () => {
   it('loads only Taipei/Tokyo exhibition fixtures', () => {
     const items = sampleDigestExhibitions();
-    assert.ok(items.some(item => item.id === 'event_sample_huashan'));
-    assert.ok(items.some(item => item.id === 'event_sample_nact'));
+    assert.ok(items.some(item => item.id === 'event_ext_huashan_invisible_measure'));
+    assert.ok(items.some(item => item.id === 'event_ext_nact_shojo_manga'));
     assert.ok(items.every(item => item.city === 'TAIPEI' || item.city === 'TOKYO'));
     assert.ok(!items.some(item => item.id === 'event_react19'));
   });

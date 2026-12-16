@@ -20,17 +20,18 @@ function lineEvent(
 
 function catalogEvent(overrides: Partial<CatalogEvent> = {}): CatalogEvent {
   return {
-    id: 'event_sample_tfam',
-    title: '[Sample] TFAM — Contemporary Taiwan',
+    id: 'event_ext_tfam_ispy_love',
+    title: 'I Spy Love，發現愛',
     location: '台北市中山區中山北路三段181號',
-    startDate: new Date('2026-10-04T01:00:00.000Z'),
-    endDate: new Date('2026-12-27T10:00:00.000Z'),
+    startDate: new Date('2026-10-03T01:30:00.000Z'),
+    endDate: new Date('2027-02-21T09:30:00.000Z'),
     timezone: 'Asia/Taipei',
-    priceText: 'NT$30',
+    priceText: '全票 NT$30（依北美館票務規定）',
     region: 'TAIPEI',
-    sourceUrl: 'https://www.tfam.museum/',
+    sourceUrl:
+      'https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&id=816',
     tags: ['art'],
-    imageUrl: 'https://picsum.photos/seed/event_sample_tfam/1200/640',
+    imageUrl: null,
     rank: 0.5,
     ...overrides,
   };

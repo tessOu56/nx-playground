@@ -46,8 +46,8 @@
       "id": "event_mc_forged_light",
       "title": "Forged Light — 金工年度主展",
       "description": "金屬工藝與燈飾跨界，展出 40 件 Metalcraft 會員作品，憑 QR 入場，現場可購限量小物。",
-      "location": "台北市南港區市民大道八段 2 號",
-      "startDate": "2027-04-10T01:00:00.000Z",
+      "location": "台北市南港區市民大道八段2號（琢光展廳）",
+      "startDate": "2027-04-10T02:00:00.000Z",
       "endDate": "2027-05-24T10:00:00.000Z",
       "maxAttendees": 320,
       "region": "TAIPEI",
@@ -55,6 +55,7 @@
       "externalId": "mc-forged-light-2027",
       "contentHash": "metalcraft:forged-light",
       "priceText": "NT$200 現場",
+      "currency": "TWD",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
@@ -63,11 +64,23 @@
             "text_data": "金屬工藝與燈飾跨界，展出 40 件 Metalcraft 會員作品，憑 QR 入場，現場可購限量小物。"
           }
         ],
-        "faq": [],
-        "speakers": [],
+        "faq": [
+          {
+            "question": "可以拍照嗎？",
+            "answer": "展區允許非閃光拍攝，部分委託作品請依現場標示。"
+          }
+        ],
+        "speakers": [
+          {
+            "name": "策展團隊",
+            "title": "Metalcraft 策展",
+            "bio": "介紹年度主展媒材與燈飾跨界脈絡。",
+            "avatarUrl": null
+          }
+        ],
         "venue": {
           "transport": "捷運南港展覽館站 2 號出口步行 3 分鐘。",
-          "mapQuery": "南港展覽館2館",
+          "mapQuery": "琢光展廳 南港",
           "lat": 25.0559,
           "lng": 121.6173
         },
@@ -85,23 +98,23 @@
                 "description": "現場付費，不在本站上刷卡",
                 "price": 200,
                 "totalQuantity": 320,
-                "availableQuantity": 320,
+                "availableQuantity": 280,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-05-24T06:00:00.000Z"
+                "saleEndTime": "2027-05-23T22:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "exhibition",
         "category": "展覽",
-        "image": "https://picsum.photos/seed/mc_forged_light/1200/640",
+        "image": null,
         "tags": [
           "exhibition",
-          "metalcraft"
+          "metalcraft",
+          "2027"
         ]
-      },
-      "currency": "TWD"
+      }
     },
     {
       "formId": "form_basic",
@@ -110,13 +123,14 @@
       "sourceUrl": null,
       "tags": [
         "workshop",
-        "forge"
+        "forge",
+        "taipei"
       ],
       "lastSeenAt": "2027-01-01T00:00:00.000Z",
       "id": "event_mc_anvil_open",
       "title": "Anvil Open — 砧台公開日",
-      "description": "半日工作坊：安全鍛打基礎與熱處理示範，名額 24，材料費現場收取。",
-      "location": "新北市板橋區縣民大道二段 8 號 B1",
+      "description": "半日工作坊：安全鍛打基礎與熱處理示範，名額 24，材料費於現場收取。",
+      "location": "新北市板橋區縣民大道二段8號 B1（砧聲共作所）",
       "startDate": "2027-04-25T02:30:00.000Z",
       "endDate": "2027-04-25T08:30:00.000Z",
       "maxAttendees": 24,
@@ -125,16 +139,29 @@
       "externalId": "mc-anvil-open-2027",
       "contentHash": "metalcraft:anvil-open",
       "priceText": "NT$1,200 現場",
+      "currency": "TWD",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
           {
             "type": "text",
-            "text_data": "半日工作坊：安全鍛打基礎與熱處理示範，名額 24，材料費現場收取。"
+            "text_data": "半日工作坊：安全鍛打基礎與熱處理示範，名額 24，材料費於現場收取。"
           }
         ],
-        "faq": [],
-        "speakers": [],
+        "faq": [
+          {
+            "question": "需要自備防護裝備嗎？",
+            "answer": "現場提供安全帽、護目鏡與圍裙，請穿包腳鞋。"
+          }
+        ],
+        "speakers": [
+          {
+            "name": "鍛打示範員",
+            "title": "資深金工師",
+            "bio": "示範退火與淬火流程。",
+            "avatarUrl": null
+          }
+        ],
         "venue": {
           "transport": "板橋車站步行 12 分鐘。",
           "mapQuery": "板橋縣民大道",
@@ -155,19 +182,23 @@
                 "description": "現場付費，不在本站上刷卡",
                 "price": 1200,
                 "totalQuantity": 24,
-                "availableQuantity": 24,
+                "availableQuantity": 18,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-04-25T06:00:00.000Z"
+                "saleEndTime": "2027-04-24T22:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "workshop",
         "category": "工作坊",
-        "image": "https://picsum.photos/seed/mc_anvil/1200/640"
-      },
-      "currency": "TWD"
+        "image": null,
+        "tags": [
+          "workshop",
+          "forge",
+          "taipei"
+        ]
+      }
     },
     {
       "formId": "form_basic",
@@ -176,13 +207,14 @@
       "sourceUrl": null,
       "tags": [
         "talk",
-        "studio"
+        "studio",
+        "taipei"
       ],
       "lastSeenAt": "2027-01-01T00:00:00.000Z",
       "id": "event_mc_brass_talk",
       "title": "Brass & Byte — 黃銅數位製造談",
       "description": "Studio talk：CNC 與傳統鋸切如何並行，適合設計師與進階業餘玩家。免費報名。",
-      "location": "台北市中山區南京東路二段 45 號 8F",
+      "location": "台北市中山區南京東路二段45號 8F（燧石演講廳）",
       "startDate": "2027-05-16T10:00:00.000Z",
       "endDate": "2027-05-16T12:00:00.000Z",
       "maxAttendees": 60,
@@ -191,6 +223,7 @@
       "externalId": "mc-brass-talk-2027",
       "contentHash": "metalcraft:brass-talk",
       "priceText": "Free",
+      "currency": "TWD",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
@@ -200,12 +233,19 @@
           }
         ],
         "faq": [],
-        "speakers": [],
+        "speakers": [
+          {
+            "name": "數位製造顧問",
+            "title": "Fab Lab 協作",
+            "bio": "分享黃銅 CNC 與手工接合案例。",
+            "avatarUrl": null
+          }
+        ],
         "venue": {
-          "transport": "捷運中山站 4 號出口。",
+          "transport": "捷運中山站 3 號出口步行 5 分鐘。",
           "mapQuery": "南京東路二段45號",
-          "lat": 25.0522,
-          "lng": 121.525
+          "lat": 25.052,
+          "lng": 121.526
         },
         "sessions": [
           {
@@ -217,23 +257,27 @@
             "tickets": [
               {
                 "id": "event_mc_brass_talk-ticket",
-                "name": "免費席",
+                "name": "免費名額",
                 "description": "免費入場，現場無線上刷卡",
                 "price": 0,
                 "totalQuantity": 60,
-                "availableQuantity": 60,
+                "availableQuantity": 42,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-05-16T06:00:00.000Z"
+                "saleEndTime": "2027-05-16T04:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "talk",
         "category": "講座",
-        "image": "https://picsum.photos/seed/mc_brass/1200/640"
-      },
-      "currency": "TWD"
+        "image": null,
+        "tags": [
+          "talk",
+          "studio",
+          "taipei"
+        ]
+      }
     },
     {
       "formId": "form_basic",
@@ -241,176 +285,46 @@
       "source": "metalcraft",
       "sourceUrl": null,
       "tags": [
-        "exhibition",
-        "tokyo"
-      ],
-      "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_tokyo_showcase",
-      "title": "Tokyo Craft Crossover — 展示週",
-      "description": "Metalcraft 東京夥伴場：小型金工與陶藝聯展，日英雙語導覽，現場日圓付費。",
-      "location": "東京都台東區上野公園 1-2",
-      "startDate": "2027-06-05T01:00:00.000Z",
-      "endDate": "2027-06-21T10:00:00.000Z",
-      "maxAttendees": 180,
-      "region": "TOKYO",
-      "timezone": "Asia/Tokyo",
-      "externalId": "mc-tokyo-showcase-2027",
-      "contentHash": "metalcraft:tokyo-showcase",
-      "priceText": "¥1,500 現地",
-      "data": {
-        "organizer": "Metalcraft · Plinth",
-        "content": [
-          {
-            "type": "text",
-            "text_data": "Metalcraft 東京夥伴場：小型金工與陶藝聯展，日英雙語導覽，現場日圓付費。"
-          }
-        ],
-        "faq": [],
-        "speakers": [],
-        "venue": {
-          "transport": "上野站公園口步行 5 分。",
-          "mapQuery": "上野公園",
-          "lat": 35.7156,
-          "lng": 139.7733
-        },
-        "sessions": [
-          {
-            "id": "event_mc_tokyo_showcase-session",
-            "name": "展期",
-            "date": "2027-06-05",
-            "time": "10:00",
-            "capacity": 180,
-            "tickets": [
-              {
-                "id": "event_mc_tokyo_showcase-ticket",
-                "name": "一般",
-                "description": "現場付費，不在本站上刷卡",
-                "price": 1500,
-                "totalQuantity": 180,
-                "availableQuantity": 180,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-06-21T06:00:00.000Z"
-              }
-            ]
-          }
-        ],
-        "kind": "exhibition",
-        "category": "展覧会",
-        "image": "https://picsum.photos/seed/mc_tokyo/1200/640"
-      },
-      "currency": "JPY"
-    },
-    {
-      "formId": "form_basic",
-      "status": "published",
-      "source": "metalcraft",
-      "sourceUrl": null,
-      "tags": [
-        "workshop",
-        "enamel"
-      ],
-      "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_enamel_lab",
-      "title": "Enamel Lab — 琺瑯上色實驗",
-      "description": "午後實驗坊：釉料試色與燒製流程，含坯體，12 人小班，費用現場繳交。",
-      "location": "台北市松山區南京東路四段 16 號",
-      "startDate": "2027-07-11T04:00:00.000Z",
-      "endDate": "2027-07-11T09:00:00.000Z",
-      "maxAttendees": 12,
-      "region": "TAIPEI",
-      "timezone": "Asia/Taipei",
-      "externalId": "mc-enamel-lab-2027",
-      "contentHash": "metalcraft:enamel-lab",
-      "priceText": "NT$2,400 現場",
-      "data": {
-        "organizer": "Metalcraft · Plinth",
-        "content": [
-          {
-            "type": "text",
-            "text_data": "午後實驗坊：釉料試色與燒製流程，含坯體，12 人小班，費用現場繳交。"
-          }
-        ],
-        "faq": [],
-        "speakers": [],
-        "venue": {
-          "transport": "南京三民站 1 號出口。",
-          "mapQuery": "南京東路四段16號",
-          "lat": 25.0518,
-          "lng": 121.555
-        },
-        "sessions": [
-          {
-            "id": "event_mc_enamel_lab-session",
-            "name": "午後班",
-            "date": "2027-07-11",
-            "time": "12:00",
-            "capacity": 12,
-            "tickets": [
-              {
-                "id": "event_mc_enamel_lab-ticket",
-                "name": "材料包＋教學",
-                "description": "現場付費，不在本站上刷卡",
-                "price": 2400,
-                "totalQuantity": 12,
-                "availableQuantity": 12,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-07-11T06:00:00.000Z"
-              }
-            ]
-          }
-        ],
-        "kind": "workshop",
-        "category": "工作坊",
-        "image": "https://picsum.photos/seed/mc_enamel/1200/640"
-      },
-      "currency": "TWD"
-    },
-    {
-      "formId": "form_basic",
-      "status": "published",
-      "source": "metalcraft",
-      "sourceUrl": null,
-      "tags": [
-        "exhibition",
-        "outdoor"
+        "market",
+        "metalcraft",
+        "taipei"
       ],
       "lastSeenAt": "2027-01-01T00:00:00.000Z",
       "id": "event_mc_riverside_fair",
-      "title": "Riverside Makers Fair — 河畔免費市集",
-      "description": "戶外 Maker 市集與示範鍛打，免費入場，Metalcraft 主辦。",
-      "location": "台北市大佳河濱公園震川段",
-      "startDate": "2027-08-22T02:00:00.000Z",
-      "endDate": "2027-08-22T11:00:00.000Z",
+      "title": "Riverside Alloy Fair — 河濱合金市集",
+      "description": "15 攤獨立金工與首飾品牌，示範熔接與冷接技法，免費入場。",
+      "location": "台北市大同區延平北路四段（大稻埕河濱步道上段）",
+      "startDate": "2027-03-07T03:00:00.000Z",
+      "endDate": "2027-03-07T10:00:00.000Z",
       "maxAttendees": 500,
       "region": "TAIPEI",
       "timezone": "Asia/Taipei",
       "externalId": "mc-riverside-fair-2027",
       "contentHash": "metalcraft:riverside-fair",
       "priceText": "Free",
+      "currency": "TWD",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
           {
             "type": "text",
-            "text_data": "戶外 Maker 市集與示範鍛打，免費入場，Metalcraft 主辦。"
+            "text_data": "15 攤獨立金工與首飾品牌，示範熔接與冷接技法，免費入場。"
           }
         ],
         "faq": [],
         "speakers": [],
         "venue": {
-          "transport": "捷運中山國小站轉公車至河濱。",
-          "mapQuery": "大佳河濱公園",
-          "lat": 25.075,
-          "lng": 121.53
+          "transport": "捷運北門站步行 12 分鐘至河濱入口。",
+          "mapQuery": "大稻埕河濱公園",
+          "lat": 25.071,
+          "lng": 121.512
         },
         "sessions": [
           {
             "id": "event_mc_riverside_fair-session",
-            "name": "全日",
-            "date": "2027-08-22",
-            "time": "10:00",
+            "name": "市集日",
+            "date": "2027-03-07",
+            "time": "11:00",
             "capacity": 500,
             "tickets": [
               {
@@ -422,168 +336,20 @@
                 "availableQuantity": 500,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-08-22T06:00:00.000Z"
+                "saleEndTime": "2027-03-06T22:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "exhibition",
         "category": "市集",
-        "image": "https://picsum.photos/seed/mc_riverside/1200/640"
-      },
-      "currency": "TWD"
-    },
-    {
-      "formId": "form_basic",
-      "status": "published",
-      "source": "metalcraft",
-      "sourceUrl": null,
-      "tags": [
-        "talk",
-        "tour"
-      ],
-      "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_studio_tour",
-      "title": "Studio Tour — 秋之工作室開放",
-      "description": "走讀三間合作工作室的設備與安全流程，適合欲入門金工者。",
-      "location": "台北市大同區承德路三段 28 號",
-      "startDate": "2027-09-19T03:00:00.000Z",
-      "endDate": "2027-09-19T07:00:00.000Z",
-      "maxAttendees": 40,
-      "region": "TAIPEI",
-      "timezone": "Asia/Taipei",
-      "externalId": "mc-studio-tour-2027",
-      "contentHash": "metalcraft:studio-tour",
-      "priceText": "NT$350 現場",
-      "data": {
-        "organizer": "Metalcraft · Plinth",
-        "content": [
-          {
-            "type": "text",
-            "text_data": "走讀三間合作工作室的設備與安全流程，適合欲入門金工者。"
-          }
-        ],
-        "faq": [],
-        "speakers": [],
-        "venue": {
-          "transport": "捷運民權西路站 3 號出口。",
-          "mapQuery": "承德路三段28號",
-          "lat": 25.0625,
-          "lng": 121.5195
-        },
-        "sessions": [
-          {
-            "id": "event_mc_studio_tour-session",
-            "name": "下午導覽",
-            "date": "2027-09-19",
-            "time": "11:00",
-            "capacity": 40,
-            "tickets": [
-              {
-                "id": "event_mc_studio_tour-ticket",
-                "name": "導覽席",
-                "description": "現場付費，不在本站上刷卡",
-                "price": 350,
-                "totalQuantity": 40,
-                "availableQuantity": 40,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-09-19T06:00:00.000Z"
-              }
-            ]
-          }
-        ],
-        "kind": "talk",
-        "category": "導覽",
-        "image": "https://picsum.photos/seed/mc_studio_tour/1200/640"
-      },
-      "currency": "TWD"
-    },
-    {
-      "formId": "form_basic",
-      "status": "published",
-      "source": "metalcraft",
-      "sourceUrl": null,
-      "tags": [
-        "exhibition",
-        "salon"
-      ],
-      "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_winter_salon",
-      "title": "Winter Salon — 金屬與玻璃沙龍展",
-      "description": "年末沙龍展，限量 80 席開幕酒會，平時免費參觀需預約 QR。",
-      "location": "台北市信義區松壽路 12 號 4F",
-      "startDate": "2027-12-05T11:00:00.000Z",
-      "endDate": "2028-01-18T10:00:00.000Z",
-      "maxAttendees": 200,
-      "region": "TAIPEI",
-      "timezone": "Asia/Taipei",
-      "externalId": "mc-winter-salon-2027",
-      "contentHash": "metalcraft:winter-salon",
-      "priceText": "Free（開幕酒會 NT$600 現場）",
-      "data": {
-        "organizer": "Metalcraft · Plinth",
-        "content": [
-          {
-            "type": "text",
-            "text_data": "年末沙龍展，限量 80 席開幕酒會，平時免費參觀需預約 QR。"
-          }
-        ],
-        "faq": [],
-        "speakers": [],
-        "venue": {
-          "transport": "台北 101/世貿站步行 8 分鐘。",
-          "mapQuery": "松壽路12號",
-          "lat": 25.035,
-          "lng": 121.566
-        },
-        "sessions": [
-          {
-            "id": "event_mc_winter_salon-session",
-            "name": "開幕夜",
-            "date": "2027-12-05",
-            "time": "19:00",
-            "capacity": 80,
-            "tickets": [
-              {
-                "id": "event_mc_winter_salon-ticket-opening",
-                "name": "開幕酒會",
-                "description": "現場付費，不在本站上刷卡",
-                "price": 600,
-                "totalQuantity": 80,
-                "availableQuantity": 80,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-12-05T06:00:00.000Z"
-              }
-            ]
-          },
-          {
-            "id": "event_mc_winter_salon-session-day",
-            "name": "平日參觀",
-            "date": "2027-12-10",
-            "time": "11:00",
-            "capacity": 120,
-            "tickets": [
-              {
-                "id": "event_mc_winter_salon-ticket-day",
-                "name": "免費參觀",
-                "description": "免費入場，現場無線上刷卡",
-                "price": 0,
-                "totalQuantity": 120,
-                "availableQuantity": 120,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2028-01-18T06:00:00.000Z"
-              }
-            ]
-          }
-        ],
-        "kind": "exhibition",
-        "category": "展覽",
-        "image": "https://picsum.photos/seed/mc_winter/1200/640"
-      },
-      "currency": "TWD"
+        "image": null,
+        "tags": [
+          "market",
+          "metalcraft",
+          "taipei"
+        ]
+      }
     },
     {
       "formId": "form_basic",
@@ -598,8 +364,8 @@
       "lastSeenAt": "2027-01-01T00:00:00.000Z",
       "id": "event_mc_taipei_silver_ring",
       "title": "Silver Ring Lab — 銀戒鍛造入門",
-      "description": "週末兩日班：鋸切、退火、敲圓到拋光，完成一枚純銀戒指；費用含材料，NT$ 現場收取。",
-      "location": "台北市萬華區西園路一段 278 號 3F",
+      "description": "兩日班完成一枚 925 銀戒：鋸切、退火、敲圓至拋光，費用含材料，NT$ 現場收取。",
+      "location": "台北市萬華區西園路一段278號 3F（西園鋼印工房）",
       "startDate": "2027-03-14T02:00:00.000Z",
       "endDate": "2027-03-15T09:00:00.000Z",
       "maxAttendees": 16,
@@ -608,16 +374,29 @@
       "externalId": "mc-taipei-silver-ring-2027",
       "contentHash": "metalcraft:taipei-silver-ring",
       "priceText": "NT$3,200 現場",
+      "currency": "TWD",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
           {
             "type": "text",
-            "text_data": "週末兩日班：鋸切、退火、敲圓到拋光，完成一枚純銀戒指；費用含材料，NT$ 現場收取。"
+            "text_data": "兩日班完成一枚 925 銀戒：鋸切、退火、敲圓至拋光，費用含材料，NT$ 現場收取。"
           }
         ],
-        "faq": [],
-        "speakers": [],
+        "faq": [
+          {
+            "question": "戒圍如何量測？",
+            "answer": "開課前 15 分鐘提供戒圍環與調整服務。"
+          }
+        ],
+        "speakers": [
+          {
+            "name": "珠寶金工師",
+            "title": "講師",
+            "bio": "示範敲圓與鏡面拋光。",
+            "avatarUrl": null
+          }
+        ],
         "venue": {
           "transport": "龍山寺站 3 號出口步行 8 分鐘。",
           "mapQuery": "西園路一段278號",
@@ -627,7 +406,7 @@
         "sessions": [
           {
             "id": "event_mc_taipei_silver_ring-session-sat",
-            "name": "週六全天班",
+            "name": "週六班",
             "date": "2027-03-14",
             "time": "10:00",
             "capacity": 8,
@@ -638,16 +417,16 @@
                 "description": "現場付費，不在本站上刷卡",
                 "price": 3200,
                 "totalQuantity": 8,
-                "availableQuantity": 8,
+                "availableQuantity": 5,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-03-14T06:00:00.000Z"
+                "saleEndTime": "2027-03-13T22:00:00.000Z"
               }
             ]
           },
           {
             "id": "event_mc_taipei_silver_ring-session-sun",
-            "name": "週日全天班",
+            "name": "週日班",
             "date": "2027-03-15",
             "time": "10:00",
             "capacity": 8,
@@ -658,19 +437,179 @@
                 "description": "現場付費，不在本站上刷卡",
                 "price": 3200,
                 "totalQuantity": 8,
-                "availableQuantity": 8,
+                "availableQuantity": 6,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-03-15T06:00:00.000Z"
+                "saleEndTime": "2027-03-14T22:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "workshop",
         "category": "珠寶金工",
-        "image": "https://picsum.photos/seed/mc_silver_ring/1200/640"
-      },
-      "currency": "TWD"
+        "image": null,
+        "tags": [
+          "workshop",
+          "jewelry",
+          "taipei"
+        ]
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "workshop",
+        "tickets-pending",
+        "taipei"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_ticket_tbd",
+      "title": "Hammer & Fire II — 進階鍛接",
+      "description": "第二梯進階鍛接與火法上色，主辦方確認席次中；可先收藏活動，票種上架後開放報名。",
+      "location": "新北市三重區重新路四段12號（淬火會館）",
+      "startDate": "2027-06-06T02:00:00.000Z",
+      "endDate": "2027-06-06T08:00:00.000Z",
+      "maxAttendees": 18,
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "mc-hammer-fire-ii-2027",
+      "contentHash": "metalcraft:hammer-fire-ii",
+      "priceText": "票價待公告",
+      "currency": "TWD",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "第二梯進階鍛接與火法上色，主辦方確認席次中；可先收藏活動，票種上架後開放報名。"
+          }
+        ],
+        "faq": [
+          {
+            "question": "何時開放售票？",
+            "answer": "預計 2027 年 3 月公告票價與梯次，請留意 Metalcraft 通知。"
+          }
+        ],
+        "speakers": [],
+        "venue": {
+          "transport": "捷運先嗇宮站 1 號出口步行 6 分鐘。",
+          "mapQuery": "重新路四段12號",
+          "lat": 25.065,
+          "lng": 121.485
+        },
+        "sessions": [
+          {
+            "id": "event_mc_ticket_tbd-session",
+            "name": "全日班（席次確認中）",
+            "date": "2027-06-06",
+            "time": "10:00",
+            "capacity": 18,
+            "tickets": [
+              {
+                "id": "event_mc_ticket_tbd-ticket-hold",
+                "name": "候補登記",
+                "description": "免費登記席次通知，現場付費",
+                "price": 0,
+                "totalQuantity": 18,
+                "availableQuantity": 18,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-06-05T22:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "workshop",
+        "category": "工作坊",
+        "image": null,
+        "tags": [
+          "workshop",
+          "tickets-pending",
+          "taipei"
+        ]
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "tokyo",
+        "metalcraft"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_tokyo_showcase",
+      "title": "Tokyo Alloy Showcase — 東京合金主題展",
+      "description": "清澄白河の小型画廊連携で、錫・真鍮・銅の小物と照明を展示。ナイトツアー付き。",
+      "location": "東京都江東區清澄3-8-10（清澄ギャラリー連盟）",
+      "startDate": "2027-02-14T09:00:00.000Z",
+      "endDate": "2027-02-14T12:00:00.000Z",
+      "maxAttendees": 45,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-tokyo-showcase-2027",
+      "contentHash": "metalcraft:tokyo-showcase",
+      "priceText": "¥2,200 現地",
+      "currency": "JPY",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "清澄白河の小型画廊連携で、錫・真鍮・銅の小物と照明を展示。ナイトツアー付き。"
+          }
+        ],
+        "faq": [],
+        "speakers": [
+          {
+            "name": "ギャラリーディレクター",
+            "title": "キュレーター",
+            "bio": "夜間導覧と作家対談。",
+            "avatarUrl": null
+          }
+        ],
+        "venue": {
+          "transport": "清澄白河駅 A1 出口步行 4 分。",
+          "mapQuery": "清澄白河",
+          "lat": 35.6828,
+          "lng": 139.7986
+        },
+        "sessions": [
+          {
+            "id": "event_mc_tokyo_showcase-session",
+            "name": "夜間導覽",
+            "date": "2027-02-14",
+            "time": "18:00",
+            "capacity": 45,
+            "tickets": [
+              {
+                "id": "event_mc_tokyo_showcase-ticket",
+                "name": "導覽＋入場",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 2200,
+                "totalQuantity": 45,
+                "availableQuantity": 30,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-02-14T03:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "展覽",
+        "image": null,
+        "tags": [
+          "exhibition",
+          "tokyo",
+          "metalcraft"
+        ]
+      }
     },
     {
       "formId": "form_basic",
@@ -685,26 +624,34 @@
       "lastSeenAt": "2027-01-01T00:00:00.000Z",
       "id": "event_mc_tokyo_pierce",
       "title": "Tokyo Pierce Studio — ピアス彫金一日講座",
-      "description": "東京谷中銀座の小さな工房で、真鍮からピアスを一枚完成。材料込み、円現地払い。日英對應。",
-      "location": "東京都台東區谷中 3-16-17",
-      "startDate": "2027-05-09T01:00:00.000Z",
-      "endDate": "2027-05-09T06:30:00.000Z",
+      "description": "谷中の工房で真鍮ピアスを一枚仕上げる。材料込み、日英対応。",
+      "location": "東京都台東區谷中3-16-17（谷中スミス工房）",
+      "startDate": "2027-05-09T04:00:00.000Z",
+      "endDate": "2027-05-09T08:00:00.000Z",
       "maxAttendees": 10,
       "region": "TOKYO",
       "timezone": "Asia/Tokyo",
       "externalId": "mc-tokyo-pierce-2027",
       "contentHash": "metalcraft:tokyo-pierce",
       "priceText": "¥8,800 現地",
+      "currency": "JPY",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
           {
             "type": "text",
-            "text_data": "東京谷中銀座の小さな工房で、真鍮からピアスを一枚完成。材料込み、円現地払い。日英対應。"
+            "text_data": "谷中の工房で真鍮ピアスを一枚仕上げる。材料込み、日英対応。"
           }
         ],
         "faq": [],
-        "speakers": [],
+        "speakers": [
+          {
+            "name": "彫金講師",
+            "title": "講師",
+            "bio": "ファイル仕上げと錫メッキの基礎。",
+            "avatarUrl": null
+          }
+        ],
         "venue": {
           "transport": "日暮里站西口步行 5 分。",
           "mapQuery": "谷中三丁目",
@@ -725,151 +672,23 @@
                 "description": "現場付費，不在本站上刷卡",
                 "price": 8800,
                 "totalQuantity": 10,
-                "availableQuantity": 10,
+                "availableQuantity": 8,
                 "status": "selling",
                 "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-05-09T06:00:00.000Z"
+                "saleEndTime": "2027-05-08T21:00:00.000Z"
               }
             ]
           }
         ],
         "kind": "workshop",
         "category": "珠寶金工",
-        "image": "https://picsum.photos/seed/mc_tokyo_pierce/1200/640"
-      },
-      "currency": "JPY"
-    },
-    {
-      "formId": "form_basic",
-      "status": "published",
-      "source": "metalcraft",
-      "sourceUrl": null,
-      "tags": [
-        "market",
-        "taipei"
-      ],
-      "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_huashan_market",
-      "title": "Huashan Forge Market — 華山金工小物市集",
-      "description": "華山文創園區北側走廊：20 攤金工與首飾獨立品牌，示範鍛打與拉絲，免費入場。",
-      "location": "台北市中正區八德路一段 1 號",
-      "startDate": "2027-06-20T03:00:00.000Z",
-      "endDate": "2027-06-20T11:00:00.000Z",
-      "maxAttendees": 800,
-      "region": "TAIPEI",
-      "timezone": "Asia/Taipei",
-      "externalId": "mc-huashan-market-2027",
-      "contentHash": "metalcraft:huashan-market",
-      "priceText": "Free",
-      "data": {
-        "organizer": "Metalcraft · Plinth",
-        "content": [
-          {
-            "type": "text",
-            "text_data": "華山文創園區北側走廊：20 攤金工與首飾獨立品牌，示範鍛打與拉絲，免費入場。"
-          }
-        ],
-        "faq": [],
-        "speakers": [],
-        "venue": {
-          "transport": "捷運善導寺站 6 號出口。",
-          "mapQuery": "華山1914",
-          "lat": 25.0442,
-          "lng": 121.5296
-        },
-        "sessions": [
-          {
-            "id": "event_mc_huashan_market-session",
-            "name": "市集日",
-            "date": "2027-06-20",
-            "time": "11:00",
-            "capacity": 800,
-            "tickets": [
-              {
-                "id": "event_mc_huashan_market-ticket",
-                "name": "免費入場",
-                "description": "免費入場，現場無線上刷卡",
-                "price": 0,
-                "totalQuantity": 800,
-                "availableQuantity": 800,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-06-20T06:00:00.000Z"
-              }
-            ]
-          }
-        ],
-        "kind": "exhibition",
-        "category": "市集",
-        "image": "https://picsum.photos/seed/mc_huashan_market/1200/640"
-      },
-      "currency": "TWD"
-    },
-    {
-      "formId": "form_basic",
-      "status": "published",
-      "source": "metalcraft",
-      "sourceUrl": null,
-      "tags": [
-        "exhibition",
-        "tokyo"
-      ],
-      "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_tokyo_gallery_night",
-      "title": "Tokyo Gallery Night — 金工夜間導覽",
-      "description": "清澄白河ギャラリー連携：6 室の小型金工展、ナイトツアー付き。現地円払い。",
-      "location": "東京都江東區清澄 3-8-10",
-      "startDate": "2027-07-18T09:00:00.000Z",
-      "endDate": "2027-07-18T12:00:00.000Z",
-      "maxAttendees": 45,
-      "region": "TOKYO",
-      "timezone": "Asia/Tokyo",
-      "externalId": "mc-tokyo-gallery-night-2027",
-      "contentHash": "metalcraft:tokyo-gallery-night",
-      "priceText": "¥2,200 現地",
-      "data": {
-        "organizer": "Metalcraft · Plinth",
-        "content": [
-          {
-            "type": "text",
-            "text_data": "清澄白河ギャラリー連携：6 室の小型金工展、ナイトツアー付き。現地円払い。"
-          }
-        ],
-        "faq": [],
-        "speakers": [],
-        "venue": {
-          "transport": "清澄白河站 A1 出口步行 4 分。",
-          "mapQuery": "清澄白河",
-          "lat": 35.6828,
-          "lng": 139.7986
-        },
-        "sessions": [
-          {
-            "id": "event_mc_tokyo_gallery_night-session",
-            "name": "夜間導覽",
-            "date": "2027-07-18",
-            "time": "18:00",
-            "capacity": 45,
-            "tickets": [
-              {
-                "id": "event_mc_tokyo_gallery_night-ticket",
-                "name": "導覽＋入場",
-                "description": "現場付費，不在本站上刷卡",
-                "price": 2200,
-                "totalQuantity": 45,
-                "availableQuantity": 45,
-                "status": "selling",
-                "saleStartTime": "2027-01-01T00:00:00.000Z",
-                "saleEndTime": "2027-07-18T06:00:00.000Z"
-              }
-            ]
-          }
-        ],
-        "kind": "exhibition",
-        "category": "展覽",
-        "image": "https://picsum.photos/seed/mc_tokyo_gallery/1200/640"
-      },
-      "currency": "JPY"
+        "image": null,
+        "tags": [
+          "workshop",
+          "jewelry",
+          "tokyo"
+        ]
+      }
     },
     {
       "formId": "form_basic",
@@ -878,52 +697,325 @@
       "sourceUrl": null,
       "tags": [
         "workshop",
-        "tickets-pending"
+        "enamel",
+        "tokyo"
       ],
       "lastSeenAt": "2027-01-01T00:00:00.000Z",
-      "id": "event_mc_ticket_tbd",
-      "title": "Hammer & Fire II — 進階鍛接（票種待公告）",
-      "description": "第二梯進階鍛接與火法上色，主辦方正在確認席次與材料費；可先收藏活動，票種上架後開放報名。",
-      "location": "新北市三重區重新路四段 12 號",
-      "startDate": "2027-10-24T02:00:00.000Z",
-      "endDate": "2027-10-24T08:00:00.000Z",
-      "maxAttendees": 18,
-      "region": "TAIPEI",
-      "timezone": "Asia/Taipei",
-      "externalId": "mc-hammer-fire-ii-2027",
-      "contentHash": "metalcraft:hammer-fire-ii",
-      "priceText": "票價待公告",
+      "id": "event_mc_enamel_lab",
+      "title": "Enamel Lab — 琺瑯色釉實驗",
+      "description": "銅胎琺瑯の試色と焼成を短時間で体験。初心者向け、材料費込み。",
+      "location": "東京都世田谷區下北沢2-22-5（釉音ラボ）",
+      "startDate": "2027-04-18T04:00:00.000Z",
+      "endDate": "2027-04-18T08:30:00.000Z",
+      "maxAttendees": 12,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-enamel-lab-2027",
+      "contentHash": "metalcraft:enamel-lab",
+      "priceText": "¥9,500 現地",
+      "currency": "JPY",
       "data": {
         "organizer": "Metalcraft · Plinth",
         "content": [
           {
             "type": "text",
-            "text_data": "第二梯進階鍛接與火法上色，主辦方正在確認席次與材料費；可先收藏活動，票種上架後開放報名。"
+            "text_data": "銅胎琺瑯の試色と焼成を短時間で体験。初心者向け、材料費込み。"
           }
         ],
         "faq": [],
         "speakers": [],
         "venue": {
-          "transport": "捷運先嗇宮站 1 號出口。",
-          "mapQuery": "重新路四段12號",
-          "lat": 25.065,
-          "lng": 121.485
+          "transport": "下北沢駅 徒歩 7 分。",
+          "mapQuery": "下北沢二丁目",
+          "lat": 35.6615,
+          "lng": 139.6682
         },
         "sessions": [
           {
-            "id": "event_mc_ticket_tbd-session",
-            "name": "全日班（席次待確認）",
-            "date": "2027-10-24",
-            "time": "10:00",
-            "capacity": 18,
-            "tickets": []
+            "id": "event_mc_enamel_lab-session",
+            "name": "午後実習",
+            "date": "2027-04-18",
+            "time": "13:00",
+            "capacity": 12,
+            "tickets": [
+              {
+                "id": "event_mc_enamel_lab-ticket",
+                "name": "材料込み席",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 9500,
+                "totalQuantity": 12,
+                "availableQuantity": 9,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-04-17T21:00:00.000Z"
+              }
+            ]
           }
         ],
         "kind": "workshop",
         "category": "工作坊",
-        "image": "https://picsum.photos/seed/mc_hammer_fire2/1200/640"
-      },
-      "currency": "TWD"
+        "image": null,
+        "tags": [
+          "workshop",
+          "enamel",
+          "tokyo"
+        ]
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "talk",
+        "studio",
+        "tokyo"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_studio_tour",
+      "title": "Studio Circuit — 工房串聯導覽",
+      "description": "水曜午後串連三間合作工房，示範鋸切、焊接與表面處理流程。",
+      "location": "東京都目黒區上目黒2-12-3（上目黒クラフトウォーク）",
+      "startDate": "2027-03-11T05:00:00.000Z",
+      "endDate": "2027-03-11T08:30:00.000Z",
+      "maxAttendees": 20,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-studio-tour-2027",
+      "contentHash": "metalcraft:studio-tour",
+      "priceText": "¥4,200 現地",
+      "currency": "JPY",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "水曜午後串連三間合作工房，示範鋸切、焊接與表面處理流程。"
+          }
+        ],
+        "faq": [],
+        "speakers": [
+          {
+            "name": "工房コーディネーター",
+            "title": "ガイド",
+            "bio": "三工房の安全動線案内。",
+            "avatarUrl": null
+          }
+        ],
+        "venue": {
+          "transport": "東急東横線 中目黒駅 徒歩 8 分。",
+          "mapQuery": "上目黒",
+          "lat": 35.644,
+          "lng": 139.698
+        },
+        "sessions": [
+          {
+            "id": "event_mc_studio_tour-session",
+            "name": "午後導覽",
+            "date": "2027-03-11",
+            "time": "14:00",
+            "capacity": 20,
+            "tickets": [
+              {
+                "id": "event_mc_studio_tour-ticket",
+                "name": "導覽席",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 4200,
+                "totalQuantity": 20,
+                "availableQuantity": 14,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-03-10T21:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "talk",
+        "category": "導覽",
+        "image": null,
+        "tags": [
+          "talk",
+          "studio",
+          "tokyo"
+        ]
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "exhibition",
+        "salon",
+        "tokyo"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_winter_salon",
+      "title": "Spring Salon — 春季金屬沙龍",
+      "description": "春季沙龍展：限量 60 席開幕座談，平日免費參觀需預約 QR。",
+      "location": "東京都渋谷區神宮前6-12-4（神宮前サロン廳）",
+      "startDate": "2027-05-23T09:00:00.000Z",
+      "endDate": "2027-06-14T09:00:00.000Z",
+      "maxAttendees": 120,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-spring-salon-2027",
+      "contentHash": "metalcraft:spring-salon",
+      "priceText": "Free（開幕座談 ¥3,000 現地）",
+      "currency": "JPY",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "春季沙龍展：限量 60 席開幕座談，平日免費參觀需預約 QR。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "venue": {
+          "transport": "表参道駅 B2 出口 徒歩 6 分。",
+          "mapQuery": "神宮前六丁目",
+          "lat": 35.669,
+          "lng": 139.707
+        },
+        "sessions": [
+          {
+            "id": "event_mc_winter_salon-session",
+            "name": "開幕座談",
+            "date": "2027-05-23",
+            "time": "18:00",
+            "capacity": 60,
+            "tickets": [
+              {
+                "id": "event_mc_winter_salon-ticket-opening",
+                "name": "開幕席",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 3000,
+                "totalQuantity": 60,
+                "availableQuantity": 45,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-05-23T03:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "id": "event_mc_winter_salon-session-day",
+            "name": "平日參觀",
+            "date": "2027-06-02",
+            "time": "11:00",
+            "capacity": 60,
+            "tickets": [
+              {
+                "id": "event_mc_winter_salon-ticket-day",
+                "name": "免費參觀",
+                "description": "免費入場，現場無線上刷卡",
+                "price": 0,
+                "totalQuantity": 60,
+                "availableQuantity": 60,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-06-13T21:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "exhibition",
+        "category": "展覽",
+        "image": null,
+        "tags": [
+          "exhibition",
+          "salon",
+          "tokyo"
+        ]
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "metalcraft",
+      "sourceUrl": null,
+      "tags": [
+        "auction",
+        "exhibition",
+        "tokyo"
+      ],
+      "lastSeenAt": "2027-01-01T00:00:00.000Z",
+      "id": "event_mc_tokyo_gallery_night",
+      "title": "Gallery Night Preview — 拍賣預展夜",
+      "description": "小型金工拍品預展與估價說明，現場僅接受現金與銀行轉帳（不含線上競標）。",
+      "location": "東京都中央區銀座1-16-7（銀座プレビュールーム）",
+      "startDate": "2027-06-10T09:30:00.000Z",
+      "endDate": "2027-06-10T12:00:00.000Z",
+      "maxAttendees": 40,
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mc-gallery-night-2027",
+      "contentHash": "metalcraft:gallery-night",
+      "priceText": "¥1,500 現地",
+      "currency": "JPY",
+      "data": {
+        "organizer": "Metalcraft · Plinth",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "小型金工拍品預展與估價說明，現場僅接受現金與銀行轉帳（不含線上競標）。"
+          }
+        ],
+        "faq": [
+          {
+            "question": "可以現場下標嗎？",
+            "answer": "本活動為預展與說明，正式拍賣將於翌週線下進行。"
+          }
+        ],
+        "speakers": [
+          {
+            "name": "鑑定士",
+            "title": "Metalcraft",
+            "bio": "解說金工拍品保存狀態。",
+            "avatarUrl": null
+          }
+        ],
+        "venue": {
+          "transport": "銀座一丁目駅 徒歩 3 分。",
+          "mapQuery": "銀座一丁目",
+          "lat": 35.674,
+          "lng": 139.77
+        },
+        "sessions": [
+          {
+            "id": "event_mc_tokyo_gallery_night-session",
+            "name": "預展夜",
+            "date": "2027-06-10",
+            "time": "18:30",
+            "capacity": 40,
+            "tickets": [
+              {
+                "id": "event_mc_tokyo_gallery_night-ticket",
+                "name": "預展入場",
+                "description": "現場付費，不在本站上刷卡",
+                "price": 1500,
+                "totalQuantity": 40,
+                "availableQuantity": 28,
+                "status": "selling",
+                "saleStartTime": "2027-01-01T00:00:00.000Z",
+                "saleEndTime": "2027-06-10T03:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "kind": "auction",
+        "category": "預展",
+        "image": null,
+        "tags": [
+          "auction",
+          "exhibition",
+          "tokyo"
+        ]
+      }
     },
     {
       "id": "event_nestjs",
@@ -1200,110 +1292,254 @@
       }
     },
     {
-      "id": "event_sample_tfam",
-      "title": "[Sample] TFAM — Contemporary Taiwan",
-      "description": "Sample catalog data — not an official listing. Taipei Fine Arts Museum contemporary galleries. 【樣本資料 / Sample data】目錄展示用，非正式售票資訊。",
-      "location": "台北市中山區中山北路三段181號",
-      "startDate": "2026-10-04T01:00:00.000Z",
-      "endDate": "2026-12-27T10:00:00.000Z",
-      "status": "published",
       "formId": "form_basic",
-      "region": "TAIPEI",
-      "timezone": "Asia/Taipei",
-      "source": "sample",
-      "sourceUrl": "https://www.tfam.museum/",
-      "externalId": "sample-tfam-2026",
-      "contentHash": "sample:tfam:2026-10",
+      "status": "published",
+      "source": "tfam-official",
+      "sourceUrl": "https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&id=816",
       "tags": [
         "art",
         "museum",
         "taipei",
-        "sample"
+        "family"
       ],
-      "priceText": "NT$30",
-      "lastSeenAt": "2026-10-19T00:00:00.000Z",
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_tfam_ispy_love",
+      "title": "I Spy Love，發現愛",
+      "description": "親子向當代展覽，從心跳、引力與身體經驗出發，邀請大人與孩子一起聽見、觀察並分享記憶中的陪伴與關心。",
+      "location": "台北市中山區中山北路三段181號（臺北市立美術館）",
+      "startDate": "2026-10-03T01:30:00.000Z",
+      "endDate": "2027-02-21T09:30:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "tfam-ispy-love-816",
+      "contentHash": "tfam-official:tfam-ispy-love-816",
+      "priceText": "全票 NT$30（依北美館票務規定）",
+      "currency": "TWD",
       "data": {
-        "sample": true,
         "kind": "exhibition",
-        "image": "https://picsum.photos/seed/event_sample_tfam/1200/640",
+        "source": "tfam-official",
+        "summaryOnly": true,
         "category": "展覽",
         "tags": [
           "art",
           "museum",
           "taipei",
-          "sample"
+          "family"
         ],
-        "organizer": "台北市立美術館（樣本）",
+        "organizer": "臺北市立美術館",
         "content": [
           {
             "type": "text",
-            "text_data": "【樣本資料 / Sample data】目錄展示用，非正式售票資訊。"
-          },
-          {
-            "type": "text",
-            "text_data": "Sample listing modelled on a TFAM-style contemporary exhibition in Taipei."
+            "text_data": "親子向當代展覽，從心跳、引力與身體經驗出發，邀請大人與孩子一起聽見、觀察並分享記憶中的陪伴與關心。"
           }
         ],
-        "faq": [
-          {
-            "question": "這是真的展覽嗎？",
-            "answer": "這筆是樣本資料，方便 Tess 預覽台北＋東京目錄。"
-          }
-        ],
-        "sessions": [],
+        "faq": [],
         "speakers": [],
+        "sessions": [],
         "venue": {
           "transport": "捷運中山國小站步行約 10 分鐘。",
-          "mapQuery": "台北市立美術館",
+          "mapQuery": "臺北市立美術館",
           "lat": 25.0726,
           "lng": 121.5248
         }
       }
     },
     {
-      "id": "event_sample_huashan",
-      "title": "[Sample] Huashan 1914 — Graphic Design",
-      "description": "Sample catalog data — not an official listing. Huashan 1914 Creative Park design exhibition. 【樣本資料 / Sample data】目錄展示用，非正式售票資訊。",
-      "location": "台北市中正區八德路一段1號",
-      "startDate": "2026-11-01T02:00:00.000Z",
-      "endDate": "2026-11-30T10:00:00.000Z",
-      "status": "published",
       "formId": "form_basic",
+      "status": "published",
+      "source": "tfam-official",
+      "sourceUrl": "https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&id=817",
+      "tags": [
+        "contemporary",
+        "sound",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_tfam_skmt",
+      "title": "坂本龍一︱觀音．聽時",
+      "description": "回顧坂本龍一自 2000 年代以來的聲音、影像與裝置實踐，呈現七組大型裝置與《LIFE》歌劇檔案選粹。",
+      "location": "台北市中山區中山北路三段181號（臺北市立美術館 1A、1B）",
+      "startDate": "2026-10-31T01:30:00.000Z",
+      "endDate": "2027-03-14T09:30:00.000Z",
       "region": "TAIPEI",
       "timezone": "Asia/Taipei",
-      "source": "sample",
-      "sourceUrl": "https://www.huashan1914.com/",
-      "externalId": "sample-huashan-2026",
-      "contentHash": "sample:huashan:2026-11",
-      "tags": [
-        "design",
-        "huashan",
-        "taipei",
-        "sample"
-      ],
-      "priceText": "Free",
-      "lastSeenAt": "2026-10-19T00:00:00.000Z",
+      "externalId": "tfam-skmt-817",
+      "contentHash": "tfam-official:tfam-skmt-817",
+      "priceText": "採網路預約制（票價依北美館公告）",
+      "currency": "TWD",
       "data": {
-        "sample": true,
         "kind": "exhibition",
-        "image": "https://picsum.photos/seed/event_sample_huashan/1200/640",
-        "category": "設計",
+        "source": "tfam-official",
+        "summaryOnly": true,
+        "category": "展覽",
         "tags": [
-          "design",
-          "huashan",
-          "taipei",
-          "sample"
+          "contemporary",
+          "sound",
+          "taipei"
         ],
-        "organizer": "華山1914文化創意產業園區（樣本）",
+        "organizer": "臺北市立美術館",
         "content": [
           {
             "type": "text",
-            "text_data": "【樣本資料 / Sample data】目錄展示用，非正式售票資訊。"
+            "text_data": "回顧坂本龍一自 2000 年代以來的聲音、影像與裝置實踐，呈現七組大型裝置與《LIFE》歌劇檔案選粹。"
           }
         ],
         "faq": [],
-        "sessions": [],
         "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運中山國小站步行約 10 分鐘。",
+          "mapQuery": "臺北市立美術館",
+          "lat": 25.0726,
+          "lng": 121.5248
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "tfam-official",
+      "sourceUrl": "https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&id=813",
+      "tags": [
+        "contemporary",
+        "media",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_tfam_wang_voyager",
+      "title": "王雅慧：旅行者",
+      "description": "梳理王雅慧 2002–2022 年創作脈絡，展出錄像裝置、機械動力與攝影，從日常微觀延展對時間與空間的感知。",
+      "location": "台北市中山區中山北路三段181號（臺北市立美術館 2A、2B）",
+      "startDate": "2026-09-12T01:30:00.000Z",
+      "endDate": "2027-01-03T09:30:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "tfam-wang-voyager-813",
+      "contentHash": "tfam-official:tfam-wang-voyager-813",
+      "priceText": "全票 NT$30（依北美館票務規定）",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "tfam-official",
+        "summaryOnly": true,
+        "category": "展覽",
+        "tags": [
+          "contemporary",
+          "media",
+          "taipei"
+        ],
+        "organizer": "臺北市立美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "梳理王雅慧 2002–2022 年創作脈絡，展出錄像裝置、機械動力與攝影，從日常微觀延展對時間與空間的感知。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運中山國小站步行約 10 分鐘。",
+          "mapQuery": "臺北市立美術館",
+          "lat": 25.0726,
+          "lng": 121.5248
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "tfam-official",
+      "sourceUrl": "https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&id=818",
+      "tags": [
+        "contemporary",
+        "award",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_tfam_taa2026",
+      "title": "2026臺北美術獎",
+      "description": "第十組決審藝術家展出入選與得獎作品，呈現台灣視覺藝術多元的當代觀點與實驗能量。",
+      "location": "台北市中山區中山北路三段181號（臺北市立美術館 3A、3B）",
+      "startDate": "2026-10-24T01:30:00.000Z",
+      "endDate": "2027-02-14T09:30:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "tfam-taa-2026",
+      "contentHash": "tfam-official:tfam-taa-2026",
+      "priceText": "全票 NT$30（依北美館票務規定）",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "tfam-official",
+        "summaryOnly": true,
+        "category": "展覽",
+        "tags": [
+          "contemporary",
+          "award",
+          "taipei"
+        ],
+        "organizer": "臺北市立美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "第十組決審藝術家展出入選與得獎作品，呈現台灣視覺藝術多元的當代觀點與實驗能量。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運中山國小站步行約 10 分鐘。",
+          "mapQuery": "臺北市立美術館",
+          "lat": 25.0726,
+          "lng": 121.5248
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "huashan1914",
+      "sourceUrl": "https://www.huashan1914.com/exhibition/%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E5%88%BB%E5%BA%A6%E5%B1%95",
+      "tags": [
+        "craft",
+        "design",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_huashan_invisible_measure",
+      "title": "《看不見的刻度》",
+      "description": "探討工藝創作中的隱形勞動與文化價值，以剪影投影呈現手作痕跡，並串聯園區工藝市集。",
+      "location": "台北市中正區八德路一段1號（華山1914 芳釀所）",
+      "startDate": "2026-10-30T03:00:00.000Z",
+      "endDate": "2027-01-12T13:30:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "huashan-invisible-measure-2026",
+      "contentHash": "huashan1914:huashan-invisible-measure-2026",
+      "priceText": "Free",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "huashan1914",
+        "summaryOnly": true,
+        "category": "工藝",
+        "tags": [
+          "craft",
+          "design",
+          "taipei"
+        ],
+        "organizer": "台灣文創發展股份有限公司",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "探討工藝創作中的隱形勞動與文化價值，以剪影投影呈現手作痕跡，並串聯園區工藝市集。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
         "venue": {
           "transport": "捷運忠孝新生站步行約 5 分鐘。",
           "mapQuery": "華山1914文化創意產業園區",
@@ -1313,119 +1549,1020 @@
       }
     },
     {
-      "id": "event_sample_nact",
-      "title": "[Sample] NACT Tokyo — International Exhibition",
-      "description": "Sample catalog data — not an official listing. The National Art Center, Tokyo. 【サンプルデータ】カタログ表示用。公式の販売情報ではありません。",
-      "location": "東京都港区六本木7-22-2",
-      "startDate": "2026-10-22T01:00:00.000Z",
-      "endDate": "2027-01-12T10:00:00.000Z",
-      "status": "published",
       "formId": "form_basic",
-      "region": "TOKYO",
-      "timezone": "Asia/Tokyo",
-      "source": "sample",
-      "sourceUrl": "https://www.nact.jp/",
-      "externalId": "sample-nact-2026",
-      "contentHash": "sample:nact:2026-10",
+      "status": "published",
+      "source": "huashan1914",
+      "sourceUrl": "https://www.donnaart.com.tw/fair_show.php?fair_id=717&lc=tc",
       "tags": [
-        "art",
-        "museum",
-        "tokyo",
-        "sample"
+        "illustration",
+        "design",
+        "taipei"
       ],
-      "priceText": "¥1,800",
-      "lastSeenAt": "2026-10-19T00:00:00.000Z",
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_huashan_odash2027",
+      "title": "《好事成群》大石曉規 2027 新春個展",
+      "description": "日本插畫家大石曉規以圓潤生物與幽默筆觸，在華山西館呈現限定新作與版畫體驗。",
+      "location": "台北市中正區八德路一段1號（華山1914 西7-2館）",
+      "startDate": "2026-12-30T03:00:00.000Z",
+      "endDate": "2027-02-21T11:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "huashan-odash-2027",
+      "contentHash": "huashan1914:huashan-odash-2027",
+      "priceText": "依現場公告",
+      "currency": "TWD",
       "data": {
-        "sample": true,
         "kind": "exhibition",
-        "image": "https://picsum.photos/seed/event_sample_nact/1200/640",
-        "category": "展覧会",
+        "source": "huashan1914",
+        "summaryOnly": true,
+        "category": "設計",
         "tags": [
-          "art",
-          "museum",
-          "tokyo",
-          "sample"
+          "illustration",
+          "design",
+          "taipei"
         ],
-        "organizer": "国立新美術館（サンプル）",
+        "organizer": "華山1914文化創意產業園區",
         "content": [
           {
             "type": "text",
-            "text_data": "【サンプルデータ】カタログ表示用。公式の販売情報ではありません。"
-          },
+            "text_data": "日本插畫家大石曉規以圓潤生物與幽默筆觸，在華山西館呈現限定新作與版畫體驗。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運忠孝新生站步行約 5 分鐘。",
+          "mapQuery": "華山1914文化創意產業園區",
+          "lat": 25.044,
+          "lng": 121.5293
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "songshanculturalpark",
+      "sourceUrl": "https://www.songshanculturalpark.org/exhibition/activity/ef7b55b4-2233-4615-91d4-52b85290628a",
+      "tags": [
+        "design",
+        "taipei",
+        "exhibition"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_songshan_golden_pin",
+      "title": "2026 金點設計展",
+      "description": "以「設計之間」為題，透過共處、思考、交換三展間呈現金點設計獎與概念設計獎入選作品。",
+      "location": "台北市信義區光復南路133號（松山文創 台灣設計館 01・02・04）",
+      "startDate": "2026-11-17T02:00:00.000Z",
+      "endDate": "2027-04-25T10:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "songshan-golden-pin-2026",
+      "contentHash": "songshanculturalpark:songshan-golden-pin-2026",
+      "priceText": "依台灣設計館公告",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "songshanculturalpark",
+        "summaryOnly": true,
+        "category": "設計",
+        "tags": [
+          "design",
+          "taipei",
+          "exhibition"
+        ],
+        "organizer": "台灣設計研究院",
+        "content": [
           {
             "type": "text",
-            "text_data": "Sample listing modelled on a National Art Center, Tokyo special exhibition."
+            "text_data": "以「設計之間」為題，透過共處、思考、交換三展間呈現金點設計獎與概念設計獎入選作品。"
           }
         ],
-        "faq": [
-          {
-            "question": "これは実在の展覧会ですか？",
-            "answer": "サンプルデータです。台北＋東京の発見カタログ用です。"
-          }
-        ],
-        "sessions": [],
+        "faq": [],
         "speakers": [],
+        "sessions": [],
         "venue": {
-          "transport": "乃木坂駅 6 番出口直結。",
+          "transport": "捷運國父紀念館站步行約 10 分鐘。",
+          "mapQuery": "松山文創園區",
+          "lat": 25.0436,
+          "lng": 121.5606
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "songshanculturalpark",
+      "sourceUrl": "https://www.songshanculturalpark.org/exhibition/activity/840b0803-826e-407f-bd62-8447b51cf9c2",
+      "tags": [
+        "contemporary",
+        "media",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_songshan_life_era_vr",
+      "title": "《生命的紀元》VR 沉浸探險",
+      "description": "與法國國立自然史博物館合作，穿越 35 億年九個地質時期，探索生命演化與環境變遷。",
+      "location": "台北市信義區光復南路133號（松山文創 XR 沉浸玩家）",
+      "startDate": "2027-01-01T02:00:00.000Z",
+      "endDate": "2027-06-30T10:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "songshan-life-era-vr",
+      "contentHash": "songshanculturalpark:songshan-life-era-vr",
+      "priceText": "依 XR 沉浸玩家場次票價",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "songshanculturalpark",
+        "summaryOnly": true,
+        "category": "沉浸體驗",
+        "tags": [
+          "contemporary",
+          "media",
+          "taipei"
+        ],
+        "organizer": "時藝多媒體、XR 沉浸玩家",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "與法國國立自然史博物館合作，穿越 35 億年九個地質時期，探索生命演化與環境變遷。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運國父紀念館站步行約 10 分鐘。",
+          "mapQuery": "松山文創園區",
+          "lat": 25.0436,
+          "lng": 121.5606
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "songshanculturalpark",
+      "sourceUrl": "https://www.songshanculturalpark.org/exhibition/activity/0a51550c-418c-462f-8f38-c795418625b5",
+      "tags": [
+        "contemporary",
+        "public-art",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_songshan_art_window",
+      "title": "藝術窗框計畫｜海潮如息：水、土地與我們",
+      "description": "Art Window Project 戶外展演，以海洋、土地與原民視角回應水資源與環境議題。",
+      "location": "台北市信義區光復南路133號（松山文創園區）",
+      "startDate": "2026-11-06T00:00:00.000Z",
+      "endDate": "2027-01-03T14:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "songshan-art-window-ocean",
+      "contentHash": "songshanculturalpark:songshan-art-window-ocean",
+      "priceText": "Free",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "songshanculturalpark",
+        "summaryOnly": true,
+        "category": "公共藝術",
+        "tags": [
+          "contemporary",
+          "public-art",
+          "taipei"
+        ],
+        "organizer": "台北市文化基金會松山文創園區",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "Art Window Project 戶外展演，以海洋、土地與原民視角回應水資源與環境議題。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運國父紀念館站步行約 10 分鐘。",
+          "mapQuery": "松山文創園區",
+          "lat": 25.0436,
+          "lng": 121.5606
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "songshanculturalpark",
+      "sourceUrl": "https://www.songshanculturalpark.org/exhibition/activity/91589122-0101-4317-aa46-83fd9766ee1c",
+      "tags": [
+        "design",
+        "craft",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_songshan_hsi_italia",
+      "title": "High Street Italia Taipei（巧有義思）",
+      "description": "義大利貿易文化處策劃的 Made in Italy 常設展示，輪番呈現時尚、美食、設計與美妝。",
+      "location": "台北市信義區光復南路133號（松山文創園區）",
+      "startDate": "2026-10-17T02:00:00.000Z",
+      "endDate": "2027-03-26T10:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "songshan-hsi-italia",
+      "contentHash": "songshanculturalpark:songshan-hsi-italia",
+      "priceText": "Free",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "songshanculturalpark",
+        "summaryOnly": true,
+        "category": "設計",
+        "tags": [
+          "design",
+          "craft",
+          "taipei"
+        ],
+        "organizer": "義大利貿易文化處",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "義大利貿易文化處策劃的 Made in Italy 常設展示，輪番呈現時尚、美食、設計與美妝。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運國父紀念館站步行約 10 分鐘。",
+          "mapQuery": "松山文創園區",
+          "lat": 25.0436,
+          "lng": 121.5606
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "huashan1914",
+      "sourceUrl": "https://www.huashan1914.com/exhibition/%E3%80%8A%E8%88%87%E5%B9%BE%E7%B1%B3%E9%A0%AD%E7%A2%B0%E9%A0%AD%E3%80%8B%E5%85%A8%E5%A2%83%E5%BC%8F%E6%B2%89%E6%B5%B8%E4%BA%92%E5%8B%95%E5%B1%95",
+      "tags": [
+        "contemporary",
+        "illustration",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_huashan_jimmy_heads",
+      "title": "《與幾米頭碰頭》全境式沉浸互動展",
+      "description": "幾米 25 週年沉浸展，結合互動裝置與經典角色，在華山東館重現繪本世界的明亮與孤單。",
+      "location": "台北市中正區八德路一段1號（華山1914 東3A館等）",
+      "startDate": "2026-12-24T02:00:00.000Z",
+      "endDate": "2027-02-14T10:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "huashan-jimmy-heads-2026",
+      "contentHash": "huashan1914:huashan-jimmy-heads-2026",
+      "priceText": "展期單人票 450 元、展期雙人票 880 元（現場售票）",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "huashan1914",
+        "summaryOnly": true,
+        "category": "沉浸體驗",
+        "tags": [
+          "contemporary",
+          "illustration",
+          "taipei"
+        ],
+        "organizer": "華山1914文化創意產業園區",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "幾米 25 週年沉浸展，結合互動裝置與經典角色，在華山東館重現繪本世界的明亮與孤單。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運忠孝新生站步行約 5 分鐘。",
+          "mapQuery": "華山1914文化創意產業園區",
+          "lat": 25.044,
+          "lng": 121.5293
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "songshanculturalpark",
+      "sourceUrl": "https://www.songshanculturalpark.org/gallery/1786935902_5b255b9f558ebe1d644e.pdf",
+      "tags": [
+        "design",
+        "craft",
+        "education",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_songshan_gakuensai2027",
+      "title": "2027 松山文創學園祭",
+      "description": "扶植大專畢業展的年度設計盛事，涵蓋藝術時尚、空間、建築等六大主題週，串接產學合作。",
+      "location": "台北市信義區光復南路133號（松山文創園區各倉庫展區）",
+      "startDate": "2027-05-05T02:00:00.000Z",
+      "endDate": "2027-06-15T10:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "songshan-gakuensai-2027",
+      "contentHash": "songshanculturalpark:songshan-gakuensai-2027",
+      "priceText": "Free（各校展覽依現場公告）",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "songshanculturalpark",
+        "summaryOnly": true,
+        "category": "設計",
+        "tags": [
+          "design",
+          "craft",
+          "education",
+          "taipei"
+        ],
+        "organizer": "台北市文化基金會松山文創園區",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "扶植大專畢業展的年度設計盛事，涵蓋藝術時尚、空間、建築等六大主題週，串接產學合作。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運國父紀念館站步行約 10 分鐘。",
+          "mapQuery": "松山文創園區",
+          "lat": 25.0436,
+          "lng": 121.5606
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "huashan1914",
+      "sourceUrl": "https://www.huashan1914.com/exhibition/%E5%B0%8B%E6%89%BE%E6%A2%B5%E8%B0%B7%EF%BC%9ASVR%E5%AF%A6%E5%A2%83%E6%8E%A2%E7%B4%A2%E4%B9%8B%E6%97%85%20%20Finding%20Vincent%20SVR",
+      "tags": [
+        "art",
+        "media",
+        "taipei"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_huashan_finding_vincent",
+      "title": "尋找梵谷：SVR 實境探索之旅",
+      "description": "亞洲首展共用虛擬實境體驗，走進梵谷生命末期場景，與畫作中的人物與地景交錯。",
+      "location": "台北市中正區八德路一段1號（華山1914 西5館）",
+      "startDate": "2026-12-24T02:00:00.000Z",
+      "endDate": "2027-04-06T10:00:00.000Z",
+      "region": "TAIPEI",
+      "timezone": "Asia/Taipei",
+      "externalId": "huashan-finding-vincent-svr",
+      "contentHash": "huashan1914:huashan-finding-vincent-svr",
+      "priceText": "依 KKLIVE 售票公告",
+      "currency": "TWD",
+      "data": {
+        "kind": "exhibition",
+        "source": "huashan1914",
+        "summaryOnly": true,
+        "category": "沉浸體驗",
+        "tags": [
+          "art",
+          "media",
+          "taipei"
+        ],
+        "organizer": "KKLIVE",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "亞洲首展共用虛擬實境體驗，走進梵谷生命末期場景，與畫作中的人物與地景交錯。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "捷運忠孝新生站步行約 5 分鐘。",
+          "mapQuery": "華山1914文化創意產業園區",
+          "lat": 25.044,
+          "lng": 121.5293
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "nact-tokyo",
+      "sourceUrl": "https://nact.jp/exhibition_special/2026/shojomanga/",
+      "tags": [
+        "manga",
+        "contemporary",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_nact_shojo_manga",
+      "title": "少女漫画・インフィニティ 萩尾望都×山岸凉子×大和和紀 三人展（少女漫畫無限：三人聯展）",
+      "description": "国立の美術館で初の大規模少女漫画展。800点以上の原画で1970年代から現在までの画業を辿る。",
+      "location": "東京都港区六本木7-22-2 国立新美術館 企画展示室2E",
+      "startDate": "2026-10-28T01:00:00.000Z",
+      "endDate": "2027-02-08T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "nact-shojo-manga-2026",
+      "contentHash": "nact-tokyo:nact-shojo-manga-2026",
+      "priceText": "当日 一般2,200円（前売 一般2,000円）",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "nact-tokyo",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "manga",
+          "contemporary",
+          "tokyo"
+        ],
+        "organizer": "国立新美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "国立の美術館で初の大規模少女漫画展。800点以上の原画で1970年代から現在までの画業を辿る。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ乃木坂駅 6番出口直結。",
           "mapQuery": "国立新美術館",
           "lat": 35.6653,
           "lng": 139.7264
         }
-      },
-      "currency": "JPY"
+      }
     },
     {
-      "id": "event_sample_mori",
-      "title": "[Sample] Mori Art Museum — Roppongi",
-      "description": "Sample catalog data — not an official listing. Mori Art Museum, Roppongi Hills. 【サンプルデータ】カタログ表示用。公式の販売情報ではありません。",
-      "location": "東京都港区六本木6-10-1",
-      "startDate": "2026-09-17T01:00:00.000Z",
-      "endDate": "2027-01-04T10:00:00.000Z",
-      "status": "published",
       "formId": "form_basic",
-      "region": "TOKYO",
-      "timezone": "Asia/Tokyo",
-      "source": "sample",
-      "sourceUrl": "https://www.mori.art.museum/",
-      "externalId": "sample-mori-2026",
-      "contentHash": "sample:mori:2026-09",
+      "status": "published",
+      "source": "mori-art-museum",
+      "sourceUrl": "https://www.mori.art.museum/jp/exhibitions/marikomori/",
       "tags": [
         "contemporary",
-        "mori",
-        "tokyo",
-        "sample"
+        "media",
+        "tokyo"
       ],
-      "priceText": "¥2,000",
-      "lastSeenAt": "2026-10-19T00:00:00.000Z",
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_mori_mariko_sansan",
+      "title": "森万里子：燦燦（さんさん）（森萬里子：燦燦）",
+      "description": "30年以上の活動から40点を紹介する大規模個展。テクノロジーと仏教的世界観を横断するインスタレーション。",
+      "location": "東京都港区六本木6-10-1 森美術館（六本木ヒルズ森タワー53階）",
+      "startDate": "2026-10-31T01:00:00.000Z",
+      "endDate": "2027-03-28T12:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mori-mariko-sansan-2026",
+      "contentHash": "mori-art-museum:mori-mariko-sansan-2026",
+      "priceText": "［平日］一般 2,800円（オンライン 2,600円）",
+      "currency": "JPY",
       "data": {
-        "sample": true,
         "kind": "exhibition",
-        "image": "https://picsum.photos/seed/event_sample_mori/1200/640",
-        "category": "現代美術",
+        "source": "mori-art-museum",
+        "summaryOnly": true,
+        "category": "展覧会",
         "tags": [
           "contemporary",
-          "mori",
-          "tokyo",
-          "sample"
+          "media",
+          "tokyo"
         ],
-        "organizer": "森美術館（サンプル）",
+        "organizer": "森美術館",
         "content": [
           {
             "type": "text",
-            "text_data": "【サンプルデータ】カタログ表示用。公式の販売情報ではありません。"
+            "text_data": "30年以上の活動から40点を紹介する大規模個展。テクノロジーと仏教的世界観を横断するインスタレーション。"
           }
         ],
         "faq": [],
-        "sessions": [],
         "speakers": [],
+        "sessions": [],
         "venue": {
-          "transport": "六本木駅 出口 1C、東京メトロ日比谷線。",
+          "transport": "東京メトロ日比谷線 六本木駅直結。",
           "mapQuery": "森美術館",
           "lat": 35.6606,
           "lng": 139.7292
         }
-      },
-      "currency": "JPY"
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "teien-art-museum",
+      "sourceUrl": "https://www.teien-art-museum.ne.jp/exhibition/270116-0328_lithuania/",
+      "tags": [
+        "craft",
+        "design",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_teien_lithuania_craft",
+      "title": "愛を紡ぎ、祈りを刻む―リトアニアの手仕事―（編織愛、刻畫祈願—立陶宛手作）",
+      "description": "国内初の立陶宛手仕事大展。織物、木工、聖像と十字架をアール・デコの朝香宮邸に展示。",
+      "location": "東京都港区白金台5-21-9 東京都庭園美術館",
+      "startDate": "2027-01-16T01:00:00.000Z",
+      "endDate": "2027-03-28T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "teien-lithuania-craft-2027",
+      "contentHash": "teien-art-museum:teien-lithuania-craft-2027",
+      "priceText": "一般 1,400円（日時指定予約制）",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "teien-art-museum",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "craft",
+          "design",
+          "tokyo"
+        ],
+        "organizer": "東京都庭園美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "国内初の立陶宛手仕事大展。織物、木工、聖像と十字架をアール・デコの朝香宮邸に展示。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ白金台駅 より徒歩約10分。",
+          "mapQuery": "東京都庭園美術館",
+          "lat": 35.6362,
+          "lng": 139.7193
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "nact-tokyo",
+      "sourceUrl": "https://nact.jp/exhibition_special/2027/diva2027/",
+      "tags": [
+        "fashion",
+        "design",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_nact_diva",
+      "title": "ディーヴァ展（Diva 展）",
+      "description": "19世紀から現代のディーヴァ文化を約100名・貴重な衣装60点で考察。V&Aキュレーションの来日展。",
+      "location": "東京都港区六本木7-22-2 国立新美術館 企画展示室2E",
+      "startDate": "2027-03-24T01:00:00.000Z",
+      "endDate": "2027-07-19T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "nact-diva-2027",
+      "contentHash": "nact-tokyo:nact-diva-2027",
+      "priceText": "当日 一般2,800円（前売 一般2,600円）",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "nact-tokyo",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "fashion",
+          "design",
+          "tokyo"
+        ],
+        "organizer": "国立新美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "19世紀から現代のディーヴァ文化を約100名・貴重な衣装60点で考察。V&Aキュレーションの来日展。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ乃木坂駅 6番出口直結。",
+          "mapQuery": "国立新美術館",
+          "lat": 35.6653,
+          "lng": 139.7264
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "nact-tokyo",
+      "sourceUrl": "https://www.nact.jp/pr/media/Exhibition2027_Ja.pdf",
+      "tags": [
+        "contemporary",
+        "museum",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_nact_20th_anniversary",
+      "title": "国立新美術館 開館20周年記念展（仮称）（開館20週年紀念展）",
+      "description": "開館以来の企画展で紹介したアーティストを who/where/when/what/how/why の六問で再編。",
+      "location": "東京都港区六本木7-22-2 国立新美術館 企画展示室1E",
+      "startDate": "2027-04-21T01:00:00.000Z",
+      "endDate": "2027-07-26T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "nact-20th-anniversary-2027",
+      "contentHash": "nact-tokyo:nact-20th-anniversary-2027",
+      "priceText": "観覧料は展開幕前に国立新美術館が公布",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "nact-tokyo",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "contemporary",
+          "museum",
+          "tokyo"
+        ],
+        "organizer": "国立新美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "開館以来の企画展で紹介したアーティストを who/where/when/what/how/why の六問で再編。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ乃木坂駅 6番出口直結。",
+          "mapQuery": "国立新美術館",
+          "lat": 35.6653,
+          "lng": 139.7264
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "mori-art-museum",
+      "sourceUrl": "https://www.mori.art.museum/jp/exhibitions/play/",
+      "tags": [
+        "contemporary",
+        "family",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_mori_play",
+      "title": "世界はあそびでできている：アート・子ども・社会（世界由遊戲構成：藝術・兒童・社會）",
+      "description": "参加型の現代アートを通じ「遊び」と子どもの視点から社会規範を問い直す国際的大展。",
+      "location": "東京都港区六本木6-10-1 森美術館",
+      "startDate": "2027-04-29T01:00:00.000Z",
+      "endDate": "2027-06-23T12:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mori-play-2027",
+      "contentHash": "mori-art-museum:mori-play-2027",
+      "priceText": "［平日］一般 2,300円（オンライン 2,100円）",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "mori-art-museum",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "contemporary",
+          "family",
+          "tokyo"
+        ],
+        "organizer": "森美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "参加型の現代アートを通じ「遊び」と子どもの視点から社会規範を問い直す国際的大展。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ日比谷線 六本木駅直結。",
+          "mapQuery": "森美術館",
+          "lat": 35.6606,
+          "lng": 139.7292
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "mot-tokyo",
+      "sourceUrl": "https://www.mot-art-museum.jp/exhibitions/Haacke/",
+      "tags": [
+        "contemporary",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_mot_haacke",
+      "title": "ハンス・ハーケ：インフォメーション・フロー（漢斯・哈克：資訊流）",
+      "description": "アジア初の大規模回顧展。自然現象から政治・経済の制度批判まで60年の実践を総覧。",
+      "location": "東京都江東区三好4-1-1 東京都現代美術館 企画展示室3F",
+      "startDate": "2027-02-06T01:00:00.000Z",
+      "endDate": "2027-05-16T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mot-haacke-2027",
+      "contentHash": "mot-tokyo:mot-haacke-2027",
+      "priceText": "一般2,300円(1,840円) ※20名以上団体",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "mot-tokyo",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "contemporary",
+          "tokyo"
+        ],
+        "organizer": "東京都現代美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "アジア初の大規模回顧展。自然現象から政治・経済の制度批判まで60年の実践を総覧。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ木場駅 より徒歩約9分。",
+          "mapQuery": "東京都現代美術館",
+          "lat": 35.6762,
+          "lng": 139.8089
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "mot-tokyo",
+      "sourceUrl": "https://www.mot-art-museum.jp/exhibitions/SUNPRIDE/",
+      "tags": [
+        "contemporary",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_mot_sunpride",
+      "title": "スペクトロシンセシスⅤ｜ならば、発明せよ（光譜合成Ⅴ｜那麼，發明吧）",
+      "description": "クィアとフェミニズムの視点から身体・欲望と社会規範の緊張を25組のアーティストが可視化。",
+      "location": "東京都江東区三好4-1-1 東京都現代美術館 企画展示室1F",
+      "startDate": "2027-02-06T01:00:00.000Z",
+      "endDate": "2027-05-16T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mot-sunpride-2027",
+      "contentHash": "mot-tokyo:mot-sunpride-2027",
+      "priceText": "一般 1,700円(1,360円) ※20名以上団体",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "mot-tokyo",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "contemporary",
+          "tokyo"
+        ],
+        "organizer": "東京都現代美術館、サンプライド財団",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "クィアとフェミニズムの視点から身体・欲望と社会規範の緊張を25組のアーティストが可視化。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ木場駅 より徒歩約9分。",
+          "mapQuery": "東京都現代美術館",
+          "lat": 35.6762,
+          "lng": 139.8089
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "mot-tokyo",
+      "sourceUrl": "https://www.mot-art-museum.jp/exhibitions/mot-annual-2026/",
+      "tags": [
+        "contemporary",
+        "performance",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_mot_annual_2027",
+      "title": "MOTアニュアル2027　身を通す（MOT 年度展：經身而行）",
+      "description": "武術・振付・歌唱を通じ記憶を身体で捉え直す4名の若手アーティストグループ展。",
+      "location": "東京都江東区三好4-1-1 東京都現代美術館 B2F",
+      "startDate": "2027-02-20T01:00:00.000Z",
+      "endDate": "2027-05-30T08:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "mot-annual-2027",
+      "contentHash": "mot-tokyo:mot-annual-2027",
+      "priceText": "一般 1,400円（1,120円）※20名以上団体",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "mot-tokyo",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "contemporary",
+          "performance",
+          "tokyo"
+        ],
+        "organizer": "東京都現代美術館",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "武術・振付・歌唱を通じ記憶を身体で捉え直す4名の若手アーティストグループ展。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ木場駅 より徒歩約9分。",
+          "mapQuery": "東京都現代美術館",
+          "lat": 35.6762,
+          "lng": 139.8089
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "2121-design-sight",
+      "sourceUrl": "https://www.2121designsight.jp/program/hojoki/",
+      "tags": [
+        "design",
+        "architecture",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_2121_hojoki",
+      "title": "方丈記に学ぶ –生きるを編み直す小さな建築–（從方丈記學習—編織生活的小型建築）",
+      "description": "塚本由晴ディレクション。鴨長明の『方丈記』を起点に現代の小さな建築と暮らしを再考。",
+      "location": "東京都港区赤坂9-7-6 21_21 DESIGN SIGHT",
+      "startDate": "2026-08-28T01:00:00.000Z",
+      "endDate": "2027-01-11T09:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "2121-hojoki-2026",
+      "contentHash": "2121-design-sight:2121-hojoki-2026",
+      "priceText": "一般1,700円、大学生800円、高校生500円",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "2121-design-sight",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "design",
+          "architecture",
+          "tokyo"
+        ],
+        "organizer": "21_21 DESIGN SIGHT",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "塚本由晴ディレクション。鴨長明の『方丈記』を起点に現代の小さな建築と暮らしを再考。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ六本木駅 より徒歩約5分。",
+          "mapQuery": "21_21 DESIGN SIGHT",
+          "lat": 35.6605,
+          "lng": 139.7293
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "2121-design-sight",
+      "sourceUrl": "https://2121designsight.jp/program/time/",
+      "tags": [
+        "design",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_2121_time",
+      "title": "時間展（時間展）",
+      "description": "岡崎智弘ディレクション。日常の「時間」をデザインの視点で捉え直す企画展。",
+      "location": "東京都港区赤坂9-7-6 21_21 DESIGN SIGHT ギャラリー1＆2",
+      "startDate": "2027-02-05T01:00:00.000Z",
+      "endDate": "2027-05-23T09:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "2121-time-2027",
+      "contentHash": "2121-design-sight:2121-time-2027",
+      "priceText": "入場料は展開幕前に 21_21 DESIGN SIGHT が公布",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "2121-design-sight",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "design",
+          "tokyo"
+        ],
+        "organizer": "21_21 DESIGN SIGHT",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "岡崎智弘ディレクション。日常の「時間」をデザインの視点で捉え直す企画展。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ六本木駅 より徒歩約5分。",
+          "mapQuery": "21_21 DESIGN SIGHT",
+          "lat": 35.6605,
+          "lng": 139.7293
+        }
+      }
+    },
+    {
+      "formId": "form_basic",
+      "status": "published",
+      "source": "2121-design-sight",
+      "sourceUrl": "https://www.2121designsight.jp/gallery3/suzu/",
+      "tags": [
+        "craft",
+        "ceramics",
+        "tokyo"
+      ],
+      "lastSeenAt": "2026-12-16T00:00:00.000Z",
+      "id": "event_ext_2121_suzu",
+      "title": "珠洲のこと — 中世・奥能登のやきもの（珠洲之事—中世奧能登陶瓷）",
+      "description": "ギャラリー3企画。中世奥能登のやきもの文化を考古学と工芸の視点から紹介。",
+      "location": "東京都港区赤坂9-7-6 21_21 DESIGN SIGHT ギャラリー3",
+      "startDate": "2026-12-19T01:00:00.000Z",
+      "endDate": "2027-01-11T09:30:00.000Z",
+      "region": "TOKYO",
+      "timezone": "Asia/Tokyo",
+      "externalId": "2121-suzu-2026",
+      "contentHash": "2121-design-sight:2121-suzu-2026",
+      "priceText": "ギャラリー3入場料は 21_21 DESIGN SIGHT 各ページ参照",
+      "currency": "JPY",
+      "data": {
+        "kind": "exhibition",
+        "source": "2121-design-sight",
+        "summaryOnly": true,
+        "category": "展覧会",
+        "tags": [
+          "craft",
+          "ceramics",
+          "tokyo"
+        ],
+        "organizer": "21_21 DESIGN SIGHT",
+        "content": [
+          {
+            "type": "text",
+            "text_data": "ギャラリー3企画。中世奥能登のやきもの文化を考古学と工芸の視点から紹介。"
+          }
+        ],
+        "faq": [],
+        "speakers": [],
+        "sessions": [],
+        "venue": {
+          "transport": "東京メトロ六本木駅 より徒歩約5分。",
+          "mapQuery": "21_21 DESIGN SIGHT",
+          "lat": 35.6605,
+          "lng": 139.7293
+        }
+      }
     }
   ]
 }

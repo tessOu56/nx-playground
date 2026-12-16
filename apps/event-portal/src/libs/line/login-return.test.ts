@@ -10,8 +10,8 @@ import {
 describe('safeLineLoginReturnPath', () => {
   it('keeps same-origin locale paths and rejects open redirects', () => {
     assert.equal(
-      safeLineLoginReturnPath('/zh-TW/events/event_sample_tfam', 'zh-TW'),
-      '/zh-TW/events/event_sample_tfam'
+      safeLineLoginReturnPath('/zh-TW/events/event_ext_tfam_ispy_love', 'zh-TW'),
+      '/zh-TW/events/event_ext_tfam_ispy_love'
     );
     assert.equal(safeLineLoginReturnPath('/en', 'en'), '/en');
     assert.equal(safeLineLoginReturnPath('/ja/events', 'ja'), '/ja/events');

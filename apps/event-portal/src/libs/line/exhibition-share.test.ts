@@ -12,10 +12,10 @@ describe('exhibitionShareUrl', () => {
     assert.equal(
       exhibitionShareUrl(
         'zh-TW',
-        'event_sample_tfam',
+        'event_ext_tfam_ispy_love',
         'https://nx-event-portal.vercel.app'
       ),
-      'https://nx-event-portal.vercel.app/zh-TW/events/event_sample_tfam'
+      'https://nx-event-portal.vercel.app/zh-TW/events/event_ext_tfam_ispy_love'
     );
   });
 });

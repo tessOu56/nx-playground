@@ -14,7 +14,7 @@ describe('resolvePortalExhibition', () => {
         assert.equal(found.event.id, 'event_mc_forged_light');
       }
 
-      const sampleIntel = await resolvePortalExhibition('event_sample_tfam');
+      const sampleIntel = await resolvePortalExhibition('event_ext_tfam_ispy_love');
       assert.equal(sampleIntel.status, 'missing');
 
       const missing = await resolvePortalExhibition('does-not-exist');

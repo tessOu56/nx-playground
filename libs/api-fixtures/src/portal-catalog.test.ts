@@ -9,7 +9,7 @@ describe('portal catalog fixture filter', () => {
     const events = loadFixtureEvents();
     const portal = events.filter(isMetalcraftPortalCatalogEvent);
     assert.ok(portal.length >= 8);
-    assert.equal(portal.some(event => event.id === 'event_sample_tfam'), false);
+    assert.equal(portal.some(event => event.id === 'event_ext_tfam_ispy_love'), false);
     assert.equal(portal.every(event => event.source === 'metalcraft'), true);
     assert.ok(portal.some(event => event.id.startsWith('event_mc_')));
   });

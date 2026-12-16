@@ -64,7 +64,7 @@ describe('catalog-query', () => {
       true
     );
     assert.equal(isCatalogHref('zh-TW', '/zh-TW/events?q=mori&city=TOKYO'), true);
-    assert.equal(isCatalogHref('zh-TW', '/zh-TW/events/event_sample_mori'), false);
+    assert.equal(isCatalogHref('zh-TW', '/zh-TW/events/event_ext_mori_mariko_sansan'), false);
     assert.equal(isCatalogHref('zh-TW', '//evil.example/zh-TW/events'), false);
   });
 

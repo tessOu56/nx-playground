@@ -29,12 +29,12 @@ describe('event money currency', () => {
     const event = toPortalEvent(raw!);
     assert.equal(event.currency, 'JPY');
     assert.equal(event.sessions[0]?.tickets[0]?.currency, 'JPY');
-    assert.equal(event.sessions[0]?.tickets[0]?.price, 1500);
+    assert.equal(event.sessions[0]?.tickets[0]?.price, 2200);
 
     const listZh = catalogPriceLabel(event, 'zh-TW');
-    const ticketZh = formatMoney(1500, 'JPY', 'zh-TW');
-    assert.match(listZh, /1,?500/);
-    assert.match(ticketZh, /1,?500/);
+    const ticketZh = formatMoney(2200, 'JPY', 'zh-TW');
+    assert.match(listZh, /2,?200/);
+    assert.match(ticketZh, /2,?200/);
     assert.doesNotMatch(listZh, /NT\$/);
     assert.doesNotMatch(ticketZh, /NT\$/);
     assert.match(listZh, /¥|JPY/);

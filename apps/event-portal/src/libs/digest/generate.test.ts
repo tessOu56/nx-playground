@@ -141,7 +141,7 @@ describe('format + generateWeeklyDigest', () => {
   const generated = generateWeeklyDigest(
     [
       exhibition({
-        id: 'event_sample_huashan',
+        id: 'event_ext_huashan_invisible_measure',
         city: 'TAIPEI',
         title: '[Sample] Huashan 1914 — Graphic Design',
         location: '台北市中正區八德路一段1號',
@@ -149,7 +149,7 @@ describe('format + generateWeeklyDigest', () => {
         endDate: new Date('2026-11-30T10:00:00.000Z'),
       }),
       exhibition({
-        id: 'event_sample_nact',
+        id: 'event_ext_nact_shojo_manga',
         city: 'TOKYO',
         title: '[Sample] NACT Tokyo — International Exhibition',
         location: '東京都港区六本木7-22-2',
@@ -184,15 +184,15 @@ describe('format + generateWeeklyDigest', () => {
   it('includes portal listing URLs for each locale', () => {
     assert.match(
       generated.messages[0]?.text ?? '',
-      /https:\/\/nx-event-portal\.vercel\.app\/zh-TW\/events\/event_sample_huashan/
+      /https:\/\/nx-event-portal\.vercel\.app\/zh-TW\/events\/event_ext_huashan_invisible_measure/
     );
     assert.match(
       generated.messages[1]?.text ?? '',
-      /https:\/\/nx-event-portal\.vercel\.app\/ja\/events\/event_sample_nact/
+      /https:\/\/nx-event-portal\.vercel\.app\/ja\/events\/event_ext_nact_shojo_manga/
     );
     assert.equal(
-      listingUrl('en', 'event_sample_huashan', ORIGIN),
-      'https://nx-event-portal.vercel.app/en/events/event_sample_huashan'
+      listingUrl('en', 'event_ext_huashan_invisible_measure', ORIGIN),
+      'https://nx-event-portal.vercel.app/en/events/event_ext_huashan_invisible_measure'
     );
   });
 

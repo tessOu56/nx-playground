@@ -56,7 +56,7 @@ describe('searchExhibitions sample fallback', () => {
     const found = await getExhibitionById('event_mc_forged_light');
     assert.equal(found?.source, 'sample');
     assert.equal(found?.item.title.includes('Forged Light'), true);
-    assert.equal(await getExhibitionById('event_sample_tfam'), null);
+    assert.equal(await getExhibitionById('event_ext_tfam_ispy_love'), null);
     assert.equal(await getExhibitionById('missing-id'), null);
   });
 
