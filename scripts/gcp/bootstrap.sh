@@ -21,7 +21,7 @@ DEPLOY_SA_NAME="${GCP_DEPLOY_SA_NAME:-github-cloud-run-deploy}"
 RUNTIME_SA_NAME="${GCP_RUNTIME_SA_NAME:-nx-event-stack-api}"
 
 DEPLOY_SA_EMAIL="${DEPLOY_SA_NAME}@${GCP_PROJECT_ID}.iam.gserviceaccount.com"
-RUNTIME_SA_EMAIL="${RUNTIME_SA_NAME}@${GCP_PROJECT_ID}.iam.gserviceaccount.com}"
+RUNTIME_SA_EMAIL="${RUNTIME_SA_NAME}@${GCP_PROJECT_ID}.iam.gserviceaccount.com"
 WIF_PROVIDER_RESOURCE="projects/${GCP_PROJECT_NUMBER}/locations/global/workloadIdentityPools/${WIF_POOL_ID}/providers/${WIF_PROVIDER_ID}"
 
 log() { printf '==> %s\n' "$*"; }
@@ -105,6 +105,8 @@ ensure_wif() {
       --location=global \
       --display-name="GitHub Actions"
   fi
+  local wif_mapping="google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository,attribute.repository_owner=assertion.repository_owner"
+  local wif_condition="assertion.repository=='${GITHUB_REPOSITORY}'"
   if ! gcloud iam workload-identity-pools providers describe "$WIF_PROVIDER_ID" \
     --project="$GCP_PROJECT_ID" \
     --location=global \
@@ -114,8 +116,17 @@ ensure_wif() {
       --location=global \
       --workload-identity-pool="$WIF_POOL_ID" \
       --display-name="GitHub" \
-      --attribute-mapping="google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.repository=assertion.repository" \
+      --attribute-mapping="$wif_mapping" \
+      --attribute-condition="$wif_condition" \
       --issuer-uri="https://token.actions.githubusercontent.com"
+  else
+    gcloud iam workload-identity-pools providers update-oidc "$WIF_PROVIDER_ID" \
+      --project="$GCP_PROJECT_ID" \
+      --location=global \
+      --workload-identity-pool="$WIF_POOL_ID" \
+      --attribute-mapping="$wif_mapping" \
+      --attribute-condition="$wif_condition" \
+      --quiet >/dev/null
   fi
   gcloud iam service-accounts add-iam-policy-binding "$DEPLOY_SA_EMAIL" \
     --project="$GCP_PROJECT_ID" \
