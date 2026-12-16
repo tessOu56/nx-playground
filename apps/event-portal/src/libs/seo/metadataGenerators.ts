@@ -8,6 +8,7 @@ import { catalogImageSrc, PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-ima
 import { resolvePortalExhibition } from '@/libs/exhibition-search/load-portal';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import { exhibitionShareUrl } from '@/libs/line/exhibition-share';
+import { portalBrandSuffix } from '@/libs/seo/site-brand';
 
 export async function generateEventMetadata({
   params,
@@ -22,7 +23,7 @@ export async function generateEventMetadata({
   // notFound() skipped the exhibition not-found UI.
   if (resolved.status === 'missing') {
     return {
-      title: `${copy.notFound} — NX Playground`,
+      title: `${copy.notFound} — ${portalBrandSuffix(locale)}`,
       description: copy.notFoundHint,
       robots: { index: false, follow: true },
     };
@@ -30,7 +31,7 @@ export async function generateEventMetadata({
 
   if (resolved.status === 'error') {
     return {
-      title: `${copy.loadError} — NX Playground`,
+      title: `${copy.loadError} — ${portalBrandSuffix(locale)}`,
       description: copy.loadErrorHint,
       robots: { index: false, follow: true },
     };

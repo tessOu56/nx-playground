@@ -81,7 +81,7 @@ NEXT_PUBLIC_DEVELOPMENT_DOMAIN=http://localhost:3000
 # 功能開關
 NEXT_PUBLIC_ENABLE_DEVTOOLS=true
 NEXT_PUBLIC_ENABLE_MOCK_DATA=true
-NEXT_PUBLIC_APP_NAME=NX Playground Events
+NEXT_PUBLIC_APP_NAME=Metalcraft Events · Plinth
 ```
 
 ## 📂 專案結構

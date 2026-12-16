@@ -2,14 +2,16 @@
   "orders": [
     {
       "id": "order_demo_1",
-      "eventId": "event_react19",
+      "eventId": "event_mc_forged_light",
       "userId": "user_demo",
       "status": "confirmed",
       "data": {
         "name": "一般用戶",
         "email": "user@nx-playground.local",
         "phone": "0912345678",
-        "note": "期待參加！"
+        "note": "期待參加！",
+        "settlement": "free",
+        "tickets": { "event_mc_forged_light-ticket": 1 }
       }
     },
     {

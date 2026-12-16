@@ -26,7 +26,7 @@ describe('event-stack tickets', () => {
   it('issues tickets on confirm and check-in hits the store', () => {
     const store = new EventStackStore();
     const created = store.createOrder({
-      eventId: 'event_react19',
+      eventId: 'event_mc_forged_light',
       data: { paymentMethod: 'cash', tickets: { general: 2 } },
     });
     assert.ok(!('error' in created));

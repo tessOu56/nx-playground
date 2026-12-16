@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
 
 export const metadata: Metadata = {
-  title: '活動報名表 | NX Playground',
+  title: '活動報名表 | Metalcraft · Plinth',
   robots: 'noindex, nofollow',
 };
 

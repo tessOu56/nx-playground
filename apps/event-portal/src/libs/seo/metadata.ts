@@ -7,9 +7,9 @@ export function generateMetadata(pathname: string): Metadata {
 
   if (!pageInfo?.seo) {
     return {
-      title: 'NX Playground — exhibitions in Taipei and Tokyo',
+      title: 'Metalcraft Events · Plinth — exhibitions in Taipei and Tokyo',
       description:
-        'Search exhibitions in Taipei and Tokyo, then confirm on the official page or LINE.',
+        'Search exhibitions in Taipei and Tokyo, then confirm on the official page or LINE. The catalog includes sample rows and open-data summaries.',
     };
   }
 

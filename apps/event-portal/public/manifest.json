@@ -1,7 +1,7 @@
 {
-  "name": "NX Playground Events - 活動管理平台",
-  "short_name": "NX Playground Events",
-  "description": "基於 LIFF 的活動管理平台，提供豐富的活動體驗",
+  "name": "Metalcraft 活動 · Plinth",
+  "short_name": "Metalcraft · Plinth",
+  "description": "台北與東京展覽目錄 — 於官方頁面或 LINE 確認詳情",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

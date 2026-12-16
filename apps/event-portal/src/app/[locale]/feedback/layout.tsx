@@ -6,7 +6,7 @@ import { PageConfigs } from '@/libs';
 export const { dynamic, revalidate, fetchCache, ssr } = PageConfigs.form;
 
 export const metadata: Metadata = {
-  title: '意見回饋 - NX Playground Events',
+  title: '意見回饋 - Metalcraft 活動 · Plinth',
   description: '提供平台意見回饋和客服支援',
   keywords: ['意見回饋', '客服支援', '平台建議'],
 };

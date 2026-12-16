@@ -216,7 +216,7 @@ export const auth = betterAuth({
     }),
     passkey({
       rpID: passkeyRp.rpID,
-      rpName: 'NX Playground Exhibitions',
+      rpName: 'Metalcraft Exhibitions',
       origin: passkeyRp.origin,
       schema: {
         passkey: {

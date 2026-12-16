@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 
 // 固定 metadata
 export const metadata: Metadata = {
-  title: '票券報到 | NX Playground',
+  title: '票券報到 | Metalcraft · Plinth',
   description: '生成票券報到 QR Code',
   robots: 'noindex, nofollow',
 };

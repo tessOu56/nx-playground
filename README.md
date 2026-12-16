@@ -22,8 +22,8 @@ Base host: `https://nx-event-portal.vercel.app` (local: `http://localhost:3000`)
 | Surface | Pattern | Example |
 |--------|---------|---------|
 | Event catalog | `/{locale}/events` | `/zh-TW/events` |
-| Event detail | `/{locale}/events/{eventId}` | `/zh-TW/events/event_react19` |
-| Registration | `/{locale}/events/{eventId}/checkout` | `/zh-TW/events/event_react19/checkout` |
+| Event detail | `/{locale}/events/{eventId}` | `/zh-TW/events/event_mc_forged_light` |
+| Registration | `/{locale}/events/{eventId}/checkout` | `/zh-TW/events/event_mc_forged_light/checkout` |
 | Order / tickets | `/{locale}/orders/{orderId}` | `/zh-TW/orders/order_demo_1` |
 | QR check-in | `/{locale}/orders/{orderId}/tickets/{ticketId}/check-in` | door demo |
 | Ticket verify (staff) | `/{locale}/tickets/verify/{ticketId}` | `/zh-TW/tickets/verify/{ticketId}` |

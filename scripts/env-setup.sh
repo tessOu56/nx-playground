@@ -76,7 +76,7 @@ values = {
     "NEXT_PUBLIC_DEVELOPMENT_DOMAIN": pick(
         "NEXT_PUBLIC_DEVELOPMENT_DOMAIN", "http://localhost:3000"
     ),
-    "NEXT_PUBLIC_APP_NAME": pick("NEXT_PUBLIC_APP_NAME", "NX Playground Events"),
+    "NEXT_PUBLIC_APP_NAME": pick("NEXT_PUBLIC_APP_NAME", "Metalcraft Events · Plinth"),
     "NEXT_PUBLIC_APP_VERSION": pick("NEXT_PUBLIC_APP_VERSION", "1.0.0"),
     "NEXT_PUBLIC_ENABLE_DEVTOOLS": pick("NEXT_PUBLIC_ENABLE_DEVTOOLS", "true"),
     "NEXT_PUBLIC_ENABLE_MOCK_DATA": pick("NEXT_PUBLIC_ENABLE_MOCK_DATA", "false"),

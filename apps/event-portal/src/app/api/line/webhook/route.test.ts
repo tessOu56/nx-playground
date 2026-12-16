@@ -84,7 +84,7 @@ describe('POST /api/line/webhook', () => {
     assert.equal(await response.text(), 'OK');
   });
 
-  it('returns 500 when the channel secret is missing', async () => {
+  it('returns 503 when the channel secret is missing', async () => {
     delete process.env.LINE_CHANNEL_SECRET;
     const response = await POST(
       new NextRequest('http://localhost/api/line/webhook', {
@@ -92,7 +92,7 @@ describe('POST /api/line/webhook', () => {
         body: BODY,
       })
     );
-    assert.equal(response.status, 500);
+    assert.equal(response.status, 503);
     assert.equal(await response.text(), 'Webhook is not configured');
   });
 

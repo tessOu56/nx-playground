@@ -570,9 +570,9 @@ export function demoCopy(locale: string | undefined) {
     ),
     metaTitle: t(
       locale,
-      'NX Playground — 台北與東京的展覽',
-      'NX Playground — exhibitions in Taipei and Tokyo',
-      'NX Playground — 台北と東京の展覧会'
+      'Metalcraft 活動 · Plinth — 台北與東京展覽',
+      'Metalcraft Events · Plinth — exhibitions in Taipei and Tokyo',
+      'Metalcraft 活動 · Plinth — 台北と東京の展覧会'
     ),
     metaDescription: t(
       locale,

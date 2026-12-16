@@ -10,9 +10,9 @@ const localizedPages = {
       title: '主辦方詳情',
       description: '查看主辦方的詳細介紹和活動列表',
       seo: {
-        title: '主辦方詳情 - NX Playground Events',
+        title: '主辦方詳情 - Metalcraft Events · Plinth',
         description: '查看主辦方的詳細介紹和活動列表',
-        keywords: ['主辦方', '活動列表', 'NX Playground', 'Events'],
+        keywords: ['主辦方', '活動列表', 'Metalcraft', 'Events'],
       },
     },
     'event-detail': {
@@ -20,7 +20,7 @@ const localizedPages = {
       title: '活動詳情',
       description: '活動詳細資訊頁面',
       seo: {
-        title: '活動詳情 - NX Playground Events',
+        title: '活動詳情 - Metalcraft Events · Plinth',
         description: '查看活動詳細資訊，了解活動內容、時間、地點等相關資訊',
         keywords: ['活動詳情', '活動資訊', '活動報名', '活動內容'],
       },
@@ -30,7 +30,7 @@ const localizedPages = {
       title: '選擇票券',
       description: '選擇票券類型和付款方式',
       seo: {
-        title: '活動報名結帳 - NX Playground Events',
+        title: '活動報名結帳 - Metalcraft Events · Plinth',
         description: '選擇票券類型和付款方式完成活動報名',
         keywords: ['結帳', '報名', '付款', '票券選擇'],
       },
@@ -40,7 +40,7 @@ const localizedPages = {
       title: '訂單確認',
       description: '訂單詳細資訊和付款指引',
       seo: {
-        title: '訂單確認 - NX Playground Events',
+        title: '訂單確認 - Metalcraft Events · Plinth',
         description: '確認活動報名訂單資訊和付款指引',
         keywords: ['訂單確認', '報名確認', '付款指引'],
       },
@@ -50,7 +50,7 @@ const localizedPages = {
       title: '票券報名表填寫',
       description: '填寫票券報名資訊（登入用戶專用）',
       seo: {
-        title: '票券報名表填寫 - NX Playground Events',
+        title: '票券報名表填寫 - Metalcraft Events · Plinth',
         description: '填寫票券報名相關資訊',
         keywords: ['票券報名表', '活動報名', '表單填寫'],
       },
@@ -60,7 +60,7 @@ const localizedPages = {
       title: '意見回饋',
       description: '平台意見收集和客服支援',
       seo: {
-        title: '意見回饋 - NX Playground Events',
+        title: '意見回饋 - Metalcraft Events · Plinth',
         description: '提供平台意見回饋和客服支援',
         keywords: ['意見回饋', '客服支援', '平台建議'],
       },
@@ -70,19 +70,19 @@ const localizedPages = {
       title: '報到 QR Code',
       description: '活動報到 QR Code 頁面',
       seo: {
-        title: '活動報到 - NX Playground Events',
+        title: '活動報到 - Metalcraft Events · Plinth',
         description: '生成活動報到 QR Code，方便現場驗票',
         keywords: ['活動報到', 'QR Code', '驗票'],
       },
     },
     home: {
       number: 'P01',
-      title: 'NX Playground Events 活動平台',
+      title: 'Metalcraft 活動 · Plinth 展覽平台',
       description: '平台介紹和用戶流程說明',
       seo: {
-        title: 'NX Playground Events - 活動平台',
+        title: 'Metalcraft Events · Plinth - 活動平台',
         description: '了解平台功能和用戶流程，開始您的活動體驗',
-        keywords: ['活動平台', '用戶流程', '平台介紹', 'NX Playground', 'Events'],
+        keywords: ['活動平台', '用戶流程', '平台介紹', 'Metalcraft', 'Events'],
       },
     },
     'user-orders': {
@@ -90,7 +90,7 @@ const localizedPages = {
       title: '我的訂單',
       description: '登入用戶查看自己的訂單列表',
       seo: {
-        title: '我的訂單 - NX Playground Events',
+        title: '我的訂單 - Metalcraft Events · Plinth',
         description: '查看您的所有活動訂單和報名狀態',
         keywords: ['我的訂單', '訂單列表', '訂單管理'],
       },
@@ -102,9 +102,9 @@ const localizedPages = {
       title: 'Vendor Details',
       description: 'View vendor details and event listings',
       seo: {
-        title: 'Vendor Details - NX Playground Events',
+        title: 'Vendor Details - Metalcraft Events · Plinth',
         description: 'View vendor details and event listings',
-        keywords: ['vendor', 'event listings', 'NX Playground', 'Events'],
+        keywords: ['vendor', 'event listings', 'Metalcraft', 'Events'],
       },
     },
     'event-detail': {
@@ -112,7 +112,7 @@ const localizedPages = {
       title: 'Event Details',
       description: 'Event detailed information page',
       seo: {
-        title: 'Event Details - NX Playground Events',
+        title: 'Event Details - Metalcraft Events · Plinth',
         description:
           'View event details, learn about event content, time, location and related information',
         keywords: [
@@ -128,7 +128,7 @@ const localizedPages = {
       title: 'Select Tickets',
       description: 'Select ticket type and payment method',
       seo: {
-        title: 'Event Registration Checkout - NX Playground Events',
+        title: 'Event Registration Checkout - Metalcraft Events · Plinth',
         description:
           'Select ticket type and payment method to complete event registration',
         keywords: ['checkout', 'registration', 'payment', 'ticket selection'],
@@ -139,7 +139,7 @@ const localizedPages = {
       title: 'Order Confirmation',
       description: 'Order details and payment instructions',
       seo: {
-        title: 'Order Confirmation - NX Playground Events',
+        title: 'Order Confirmation - Metalcraft Events · Plinth',
         description:
           'Confirm event registration order information and payment instructions',
         keywords: [
@@ -155,7 +155,7 @@ const localizedPages = {
       description:
         'Fill in ticket registration information (for logged-in users)',
       seo: {
-        title: 'Ticket Registration Form - NX Playground Events',
+        title: 'Ticket Registration Form - Metalcraft Events · Plinth',
         description: 'Fill in ticket registration related information',
         keywords: [
           'ticket registration form',
@@ -169,7 +169,7 @@ const localizedPages = {
       title: 'Feedback',
       description: 'Platform feedback collection and customer support',
       seo: {
-        title: 'Feedback - NX Playground Events',
+        title: 'Feedback - Metalcraft Events · Plinth',
         description: 'Provide platform feedback and customer support',
         keywords: ['feedback', 'customer support', 'platform suggestions'],
       },
@@ -179,7 +179,7 @@ const localizedPages = {
       title: 'Check-in QR Code',
       description: 'Event check-in QR Code page',
       seo: {
-        title: 'Event Check-in - NX Playground Events',
+        title: 'Event Check-in - Metalcraft Events · Plinth',
         description:
           'Generate event check-in QR Code for convenient on-site ticket verification',
         keywords: ['event check-in', 'QR Code', 'ticket verification'],
@@ -187,17 +187,17 @@ const localizedPages = {
     },
     home: {
       number: 'P01',
-      title: 'NX Playground Events Platform',
+      title: 'Metalcraft Events · Plinth Platform',
       description: 'Platform introduction and user flow guide',
       seo: {
-        title: 'NX Playground Events - Event Platform',
+        title: 'Metalcraft Events · Plinth - Event Platform',
         description:
           'Learn about platform features and user flow, start your event experience',
         keywords: [
           'event platform',
           'user flow',
           'platform introduction',
-          'NX Playground',
+          'Metalcraft',
           'Events',
         ],
       },
@@ -207,7 +207,7 @@ const localizedPages = {
       title: 'My Orders',
       description: 'Logged-in users can view their order list',
       seo: {
-        title: 'My Orders - NX Playground Events',
+        title: 'My Orders - Metalcraft Events · Plinth',
         description: 'View all your event orders and registration status',
         keywords: ['my orders', 'order list', 'order management'],
       },

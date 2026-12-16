@@ -15,7 +15,10 @@ describe('labelled-demo BFF', () => {
     );
     assert.equal(listed.status, 200);
     const catalog = (await listed.json()) as { items: { id: string }[] };
-    assert.equal(catalog.items.some(event => event.id === 'event_react19'), true);
+    assert.equal(
+      catalog.items.some(event => event.id === 'event_mc_forged_light'),
+      true
+    );
   });
 
   it('creates orders and issues tickets without payments', async () => {
@@ -25,9 +28,12 @@ describe('labelled-demo BFF', () => {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          eventId: 'event_react19',
+          eventId: 'event_mc_forged_light',
           issueTickets: true,
-          data: { tickets: { 'event_react19-ticket-general': 1 }, settlement: 'free' },
+          data: {
+            tickets: { 'event_mc_forged_light-ticket': 1 },
+            settlement: 'free',
+          },
         }),
       })
     );

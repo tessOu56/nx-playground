@@ -58,7 +58,7 @@ export function FeedbackForm() {
         data.contact
       }\n優先級：${getPriorityLabel(
         data.priority
-      )}\n\n來自 NX Playground Events 平台`;
+      )}\n\n來自 Metalcraft 活動 · Plinth 平台`;
 
       shareToLine(feedbackText);
 
