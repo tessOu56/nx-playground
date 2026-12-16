@@ -96,7 +96,7 @@ jobs:
           set -euo pipefail
           # shellcheck source=scripts/gcp/resolve-cloud-run-env.sh
           source scripts/gcp/resolve-cloud-run-env.sh
-          echo "Cloud Run env (names): $(echo "$CLOUD_RUN_ENV_VARS" | tr ',' '\n' | cut -d= -f1 | paste -sd, -)"
+          echo "Cloud Run env (names): ${CLOUD_RUN_ENV_VAR_NAMES}"
           echo "Cloud Run secrets (names): $(echo "$CLOUD_RUN_SECRETS" | tr ',' '\n' | cut -d= -f1 | paste -sd, -)"
           sa_args=()
           if [ -n "${RUNTIME_SA}" ]; then
