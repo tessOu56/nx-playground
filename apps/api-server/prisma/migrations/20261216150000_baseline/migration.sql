@@ -355,30 +355,66 @@ BEGIN
 END;
 $$;
 
+-- array_to_string() is STABLE; generated columns require IMMUTABLE expressions.
+CREATE OR REPLACE FUNCTION exhibition_tags_for_search(tags text[])
+RETURNS text
+LANGUAGE plpgsql
+IMMUTABLE
+PARALLEL SAFE
+AS $$
+DECLARE
+  result text := '';
+  t text;
+BEGIN
+  IF tags IS NULL OR array_length(tags, 1) IS NULL THEN
+    RETURN '';
+  END IF;
+  FOREACH t IN ARRAY tags LOOP
+    IF t IS NULL OR btrim(t) = '' THEN
+      CONTINUE;
+    END IF;
+    IF result <> '' THEN
+      result := result || ' ';
+    END IF;
+    result := result || t;
+  END LOOP;
+  RETURN result;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION exhibition_event_search_blob(
+  p_title text,
+  p_location text,
+  p_description text,
+  p_price_text text,
+  p_tags text[]
+)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+PARALLEL SAFE
+AS $$
+  SELECT exhibition_search_tokens(
+    coalesce(p_title, '') || ' ' ||
+    coalesce(p_location, '') || ' ' ||
+    coalesce(p_description, '') || ' ' ||
+    coalesce(p_price_text, '') || ' ' ||
+    exhibition_tags_for_search(p_tags)
+  );
+$$;
+
 ALTER TABLE events
   ADD COLUMN search_document text
   GENERATED ALWAYS AS (
-    exhibition_search_tokens(
-      coalesce(title, '') || ' ' ||
-      coalesce(location, '') || ' ' ||
-      coalesce(description, '') || ' ' ||
-      coalesce(price_text, '') || ' ' ||
-      coalesce(array_to_string(tags, ' '), '')
-    )
+    exhibition_event_search_blob(title, location, description, price_text, tags)
   ) STORED;
 
 ALTER TABLE events
   ADD COLUMN search_tsv tsvector
   GENERATED ALWAYS AS (
     to_tsvector(
-      'simple',
-      exhibition_search_tokens(
-        coalesce(title, '') || ' ' ||
-        coalesce(location, '') || ' ' ||
-        coalesce(description, '') || ' ' ||
-        coalesce(price_text, '') || ' ' ||
-        coalesce(array_to_string(tags, ' '), '')
-      )
+      'simple'::regconfig,
+      exhibition_event_search_blob(title, location, description, price_text, tags)
     )
   ) STORED;
 
@@ -386,7 +422,7 @@ CREATE INDEX "events_search_tsv_idx" ON events USING gin (search_tsv);
 CREATE INDEX "events_search_document_trgm_idx" ON events USING gin (search_document gin_trgm_ops);
 CREATE INDEX "events_title_trgm_idx" ON events USING gin (title gin_trgm_ops);
 CREATE INDEX "events_location_trgm_idx" ON events USING gin (location gin_trgm_ops);
-CREATE INDEX "events_tags_trgm_idx" ON events USING gin ((array_to_string(tags, ' ')) gin_trgm_ops);
+CREATE INDEX "events_tags_trgm_idx" ON events USING gin ((exhibition_tags_for_search(tags)) gin_trgm_ops);
 
 COMMENT ON TABLE event_embeddings IS
   'Exhibition embeddings for hybrid FTS + cosine search. NULL embedding until provider backfill.';
