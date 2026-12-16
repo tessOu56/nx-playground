@@ -75,8 +75,9 @@ async function bootstrap() {
     res.redirect('/api/docs');
   });
 
-  const port = process.env.PORT || 3001;
-  await app.listen(port);
+  const port = Number(process.env.PORT) || 3001;
+  const host = process.env.HOST ?? '0.0.0.0';
+  await app.listen(port, host);
 
   logger.info('API Server listening', {
     port,

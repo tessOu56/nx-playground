@@ -1,0 +1,131 @@
+# Build and deploy Nest event-stack API to Google Cloud Run (Workload Identity Federation).
+# Skips cleanly when GCP repo variables are not configured yet.
+name: Deploy event-stack API (Cloud Run)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api-server/**'
+      - 'libs/logger/**'
+      - 'libs/exhibition-embeddings/**'
+      - '.github/workflows/deploy-api-cloud-run.yml'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-api-cloud-run
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  GCP_REGION: ${{ vars.GCP_REGION || 'asia-east1' }}
+
+jobs:
+  deploy:
+    name: Build and deploy to Cloud Run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: >-
+      ${{ vars.GCP_PROJECT_ID != '' &&
+      vars.GCP_WIF_PROVIDER != '' &&
+      vars.GCP_DEPLOY_SERVICE_ACCOUNT != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: auth
+        uses: google-github-actions/auth@df870352755b299ee1fa17d07cae5a759f088995 # v2.2.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@2e563e32a3044d58a317c9c6a24a9f39ab32db85 # v2.2.1
+
+      - name: Resolve deploy parameters
+        id: params
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_ARTIFACT_REPO: ${{ vars.GCP_ARTIFACT_REPO }}
+          GCP_CLOUD_RUN_SERVICE: ${{ vars.GCP_CLOUD_RUN_SERVICE }}
+          GCP_CORS_ORIGIN: ${{ vars.GCP_CORS_ORIGIN }}
+        run: |
+          set -euo pipefail
+          repo="${GCP_ARTIFACT_REPO:-nx-playground}"
+          service="${GCP_CLOUD_RUN_SERVICE:-nx-event-stack-nest}"
+          cors="${GCP_CORS_ORIGIN:-https://nx-event-portal.vercel.app,http://localhost:3000,http://localhost:3002,http://localhost:3004}"
+          image="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${repo}/api-server:${GITHUB_SHA}"
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "service=${service}" >> "$GITHUB_OUTPUT"
+          echo "cors=${cors}" >> "$GITHUB_OUTPUT"
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
+
+      - name: Build container image
+        run: |
+          docker build \
+            -f apps/api-server/Dockerfile \
+            -t "${{ steps.params.outputs.image }}" \
+            .
+
+      - name: Push container image
+        run: docker push "${{ steps.params.outputs.image }}"
+
+      - name: Deploy to Cloud Run
+        env:
+          IMAGE: ${{ steps.params.outputs.image }}
+          SERVICE: ${{ steps.params.outputs.service }}
+          CORS: ${{ steps.params.outputs.cors }}
+          RUNTIME_SA: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          sa_args=()
+          if [ -n "${RUNTIME_SA}" ]; then
+            sa_args=(--service-account="$RUNTIME_SA")
+          fi
+          gcloud run deploy "$SERVICE" \
+            --project="${{ vars.GCP_PROJECT_ID }}" \
+            --region="${GCP_REGION}" \
+            --platform=managed \
+            --image="$IMAGE" \
+            "${sa_args[@]}" \
+            --allow-unauthenticated \
+            --min-instances=0 \
+            --max-instances=2 \
+            --concurrency=40 \
+            --cpu=1 \
+            --memory=512Mi \
+            --timeout=300 \
+            --port=8080 \
+            --cpu-throttling \
+            --execution-environment=gen2 \
+            --startup-probe=initialDelaySeconds=0,timeoutSeconds=240,periodSeconds=10,failureThreshold=3,httpGet.path=/health,httpGet.port=8080 \
+            --set-env-vars="NODE_ENV=production,AUTH_JWT_AUDIENCE=event-stack-api,CORS_ORIGIN=${CORS}" \
+            --set-secrets="DATABASE_URL=DATABASE_URL:latest,ADMIN_API_TOKEN=ADMIN_API_TOKEN:latest,AUTH_JWKS_URL=AUTH_JWKS_URL:latest,AUTH_JWT_ISSUER=AUTH_JWT_ISSUER:latest,BETTER_AUTH_URL=BETTER_AUTH_URL:latest"
+
+      - name: Verify health
+        run: |
+          url="$(gcloud run services describe "${{ steps.params.outputs.service }}" \
+            --project="${{ vars.GCP_PROJECT_ID }}" \
+            --region="${GCP_REGION}" \
+            --format='value(status.url)')"
+          curl -sfS "${url}/health" | tee /tmp/health.json
+          grep -q '"service":"api-server"' /tmp/health.json
+          grep -q '"storage":"postgres"' /tmp/health.json
+
+  gate:
+    name: GCP deploy gate (skipped when unset)
+    runs-on: ubuntu-latest
+    if: >-
+      ${{ vars.GCP_PROJECT_ID == '' ||
+      vars.GCP_WIF_PROVIDER == '' ||
+      vars.GCP_DEPLOY_SERVICE_ACCOUNT == '' }}
+    steps:
+      - run: |
+          echo 'Cloud Run deploy skipped: set repository variables GCP_PROJECT_ID, GCP_WIF_PROVIDER, GCP_DEPLOY_SERVICE_ACCOUNT.'
+          echo 'See docs/deploy/gcp-cloud-run.md'

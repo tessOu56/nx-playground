@@ -24,3 +24,17 @@ tmp/
 # Vendored agent skills
 .agents/
 .cursor/
+
+# Api-server production image (build still uses Nx graph sources)
+.git/
+.github/
+coverage/
+playwright-report/
+test-results/
+**/*.spec.ts
+**/*.test.ts
+**/__snapshots__/
+docs/platform-inbox/
+labs/
+apps/event-portal/.next/
+dist/
