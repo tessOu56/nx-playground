@@ -21,8 +21,11 @@ import {
 import { useToast } from '@/components';
 import { useEvent } from '@/libs/api/hooks';
 import { useCheckoutStore } from '@/stores/checkoutStore';
-import { shouldShowOrderSummary } from '@/stores/checkoutSelection';
-import { canSellTicket } from '@/libs/utils/eventUtils';
+import { eventSupportsRegistrationFlow } from '@/libs/catalog/session-sale';
+import {
+  shouldShowOrderSummary,
+  shouldShowPaymentSection,
+} from '@/stores/checkoutSelection';
 import type { Session, SessionTicket, PaymentMethod } from '@/types';
 
 interface CheckoutClientProps {
@@ -131,16 +134,10 @@ export function CheckoutClient({
     );
   }
 
-  const canRegister = event.sessions.some(session => {
-    if (!session.tickets?.length) {
-      return true;
-    }
-    return session.tickets.some(ticket =>
-      canSellTicket(event.date, ticket.availableQuantity, ticket)
-    );
-  });
+  const canRegister = eventSupportsRegistrationFlow(event);
 
   const showOrderSummary = shouldShowOrderSummary(event, selectedSession);
+  const showPayment = shouldShowPaymentSection(event, selectedSession);
 
   if (!canRegister) {
     return (
@@ -161,8 +158,9 @@ export function CheckoutClient({
       {/* 票卷選擇 */}
       <TicketSelector event={event} />
 
-      {/* 付款方式選擇 */}
-      <PaymentMethodSelector paymentMethods={paymentMethods} />
+      {showPayment ? (
+        <PaymentMethodSelector paymentMethods={paymentMethods} />
+      ) : null}
 
       {showOrderSummary ? (
         <OrderSummary event={event} locale={locale} />

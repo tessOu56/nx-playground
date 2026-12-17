@@ -59,7 +59,8 @@ export default async function EventsIndexPage({
       filters.q.length > 0 ||
       filters.city !== 'all' ||
       filters.dates !== 'all' ||
-      filters.category.length > 0;
+      filters.category.length > 0 ||
+      filters.visitDate.length > 0;
     catalog = await loadPortalCatalog();
     events = hasFilters ? await loadPortalCatalog(filters) : catalog;
   } catch {

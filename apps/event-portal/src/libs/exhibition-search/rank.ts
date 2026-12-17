@@ -1,3 +1,9 @@
+import {
+  isoDateInTimeZone,
+  matchesCatalogVisitDate,
+  parseEventClosureSchedule,
+} from '@nx-playground/api-fixtures';
+
 import { diceCoefficient, exhibitionSearchTokens } from './tokenize';
 import type {
   ExhibitionDocument,
@@ -139,6 +145,28 @@ function matchesDate(
   return true;
 }
 
+function matchesVisitDate(
+  doc: ExhibitionDocument,
+  input: ExhibitionSearchInput
+): boolean {
+  const visitDate = input.visitDate?.trim() ?? '';
+  const visitMode = input.visitMode ?? '';
+  if (!visitDate || !visitMode) return true;
+  const timeZone =
+    doc.timezone ??
+    (doc.region === 'TOKYO' ? 'Asia/Tokyo' : 'Asia/Taipei');
+  const runStart = isoDateInTimeZone(doc.startDate, timeZone);
+  const runEnd = isoDateInTimeZone(doc.endDate, timeZone);
+  const closures = parseEventClosureSchedule(doc.data?.closures);
+  return matchesCatalogVisitDate({
+    visitDate,
+    mode: visitMode,
+    runStartDate: runStart,
+    runEndDate: runEnd,
+    closures,
+  });
+}
+
 export function rankDocuments(
   documents: ExhibitionDocument[],
   input: ExhibitionSearchInput
@@ -152,6 +180,7 @@ export function rankDocuments(
     if (!matchesRegion(doc, input.region)) continue;
     if (!matchesCategory(doc, input.category ?? '')) continue;
     if (!matchesDate(doc, input)) continue;
+    if (!matchesVisitDate(doc, input)) continue;
 
     if (keyword && !hasKeywordMatch(doc, keyword)) continue;
     const rank = keyword ? scoreDocument(doc, keyword) : 0;

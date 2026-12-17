@@ -30,7 +30,7 @@ export function EventDetail({
           <EventFAQ faq={event.faq} locale={locale} />
         </div>
         <aside className='mt-6 hidden lg:sticky lg:top-24 lg:mt-0 lg:block'>
-          <ExhibitionActions event={event} locale={locale} />
+          <ExhibitionActions event={event} locale={locale} e2eAnchor />
         </aside>
       </div>
     </>

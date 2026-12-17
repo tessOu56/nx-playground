@@ -1,5 +1,5 @@
 import {
-  isMetalcraftPortalCatalogEvent,
+  isAttendeePortalCatalogEvent,
   loadFixtureEvents,
   type EventRecord,
 } from '@nx-playground/api-fixtures';
@@ -15,7 +15,7 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
 }
 
 export function documentFromRecord(event: EventRecord): ExhibitionDocument | null {
-  if (!isMetalcraftPortalCatalogEvent(event)) return null;
+  if (!isAttendeePortalCatalogEvent(event)) return null;
   const data = asRecord(event.data) ?? {};
   const venue = asRecord(data.venue);
   const region =

@@ -1,5 +1,13 @@
+import type { EventClosureSchedule } from '@nx-playground/api-fixtures';
+
 import type { LineSettings } from './line';
 import type { Vendor } from './vendor';
+
+export type SessionTicketSaleState =
+  | 'not_on_sale'
+  | 'on_sale'
+  | 'sold_out_waitlist'
+  | 'closed';
 
 export interface Session {
   id: string;
@@ -10,6 +18,8 @@ export interface Session {
   capacity: number;
   currentAttendees: number;
   status: 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+  /** Derived catalog sale state for this session */
+  saleState?: SessionTicketSaleState;
   tickets: SessionTicket[]; // 該場次提供的票券類型
 }
 
@@ -110,12 +120,16 @@ export interface Event {
   timezone?: string;
   /** Official listing URL when the catalog has one */
   sourceUrl?: string;
+  /** Open-data / venue feed id for external exhibitions (e.g. nact-tokyo) */
+  listingSource?: string;
   /** Free-text admission as published by the source */
   priceText?: string;
   /** ISO 4217 for on-site / display amounts */
   currency?: 'TWD' | 'JPY';
   /** Fixture / sample row — not an official listing */
   sample?: boolean;
+  /** Official closure windows from catalog data (optional) */
+  closures?: EventClosureSchedule;
   /** Legacy mock-only field */
   registrationFormTemplate?: unknown;
 }

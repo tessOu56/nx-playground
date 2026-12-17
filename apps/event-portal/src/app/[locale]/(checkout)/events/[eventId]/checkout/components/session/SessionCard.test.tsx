@@ -33,14 +33,21 @@ const mockSession = {
   ],
 };
 
+const baseProps = {
+  groupName: 'test-sessions',
+  statusLabel: '剩餘 50 張',
+};
+
 describe('SessionCard', () => {
   it('should render session information correctly', () => {
     render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={true}
         remainingTickets={50}
+        saleState='on_sale'
         onSelect={() => {}}
       />
     );
@@ -53,10 +60,12 @@ describe('SessionCard', () => {
   it('should show remaining tickets correctly', () => {
     render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={true}
         remainingTickets={25}
+        saleState='on_sale'
         onSelect={() => {}}
       />
     );
@@ -67,10 +76,12 @@ describe('SessionCard', () => {
   it('should apply selected styling when selected', () => {
     const { container } = render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={true}
         isAvailable={true}
         remainingTickets={50}
+        saleState='on_sale'
         onSelect={() => {}}
       />
     );
@@ -83,10 +94,12 @@ describe('SessionCard', () => {
     const mockOnSelect = jest.fn();
     const { container } = render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={true}
         remainingTickets={50}
+        saleState='on_sale'
         onSelect={mockOnSelect}
       />
     );
@@ -100,24 +113,28 @@ describe('SessionCard', () => {
   it('should show sold out when no tickets available', () => {
     render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={false}
         remainingTickets={0}
+        saleState='closed'
         onSelect={() => {}}
       />
     );
 
-    expect(screen.getByText('已售完')).toBeInTheDocument();
+    expect(screen.getByText('已截止')).toBeInTheDocument();
   });
 
   it('should be disabled when sold out', () => {
     const { container } = render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={false}
         remainingTickets={0}
+        saleState='closed'
         onSelect={() => {}}
       />
     );

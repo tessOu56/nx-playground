@@ -27,6 +27,7 @@ export default defineConfig({
       BETTER_AUTH_URL: process.env.BETTER_AUTH_URL ?? baseURL,
       BETTER_AUTH_SECRET:
         process.env.BETTER_AUTH_SECRET ?? 'ci-only-better-auth-secret',
+      EVENT_STACK_LABELLED_DEMO_BFF: '1',
     },
   },
 });

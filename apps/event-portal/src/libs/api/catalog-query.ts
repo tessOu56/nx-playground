@@ -1,11 +1,20 @@
-import type { CityFilter, DateFilter } from './catalog-filters';
+import type { CityFilter, DateFilter, VisitDateMode } from './catalog-filters';
 
 export type CatalogQuery = {
   q: string;
   city: CityFilter;
   dates: DateFilter;
   category: string;
+  visitDate: string;
+  visitMode: VisitDateMode | '';
 };
+
+const VISIT_MODES: readonly VisitDateMode[] = ['within_run', 'open_that_day'];
+
+function parseIsoVisitDate(value: string): string {
+  const trimmed = value.trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? trimmed : '';
+}
 
 const CITIES: readonly CityFilter[] = ['all', 'TAIPEI', 'TOKYO'];
 const DATES: readonly DateFilter[] = [
@@ -58,11 +67,22 @@ export function parseCatalogQuery(
     return first(search[key]);
   };
 
+  const visitDate = parseIsoVisitDate(read('visitDate'));
+  const visitModeRaw = read('visitMode').trim();
+  const visitMode: VisitDateMode | '' =
+    visitDate && VISIT_MODES.includes(visitModeRaw as VisitDateMode)
+      ? (visitModeRaw as VisitDateMode)
+      : visitDate
+        ? 'within_run'
+        : '';
+
   return {
     q: commitSearchText(read('q')),
     city: parseCityFilter(read('city')),
     dates: parseDateFilter(read('dates')),
     category: commitSearchText(read('category')),
+    visitDate,
+    visitMode,
   };
 }
 
@@ -76,7 +96,9 @@ export function sameCatalogQuery(a: CatalogQuery, b: CatalogQuery): boolean {
     a.q === b.q &&
     a.city === b.city &&
     a.dates === b.dates &&
-    a.category === b.category
+    a.category === b.category &&
+    a.visitDate === b.visitDate &&
+    a.visitMode === b.visitMode
   );
 }
 
@@ -126,6 +148,10 @@ export function catalogQueryString(query: CatalogQuery): string {
   if (query.city !== 'all') params.set('city', query.city);
   if (query.dates !== 'all') params.set('dates', query.dates);
   if (query.category) params.set('category', query.category);
+  if (query.visitDate) {
+    params.set('visitDate', query.visitDate);
+    if (query.visitMode) params.set('visitMode', query.visitMode);
+  }
   return params.toString();
 }
 
@@ -138,6 +164,8 @@ export function catalogHref(
     city: query.city ?? 'all',
     dates: query.dates ?? 'all',
     category: query.category ?? '',
+    visitDate: query.visitDate ?? '',
+    visitMode: query.visitMode ?? '',
   });
   return qs ? `/${locale}/events?${qs}` : `/${locale}/events`;
 }

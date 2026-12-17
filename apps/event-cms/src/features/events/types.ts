@@ -247,6 +247,9 @@ export const eventFormSchema = z.object({
   venueLng: z.string().optional(),
   eventKind: z.enum(['talk', 'auction', 'line_commerce']).default('talk'),
   plinthLotUrl: z.string().optional(),
+  closureStartDate: z.string().optional(),
+  closureEndDate: z.string().optional(),
+  closureSummary: z.string().optional(),
   eventContentBlocks: z.array(contentBlockSchema).optional(),
   faqBlocks: z.array(faqBlockSchema).optional(),
 

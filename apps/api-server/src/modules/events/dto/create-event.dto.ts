@@ -53,7 +53,7 @@ export class CreateEventDto {
     type: 'object',
     additionalProperties: true,
     description:
-      'Catalog extras. kind: talk | auction | line_commerce | exhibition; auction may include plinthLotUrl. Also sessions, tickets, content, speakers, venue.',
+      'Catalog extras. kind: talk | auction | line_commerce | exhibition; auction may include plinthLotUrl; optional closures (periods + localized summary); sessions with saleState (not_on_sale | on_sale | sold_out_waitlist | closed) and tickets (waitlist flag for notify-only rows).',
   })
   @IsOptional()
   data?: Record<string, unknown>;

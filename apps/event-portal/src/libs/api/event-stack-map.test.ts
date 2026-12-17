@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { formatEventClosureInline, loadFixtureEvents } from '@nx-playground/api-fixtures';
+
 import {
   eventDisplayKind,
   eventDisplayLabel,
@@ -96,8 +98,8 @@ describe('event-stack catalog map', () => {
       title: 'React 19 技術分享會',
       description: 'demo',
       location: '台北市信義區松高路 1 號 12 樓',
-      startDate: '2026-11-15T14:00:00.000Z',
-      endDate: '2026-11-15T17:00:00.000Z',
+      startDate: '2027-11-15T14:00:00.000Z',
+      endDate: '2027-11-15T17:00:00.000Z',
       status: 'published',
       createdAt: '2026-08-20T00:00:00.000Z',
       updatedAt: '2026-08-20T00:00:00.000Z',
@@ -121,7 +123,7 @@ describe('event-stack catalog map', () => {
           {
             id: 's1',
             name: '下午場',
-            date: '2026-11-15',
+            date: '2027-11-15',
             time: '14:00',
             tickets: [{ id: 't1', name: '一般票', price: 800, availableQuantity: 12 }],
           },
@@ -227,5 +229,54 @@ describe('event-stack catalog map', () => {
     ]);
     assert.deepEqual(listed.map(event => event.id), ['event_mc_forged_light']);
     assert.equal(listed[0]?.domainKind, 'exhibition');
+  });
+
+  it('maps ticket-not-on-sale sessions without purchasable inventory', () => {
+    const row = loadFixtureEvents().find(event => event.id === 'event_mc_ticket_tbd');
+    assert.ok(row);
+    const mapped = toPortalEvent({
+      id: row.id,
+      title: 'Hammer & Fire II',
+      description: 'demo',
+      location: 'Taipei',
+      startDate: '2027-06-06T02:00:00.000Z',
+      endDate: '2027-06-06T08:00:00.000Z',
+      status: 'published',
+      createdAt: '2027-01-01T00:00:00.000Z',
+      updatedAt: '2027-01-01T00:00:00.000Z',
+      tags: row.tags,
+      data: row.data,
+    });
+    const session = mapped.sessions[0];
+    assert.equal(session?.saleState, 'not_on_sale');
+    assert.equal(session?.tickets.length, 0);
+  });
+
+  it('maps NACT official closure next to catalog dates', () => {
+    const row = loadFixtureEvents().find(
+      event => event.id === 'event_ext_nact_shojo_manga'
+    );
+    assert.ok(row);
+    const mapped = toPortalEvent({
+      id: row.id,
+      title: 'NACT',
+      description: 'demo',
+      location: 'Tokyo',
+      startDate: '2026-10-28T01:00:00.000Z',
+      endDate: '2027-02-08T08:30:00.000Z',
+      status: 'published',
+      createdAt: '2026-12-16T00:00:00.000Z',
+      updatedAt: '2026-12-16T00:00:00.000Z',
+      region: 'TOKYO',
+      timezone: 'Asia/Tokyo',
+      data: row.data,
+    });
+    const inline = formatEventClosureInline(
+      mapped.closures,
+      'zh-TW',
+      'Asia/Tokyo'
+    );
+    assert.ok(inline?.includes('12/28'));
+    assert.ok(inline?.includes('1/5'));
   });
 });

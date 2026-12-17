@@ -5,7 +5,14 @@ export function NoEvents({ locale = 'zh-TW' }: { locale?: string }) {
     <CatalogEmpty
       kind='catalog'
       locale={locale}
-      query={{ q: '', city: 'all', dates: 'all', category: '' }}
+      query={{
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '',
+        visitMode: '',
+      }}
     />
   );
 }

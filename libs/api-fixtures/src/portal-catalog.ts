@@ -18,3 +18,21 @@ export function isMetalcraftPortalCatalogEvent(event: EventRecord): boolean {
     kind === 'exhibition' || kind === 'talk' || kind === 'workshop'
   );
 }
+
+function exhibitionLikeKind(event: EventRecord): boolean {
+  const kind = catalogKind(event);
+  return kind === 'exhibition' || kind === 'talk' || kind === 'workshop';
+}
+
+/** Published rows on attendee portal list/search: `event_mc_*` demos and `event_ext_*` exhibitions. */
+export function isAttendeePortalCatalogEvent(event: EventRecord): boolean {
+  if (event.status === 'draft') return false;
+  if (!exhibitionLikeKind(event)) return false;
+  if (event.id.startsWith('event_mc_')) {
+    return event.source === 'metalcraft';
+  }
+  if (event.id.startsWith('event_ext_')) {
+    return true;
+  }
+  return event.source === 'metalcraft';
+}

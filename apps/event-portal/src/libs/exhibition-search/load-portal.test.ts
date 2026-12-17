@@ -15,7 +15,10 @@ describe('resolvePortalExhibition', () => {
       }
 
       const sampleIntel = await resolvePortalExhibition('event_ext_tfam_ispy_love');
-      assert.equal(sampleIntel.status, 'missing');
+      assert.equal(sampleIntel.status, 'ok');
+      if (sampleIntel.status === 'ok') {
+        assert.equal(sampleIntel.event.id, 'event_ext_tfam_ispy_love');
+      }
 
       const missing = await resolvePortalExhibition('does-not-exist');
       assert.equal(missing.status, 'missing');

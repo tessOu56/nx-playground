@@ -1,4 +1,9 @@
 import type { EventStackEvent } from '@nx-playground/api-client/event-stack';
+import {
+  parseEventClosureSchedule,
+  resolveSessionTicketSaleState,
+  sessionAllowsPurchase,
+} from '@nx-playground/api-fixtures';
 
 import {
   parseIsoCurrency,
@@ -200,10 +205,12 @@ function mapTicket(
 ): SessionTicket {
   const saleEndTime =
     typeof raw.saleEndTime === 'string' ? raw.saleEndTime : eventEnd;
+  const isWaitlist = raw.waitlist === true || raw.intent === 'waitlist';
   const stopped =
     kind === 'completed' ||
     kind === 'cancelled' ||
     kind === 'sale_ended' ||
+    isWaitlist ||
     raw.status === 'stopped' ||
     raw.status === 'sold_out';
   return {
@@ -214,7 +221,9 @@ function mapTicket(
       typeof raw.description === 'string' ? raw.description : undefined,
     price: Number(raw.price ?? 0) || 0,
     totalQuantity: Number(raw.totalQuantity ?? 0) || 0,
-    availableQuantity: Number(raw.availableQuantity ?? 0) || 0,
+    availableQuantity: isWaitlist
+      ? 0
+      : Number(raw.availableQuantity ?? 0) || 0,
     status: stopped ? 'stopped' : 'selling',
     saleStartTime:
       typeof raw.saleStartTime === 'string'
@@ -243,6 +252,19 @@ function mapSession(
       : kind === 'ongoing'
       ? 'ongoing'
       : 'upcoming';
+  const ticketRecords = ticketsRaw
+    .map(item => asRecord(item))
+    .filter((item): item is Record<string, unknown> => Boolean(item));
+  const tickets = ticketRecords.map(ticket =>
+    mapTicket(ticket, id, eventEnd, kind, eventCurrency)
+  );
+  const saleState = resolveSessionTicketSaleState({
+    tags: [],
+    session: raw,
+    tickets: ticketRecords,
+    eventEnded: kind === 'completed',
+    saleEnded: kind === 'sale_ended',
+  });
   return {
     id,
     eventId,
@@ -252,10 +274,8 @@ function mapSession(
     capacity: Number(raw.capacity ?? 0) || 0,
     currentAttendees: Number(raw.currentAttendees ?? 0) || 0,
     status: sessionStatus,
-    tickets: ticketsRaw
-      .map(item => asRecord(item))
-      .filter((item): item is Record<string, unknown> => Boolean(item))
-      .map(ticket => mapTicket(ticket, id, eventEnd, kind, eventCurrency)),
+    saleState,
+    tickets,
   };
 }
 
@@ -380,6 +400,25 @@ export function toPortalEvent(api: EventStackEvent): Event {
       ? api.timezone.trim()
       : undefined;
   const sample = catalog.sample === true || api.source === 'sample';
+  const closures = parseEventClosureSchedule(catalog.closures);
+  const listingSource =
+    typeof api.source === 'string' &&
+    api.source.trim() &&
+    api.source !== 'metalcraft' &&
+    api.source !== 'sample'
+      ? api.source.trim()
+      : undefined;
+
+  const sessionsWithSaleState = sessions.map(session => ({
+    ...session,
+    saleState: resolveSessionTicketSaleState({
+      tags,
+      session: { id: session.id, saleState: session.saleState },
+      tickets: session.tickets as unknown as Array<Record<string, unknown>>,
+      eventEnded: kind === 'completed',
+      saleEnded: kind === 'sale_ended',
+    }),
+  }));
 
   return {
     id: api.id,
@@ -399,7 +438,8 @@ export function toPortalEvent(api: EventStackEvent): Event {
     category: typeof catalog.category === 'string' ? catalog.category : '活動',
     tags,
     status: portalStatus(kind),
-    sessions,
+    sessions: sessionsWithSaleState,
+    closures,
     organizerName: organizer,
     speakerCount: speakers.length > 0 ? speakers.length : undefined,
     venueHint,
@@ -408,6 +448,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
     region,
     timezone,
     sourceUrl,
+    listingSource,
     priceText,
     currency: eventCurrency,
     sample,
@@ -470,15 +511,17 @@ function mapVenue(
 }
 
 function remainingSeatsOf(sessions: Session[]): number {
-  return sessions.reduce(
-    (sum, session) =>
+  return sessions.reduce((sum, session) => {
+    const state = session.saleState ?? 'on_sale';
+    if (!sessionAllowsPurchase(state)) return sum;
+    return (
       sum +
       session.tickets.reduce(
         (ticketSum, ticket) => ticketSum + (ticket.availableQuantity ?? 0),
         0
-      ),
-    0
-  );
+      )
+    );
+  }, 0);
 }
 
 export function toPortalEventDetail(api: EventStackEvent): EventDetail {

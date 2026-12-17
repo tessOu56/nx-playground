@@ -25,7 +25,7 @@ const paymentMethods = [
     value: 'cash' as PaymentMethod,
     label: '現場付費',
     description:
-      '報名完成即發電子票。活動當天到現場出示 QR 票券並依現場公告付費。',
+      '開賣席次完成報名後發電子票；通知登記不會發票。現場活動請依現場公告付費。',
   },
 ];
 

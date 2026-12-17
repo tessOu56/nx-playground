@@ -94,6 +94,7 @@ const noTicketEvent: Event = {
       date: '2027-10-01',
       time: '14:00',
       capacity: 0,
+      saleState: 'not_on_sale',
       tickets: [],
     },
   ],

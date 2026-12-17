@@ -2,10 +2,16 @@
 
 import { TicketCard } from './TicketCard';
 import { TicketError } from './TicketError';
+import { TicketNotifySignup } from './TicketNotifySignup';
 
 import { useParams } from 'next/navigation';
 
 import { useToast } from '@/components';
+import {
+  eventSessionSaleState,
+  sessionAllowsNotifySignup,
+  sessionAllowsPurchase,
+} from '@/libs/catalog/session-sale';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import type { Event, Session, SessionTicket } from '@/types';
 
@@ -15,10 +21,9 @@ interface TicketSelectorProps {
 
 export function TicketSelector({ event }: TicketSelectorProps) {
   const locale = String(useParams()?.locale ?? 'zh-TW');
+  const { addToast } = useToast();
   const { selectedSession, selectedTickets, updateTicketQuantity } =
     useCheckoutStore();
-  const { addToast } = useToast();
-
   const selectedSessionData = event.sessions?.find(
     (session: Session) => session.id === selectedSession
   );
@@ -56,11 +61,24 @@ export function TicketSelector({ event }: TicketSelectorProps) {
     }
   };
 
-  // 檢查是否有票券資料
-  const hasTickets =
-    selectedSessionData?.tickets && selectedSessionData.tickets.length > 0;
+  const saleState = eventSessionSaleState(event, selectedSessionData);
 
-  if (!hasTickets) {
+  if (sessionAllowsNotifySignup(saleState)) {
+    return (
+      <div className='bg-white rounded-lg shadow-md p-6' data-ticket-selector>
+        <h2 className='text-xl font-semibold text-gray-900 mb-4'>報名狀態</h2>
+        <TicketNotifySignup locale={locale} saleState={saleState} />
+      </div>
+    );
+  }
+
+  const purchasableTickets =
+    selectedSessionData?.tickets?.filter(
+      ticket =>
+        sessionAllowsPurchase(saleState) && ticket.availableQuantity > 0
+    ) ?? [];
+
+  if (!sessionAllowsPurchase(saleState) || purchasableTickets.length === 0) {
     return <TicketError type='no-tickets' />;
   }
 
@@ -69,7 +87,7 @@ export function TicketSelector({ event }: TicketSelectorProps) {
       <h2 className='text-xl font-semibold text-gray-900 mb-4'>選擇票券</h2>
 
       <div className='space-y-4'>
-        {selectedSessionData.tickets.map(ticket => {
+        {purchasableTickets.map(ticket => {
           const quantity = selectedTickets[ticket.id] ?? 0;
 
           return (

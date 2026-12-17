@@ -250,6 +250,9 @@
           "formId": {
             "type": "string"
           },
+          "data": {
+            "$ref": "#/components/schemas/EventCatalogData"
+          },
           "region": {
             "$ref": "#/components/schemas/ExhibitionRegion"
           },
@@ -363,6 +366,9 @@
           "formId": {
             "type": "string"
           },
+          "data": {
+            "$ref": "#/components/schemas/EventCatalogData"
+          },
           "region": {
             "$ref": "#/components/schemas/ExhibitionRegion"
           },
@@ -401,6 +407,77 @@
           "endDate",
           "status"
         ]
+      },
+      "EventCatalogData": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "Catalog extras: sessions (saleState: not_on_sale | on_sale | sold_out_waitlist | closed; tickets with optional waitlist flag), closures (periods with localized notes), content, speakers, venue.",
+        "properties": {
+          "closures": {
+            "$ref": "#/components/schemas/EventClosureSchedule"
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventCatalogSession"
+            }
+          }
+        }
+      },
+      "EventClosureSchedule": {
+        "type": "object",
+        "properties": {
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventClosurePeriod"
+            }
+          },
+          "summary": {
+            "$ref": "#/components/schemas/LocalizedCopy"
+          }
+        }
+      },
+      "EventClosurePeriod": {
+        "type": "object",
+        "required": ["startDate", "endDate"],
+        "properties": {
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "note": { "$ref": "#/components/schemas/LocalizedCopy" }
+        }
+      },
+      "LocalizedCopy": {
+        "type": "object",
+        "properties": {
+          "zh-TW": { "type": "string" },
+          "en": { "type": "string" },
+          "ja": { "type": "string" }
+        }
+      },
+      "SessionTicketSaleState": {
+        "type": "string",
+        "enum": ["not_on_sale", "on_sale", "sold_out_waitlist", "closed"]
+      },
+      "EventCatalogSession": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "saleState": { "$ref": "#/components/schemas/SessionTicketSaleState" },
+          "tickets": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/EventCatalogTicket" }
+          }
+        }
+      },
+      "EventCatalogTicket": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string" },
+          "waitlist": { "type": "boolean" },
+          "availableQuantity": { "type": "number" }
+        }
       },
       "ExhibitionRegion": {
         "type": "string",

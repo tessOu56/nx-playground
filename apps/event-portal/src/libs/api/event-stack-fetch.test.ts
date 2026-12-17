@@ -4,14 +4,18 @@ import { describe, it } from 'node:test';
 import { fetchPortalEvent, fetchPortalEvents } from './event-stack-fetch';
 
 describe('labelled-demo catalog fallback', () => {
-  it('lists Metalcraft program only (no Taipei/Tokyo sample rows)', async () => {
+  it('lists Metalcraft demos and external exhibitions (no sample rows)', async () => {
     const previous = process.env.EVENT_STACK_LABELLED_DEMO_BFF;
     process.env.EVENT_STACK_LABELLED_DEMO_BFF = '1';
     try {
       const events = await fetchPortalEvents();
       assert.ok(events.length >= 8);
       assert.equal(events.every(event => event.sample !== true), true);
-      assert.equal(events.some(event => event.id === 'event_ext_tfam_ispy_love'), false);
+      assert.equal(events.some(event => event.id === 'event_ext_tfam_ispy_love'), true);
+      assert.equal(
+        events.some(event => event.id === 'event_ext_nact_shojo_manga'),
+        true
+      );
       assert.equal(
         events.some(event => event.id === 'event_mc_forged_light'),
         true
@@ -37,7 +41,10 @@ describe('labelled-demo catalog fallback', () => {
       const anvil = await fetchPortalEvent('event_mc_anvil_open');
       assert.ok(anvil.faq.length >= 1);
       assert.ok(anvil.speakers.length >= 1);
-      assert.equal(anvil.price, 1200);
+      const anvilTicket = anvil.sessions
+        .flatMap(session => session.tickets)
+        .find(ticket => ticket.id === 'event_mc_anvil_open-ticket');
+      assert.equal(anvilTicket?.price, 1200);
 
       const forged = await fetchPortalEvent('event_mc_forged_light');
       assert.ok(forged.faq.length >= 1);

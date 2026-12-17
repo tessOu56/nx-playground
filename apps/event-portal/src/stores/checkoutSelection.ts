@@ -1,3 +1,9 @@
+import {
+  eventSessionSaleState,
+  sessionAllowsPurchase,
+  sessionAllowsNotifySignup,
+} from '@/libs/catalog/session-sale';
+
 import type { Event, Session } from '@/types';
 
 export type CheckoutScopeState = {
@@ -119,8 +125,22 @@ export function shouldShowOrderSummary(
   event: Event,
   selectedSession: string | null
 ): boolean {
-  if (!eventHasAnyTicketTypes(event)) return false;
-  if (!selectedSession) return true;
+  if (!selectedSession) {
+    return event.sessions?.some(session => {
+      const state = eventSessionSaleState(event, session);
+      return sessionAllowsPurchase(state);
+    }) ?? false;
+  }
   const session = findSession(event.sessions, selectedSession);
-  return sessionHasTicketTypes(session);
+  if (!session) return false;
+  const state = eventSessionSaleState(event, session);
+  if (sessionAllowsNotifySignup(state)) return false;
+  return sessionAllowsPurchase(state) && sessionHasTicketTypes(session);
+}
+
+export function shouldShowPaymentSection(
+  event: Event,
+  selectedSession: string | null
+): boolean {
+  return shouldShowOrderSummary(event, selectedSession);
 }

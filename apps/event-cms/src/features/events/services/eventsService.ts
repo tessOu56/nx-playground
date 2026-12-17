@@ -102,6 +102,10 @@ export function toCatalogData(data: EventFormValue): Record<string, unknown> {
   const lat = data.venueLat?.trim();
   const lng = data.venueLng?.trim();
 
+  const closureStart = data.closureStartDate?.trim();
+  const closureEnd = data.closureEndDate?.trim();
+  const closureSummary = data.closureSummary?.trim();
+
   return {
     kind: data.eventKind ?? 'talk',
     ...(data.eventKind === 'auction' && data.plinthLotUrl?.trim()
@@ -118,6 +122,24 @@ export function toCatalogData(data: EventFormValue): Record<string, unknown> {
     content: catalogContent(data.eventContentBlocks),
     faq: catalogFaq(data.faqBlocks),
     sessions,
+    ...(closureStart && closureEnd
+      ? {
+          closures: {
+            periods: [
+              {
+                startDate: closureStart,
+                endDate: closureEnd,
+                ...(closureSummary
+                  ? { note: { 'zh-TW': closureSummary } }
+                  : {}),
+              },
+            ],
+            ...(closureSummary
+              ? { summary: { 'zh-TW': closureSummary } }
+              : {}),
+          },
+        }
+      : {}),
   };
 }
 

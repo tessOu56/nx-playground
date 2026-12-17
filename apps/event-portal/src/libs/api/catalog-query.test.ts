@@ -24,7 +24,16 @@ describe('catalog-query', () => {
       city: 'TOKYO',
       dates: 'now',
       category: '',
+      visitDate: '',
+      visitMode: '',
     });
+    const visit = parseCatalogQuery(
+      new URLSearchParams(
+        'visitDate=2026-12-30&visitMode=open_that_day&city=TOKYO'
+      )
+    );
+    assert.equal(visit.visitDate, '2026-12-30');
+    assert.equal(visit.visitMode, 'open_that_day');
     assert.equal(parseCityFilter('narnia'), 'all');
     assert.equal(parseDateFilter(['past']), 'past');
     assert.equal(
@@ -46,8 +55,21 @@ describe('catalog-query', () => {
         city: 'TAIPEI',
         dates: 'all',
         category: '',
+        visitDate: '',
+        visitMode: '',
       }),
       'city=TAIPEI'
+    );
+    assert.equal(
+      catalogQueryString({
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '2026-12-30',
+        visitMode: 'within_run',
+      }),
+      'visitDate=2026-12-30&visitMode=within_run'
     );
     assert.equal(catalogHref('zh-TW', { city: 'TOKYO' }), '/zh-TW/events?city=TOKYO');
     assert.equal(catalogHref('en'), '/en/events');
@@ -58,8 +80,22 @@ describe('catalog-query', () => {
     );
     assert.equal(
       sameCatalogQuery(
-        { q: 'mori', city: 'TOKYO', dates: 'now', category: '' },
-        { q: 'mori', city: 'TOKYO', dates: 'now', category: '' }
+        {
+          q: 'mori',
+          city: 'TOKYO',
+          dates: 'now',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        },
+        {
+          q: 'mori',
+          city: 'TOKYO',
+          dates: 'now',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        }
       ),
       true
     );
@@ -73,7 +109,14 @@ describe('catalog-query', () => {
       catalogEmptyKind({
         total: 0,
         filtered: 0,
-        query: { q: '', city: 'all', dates: 'all', category: '' },
+        query: {
+          q: '',
+          city: 'all',
+          dates: 'all',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        },
       }),
       'catalog'
     );
@@ -81,7 +124,14 @@ describe('catalog-query', () => {
       catalogEmptyKind({
         total: 4,
         filtered: 0,
-        query: { q: '', city: 'TOKYO', dates: 'all', category: '' },
+        query: {
+          q: '',
+          city: 'TOKYO',
+          dates: 'all',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        },
       }),
       'city'
     );
@@ -89,7 +139,14 @@ describe('catalog-query', () => {
       catalogEmptyKind({
         total: 4,
         filtered: 0,
-        query: { q: '', city: 'all', dates: 'past', category: '' },
+        query: {
+          q: '',
+          city: 'all',
+          dates: 'past',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        },
       }),
       'ended'
     );
@@ -97,7 +154,14 @@ describe('catalog-query', () => {
       catalogEmptyKind({
         total: 4,
         filtered: 0,
-        query: { q: 'zzz', city: 'TAIPEI', dates: 'all', category: '' },
+        query: {
+          q: 'zzz',
+          city: 'TAIPEI',
+          dates: 'all',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        },
       }),
       'search'
     );
@@ -105,7 +169,14 @@ describe('catalog-query', () => {
       catalogEmptyKind({
         total: 4,
         filtered: 2,
-        query: { q: '', city: 'TOKYO', dates: 'all', category: '' },
+        query: {
+          q: '',
+          city: 'TOKYO',
+          dates: 'all',
+          category: '',
+          visitDate: '',
+          visitMode: '',
+        },
       }),
       null
     );

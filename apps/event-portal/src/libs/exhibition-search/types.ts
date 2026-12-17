@@ -1,5 +1,5 @@
 import type { ExhibitionRegion, UtcRange } from '../line/bot/time-window';
-import type { DateFilter } from '../api/catalog-filters';
+import type { DateFilter, VisitDateMode } from '../api/catalog-filters';
 
 export type { ExhibitionRegion, UtcRange };
 
@@ -39,6 +39,8 @@ export type ExhibitionSearchInput = {
   dateMode?: ExhibitionDateMode;
   windows?: Partial<Record<ExhibitionRegion, UtcRange>>;
   category?: string;
+  visitDate?: string;
+  visitMode?: VisitDateMode | '';
   limit?: number;
   now?: Date;
 };
