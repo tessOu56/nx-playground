@@ -158,6 +158,43 @@ export function demoCopy(locale: string | undefined) {
       'Metalcraft 主催：無料または現地払い。ここでは申込みを模擬し、課金はありません。料金は現地払いです。'
     ),
     registerCtaButton: t(locale, '前往報名', 'Register now', '申し込みへ'),
+    ticketsPendingDetail: t(
+      locale,
+      '票種上架後開放報名',
+      'Registration opens when ticket types are published',
+      '券種公開後に申込受付'
+    ),
+    notifyOnSaleTitle: t(
+      locale,
+      '登記開賣通知',
+      'Notify me when tickets go on sale',
+      '発売通知を登録'
+    ),
+    notifyOnSaleBody: t(
+      locale,
+      '目前尚未開賣。登記後會在票種上架時通知您，此階段不會發票或 QR 入場券。',
+      'Tickets are not on sale yet. Leave your interest to get a notice when sales open—no ticket or QR is issued at this step.',
+      'まだ発売前です。発売開始時に通知します。この段階ではチケットや QR は発行されません。'
+    ),
+    notifyWaitlistTitle: t(
+      locale,
+      '登記候補通知',
+      'Join the waitlist',
+      'キャンセル待ち登録'
+    ),
+    notifyWaitlistBody: t(
+      locale,
+      '目前無可購買席次。候補僅登記通知；確認釋出席次後才會發票與 QR。候補名額不等於可購庫存。',
+      'No seats available to purchase. Waitlist signup is notice-only; a ticket and QR are issued only after a seat is confirmed—not as purchasable stock.',
+      '購入可能な席がありません。キャンセル待ちは通知のみで、席が確定してからチケットと QR を発行します。'
+    ),
+    notifySignupButton: t(
+      locale,
+      '完成登記（模擬）',
+      'Save signup (simulated)',
+      '登録（模擬）'
+    ),
+    closureInlineLabel: t(locale, '休館', 'Closed', '休館'),
     marketEventHint: t(
       locale,
       '此行銷／競品參考資料來自台北／東京展覽開放資料，請至官方來源確認。',

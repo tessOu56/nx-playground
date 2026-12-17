@@ -64,4 +64,16 @@ describe('demo-copy', () => {
     assert.equal(copy.cash, '現地払い');
     assert.equal(copy.region.TOKYO, '東京');
   });
+
+  it('localizes ticket notify signup copy for sale states', () => {
+    const zh = demoCopy('zh-TW');
+    assert.equal(zh.notifyOnSaleTitle, '登記開賣通知');
+    assert.match(zh.notifyOnSaleBody, /不會發票或 QR/);
+    assert.equal(zh.notifyWaitlistTitle, '登記候補通知');
+    assert.match(zh.notifyWaitlistBody, /候補僅登記通知/);
+    assert.match(zh.notifyWaitlistBody, /確認釋出席次後才會發票與 QR/);
+    const en = demoCopy('en');
+    assert.match(en.notifyOnSaleTitle, /Notify me when tickets go on sale/i);
+    assert.match(en.notifyWaitlistBody, /notice-only/i);
+  });
 });

@@ -1,12 +1,13 @@
 'use client';
 
-import type { Session } from '@/types';
+import type { Session, SessionTicketSaleState } from '@/types';
 
 interface SessionCardProps {
   session: Session;
   isSelected: boolean;
   isAvailable: boolean;
   remainingTickets: number;
+  saleState: SessionTicketSaleState;
   onSelect: () => void;
 }
 
@@ -15,8 +16,15 @@ export function SessionCard({
   isSelected,
   isAvailable,
   remainingTickets,
+  saleState,
   onSelect,
 }: SessionCardProps) {
+  const statusLabel = (() => {
+    if (saleState === 'not_on_sale') return '待開賣';
+    if (saleState === 'sold_out_waitlist') return '候補登記';
+    if (saleState === 'on_sale') return `剩餘 ${remainingTickets} 張`;
+    return '已截止';
+  })();
   return (
     <div
       className={`border rounded-lg p-3 transition-all duration-200 min-w-[200px]${
@@ -52,13 +60,17 @@ export function SessionCard({
 
         {/* 票券狀態 */}
         <div className='pt-1 border-t border-gray-100'>
-          {isAvailable ? (
-            <p className='text-xs text-green-600 font-medium'>
-              剩餘 {remainingTickets} 張
-            </p>
-          ) : (
-            <p className='text-xs text-red-500 font-medium'>已售完</p>
-          )}
+          <p
+            className={`text-xs font-medium ${
+              saleState === 'on_sale'
+                ? 'text-green-600'
+                : saleState === 'closed'
+                  ? 'text-red-500'
+                  : 'text-gray-600'
+            }`}
+          >
+            {statusLabel}
+          </p>
         </div>
       </div>
     </div>

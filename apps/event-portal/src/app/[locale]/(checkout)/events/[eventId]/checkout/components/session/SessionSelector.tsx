@@ -4,6 +4,7 @@ import { SessionCard } from './SessionCard';
 import { SessionError } from './SessionError';
 
 import { SessionCarousel } from '@/components/carousel';
+import { eventSessionSaleState, sessionAllowsPurchase } from '@/libs/catalog/session-sale';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import type { Event, Session } from '@/types';
 
@@ -29,6 +30,8 @@ export function SessionSelector({ event }: SessionSelectorProps) {
   };
   // Calculate remaining tickets for each session
   const getRemainingTickets = (session: Session) => {
+    const state = eventSessionSaleState(event, session);
+    if (!sessionAllowsPurchase(state)) return 0;
     return (
       session.tickets?.reduce(
         (total, ticket) => total + ticket.availableQuantity,
@@ -37,11 +40,7 @@ export function SessionSelector({ event }: SessionSelectorProps) {
     );
   };
 
-  // Sessions awaiting ticket types stay selectable so checkout can show empty state
-  const hasAvailableTickets = (session: Session) => {
-    if (!session.tickets?.length) return true;
-    return getRemainingTickets(session) > 0;
-  };
+  const sessionAvailability = (session: Session) => eventSessionSaleState(event, session);
 
   // Group sessions by region (assuming sessions have a region property, or group by date as fallback)
   const groupSessionsByRegion = (sessions: Session[]) => {
@@ -102,7 +101,8 @@ export function SessionSelector({ event }: SessionSelectorProps) {
           <SessionCarousel>
             {sessions.map((session: Session) => {
               const remainingTickets = getRemainingTickets(session);
-              const isAvailable = hasAvailableTickets(session);
+              const saleState = sessionAvailability(session);
+              const isAvailable = saleState !== 'closed';
               const isSelected = selectedSession === session.id;
 
               return (
@@ -112,6 +112,7 @@ export function SessionSelector({ event }: SessionSelectorProps) {
                   isSelected={isSelected}
                   isAvailable={isAvailable}
                   remainingTickets={remainingTickets}
+                  saleState={saleState}
                   onSelect={() => handleSessionSelect(session.id)}
                 />
               );

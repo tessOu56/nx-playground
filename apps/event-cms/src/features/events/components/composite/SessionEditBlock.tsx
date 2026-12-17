@@ -1,4 +1,5 @@
 import {
+  DatePicker,
   Input,
   Select,
   SelectContent,
@@ -140,11 +141,12 @@ export function SessionEditBlock() {
             control={control}
             rules={{ required: '請選擇日期' }}
             render={({ field }) => (
-              <Input
-                type='date'
-                className='rounded-md border border-border-primary p-3 gap-2.5'
+              <DatePicker
                 value={field.value ?? ''}
-                onChange={e => field.onChange(e.target.value)}
+                onChange={field.onChange}
+                locale='zh-TW'
+                placeholder='選擇日期'
+                aria-label='選擇場次日期'
               />
             )}
           />

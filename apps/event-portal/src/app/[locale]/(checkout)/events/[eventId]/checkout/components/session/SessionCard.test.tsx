@@ -41,6 +41,7 @@ describe('SessionCard', () => {
         isSelected={false}
         isAvailable={true}
         remainingTickets={50}
+        saleState='on_sale'
         onSelect={() => {}}
       />
     );
@@ -57,6 +58,7 @@ describe('SessionCard', () => {
         isSelected={false}
         isAvailable={true}
         remainingTickets={25}
+        saleState='on_sale'
         onSelect={() => {}}
       />
     );
@@ -71,6 +73,7 @@ describe('SessionCard', () => {
         isSelected={true}
         isAvailable={true}
         remainingTickets={50}
+        saleState='on_sale'
         onSelect={() => {}}
       />
     );
@@ -87,6 +90,7 @@ describe('SessionCard', () => {
         isSelected={false}
         isAvailable={true}
         remainingTickets={50}
+        saleState='on_sale'
         onSelect={mockOnSelect}
       />
     );
@@ -104,11 +108,12 @@ describe('SessionCard', () => {
         isSelected={false}
         isAvailable={false}
         remainingTickets={0}
+        saleState='closed'
         onSelect={() => {}}
       />
     );
 
-    expect(screen.getByText('已售完')).toBeInTheDocument();
+    expect(screen.getByText('已截止')).toBeInTheDocument();
   });
 
   it('should be disabled when sold out', () => {
@@ -118,6 +123,7 @@ describe('SessionCard', () => {
         isSelected={false}
         isAvailable={false}
         remainingTickets={0}
+        saleState='closed'
         onSelect={() => {}}
       />
     );

@@ -13,6 +13,7 @@ export * from './components/core/LoadingSpinner/LoadingSpinner';
 export * from './components/core/Skeleton';
 export * from './components/core/Card/Card';
 export * from './components/core/Input/Input';
+export * from './components/core/DatePicker';
 export * from './components/composite/FormInput';
 export * from './components/core/Radio';
 export * from './components/core/Checkbox';

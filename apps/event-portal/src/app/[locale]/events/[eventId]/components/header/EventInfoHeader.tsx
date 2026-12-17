@@ -2,6 +2,8 @@
 
 import { Image } from '@/components';
 import { PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
+import { formatEventClosureInline } from '@nx-playground/api-fixtures';
+
 import { eventListKind, regionTimeZone } from '@/libs/api/event-stack-map';
 import { catalogPriceLabel, demoCopy } from '@/libs/i18n/demo-copy';
 import type { EventDetail, EventSpeaker, EventVenue } from '@/types';
@@ -197,6 +199,11 @@ export function EventInfoHeader({
     locale,
     timeZone
   );
+  const closureInline = formatEventClosureInline(
+    event.closures,
+    locale,
+    timeZone
+  );
 
   return (
     <div className='space-y-6'>
@@ -237,7 +244,14 @@ export function EventInfoHeader({
             {event.title}
           </h1>
           <dl className='mt-4 grid grid-cols-1 gap-4 border-y border-border py-4 sm:grid-cols-2'>
-            <Fact label={copy.when} value={dateLabel} />
+            <Fact
+              label={copy.when}
+              value={
+                closureInline
+                  ? `${dateLabel} · ${copy.closureInlineLabel}：${closureInline}`
+                  : dateLabel
+              }
+            />
             <Fact label={copy.price} value={catalogPriceLabel(event, locale)} />
             {event.location ? (
               <Fact label={copy.location} value={event.location} />

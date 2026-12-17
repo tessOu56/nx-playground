@@ -22,3 +22,19 @@ export {
 export { isMetalcraftPortalCatalogEvent } from './portal-catalog';
 export { EventStackStore, loadFixtureEvents, loadFixtureUsers } from './store';
 export { createEventSchema, eventRecordSchema } from './schema';
+export {
+  SESSION_TICKET_SALE_STATES,
+  resolveSessionTicketSaleState,
+  sessionAllowsNotifySignup,
+  sessionAllowsPurchase,
+  type CatalogTicketRecord,
+  type SessionTicketSaleState,
+} from './catalog/ticket-sale';
+export {
+  closureLabelForLocale,
+  formatEventClosureInline,
+  parseEventClosureSchedule,
+  type EventClosurePeriod,
+  type EventClosureSchedule,
+  type LocalizedClosureNote,
+} from './catalog/closure';

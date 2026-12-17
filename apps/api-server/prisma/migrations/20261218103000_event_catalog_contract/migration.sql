@@ -1,0 +1,2 @@
+-- Event catalog contract (ticket saleState, closures) lives in JSON `events.data`.
+-- No relational schema change; this migration documents deploy parity with fixtures/OpenAPI.

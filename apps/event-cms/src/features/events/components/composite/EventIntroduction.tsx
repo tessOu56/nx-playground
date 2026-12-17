@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form';
 import fakemap from '../../assets/fakemap.png';
 import { useEventStore } from '../../stores';
 import { EditingBlockEnum } from '../../types';
+import { ExhibitionClosureBlock } from './ExhibitionClosureBlock';
 import { Text } from '../core/index';
 
 export function EventIntroduction() {
@@ -180,6 +181,8 @@ export function EventIntroduction() {
               />
             </div>
           </div>
+
+          <ExhibitionClosureBlock />
         </div>
       ) : (
         // 預覽畫面
