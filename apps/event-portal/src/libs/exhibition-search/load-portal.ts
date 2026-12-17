@@ -19,7 +19,14 @@ export type PortalExhibitionResult =
 export async function loadPortalCatalog(query?: CatalogQuery) {
   const result = await searchExhibitions(
     exhibitionSearchFromCatalog(
-      query ?? { q: '', city: 'all', dates: 'all', category: '' },
+      query ?? {
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '',
+        visitMode: '',
+      },
       new Date(),
       48
     )

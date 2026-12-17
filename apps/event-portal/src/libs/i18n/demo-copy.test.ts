@@ -69,6 +69,9 @@ describe('demo-copy', () => {
     const zh = demoCopy('zh-TW');
     assert.equal(zh.notifyOnSaleTitle, '登記開賣通知');
     assert.match(zh.notifyOnSaleBody, /不會發票或 QR/);
+    assert.equal(zh.notifyWaitlistButton, '登記候補');
+    assert.equal(zh.notifyOnSaleButton, '登記開賣通知');
+    assert.equal(zh.notifyWaitlistConfirmed, '等待通知，尚未取得席次');
     assert.equal(zh.notifyWaitlistTitle, '登記候補通知');
     assert.match(zh.notifyWaitlistBody, /候補僅登記通知/);
     assert.match(zh.notifyWaitlistBody, /確認釋出席次後才會發票與 QR/);

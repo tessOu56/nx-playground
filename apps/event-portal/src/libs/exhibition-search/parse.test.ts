@@ -48,7 +48,14 @@ describe('exhibitionSearchFromCatalog', () => {
 
   it('extracts city from free-text q when the city chip is all', () => {
     const parsed = exhibitionSearchFromCatalog(
-      { q: '台北 設計', city: 'all', dates: 'all', category: '' },
+      {
+        q: '台北 設計',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '',
+        visitMode: '',
+      },
       NOW
     );
     assert.equal(parsed.region, 'TAIPEI');
@@ -58,7 +65,14 @@ describe('exhibitionSearchFromCatalog', () => {
 
   it('applies this-month windows when dates=month', () => {
     const parsed = exhibitionSearchFromCatalog(
-      { q: '', city: 'TAIPEI', dates: 'month', category: '' },
+      {
+        q: '',
+        city: 'TAIPEI',
+        dates: 'month',
+        category: '',
+        visitDate: '',
+        visitMode: '',
+      },
       NOW
     );
     assert.equal(parsed.dateMode, 'window');

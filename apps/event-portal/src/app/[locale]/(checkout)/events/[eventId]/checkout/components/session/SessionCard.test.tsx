@@ -33,10 +33,16 @@ const mockSession = {
   ],
 };
 
+const baseProps = {
+  groupName: 'test-sessions',
+  statusLabel: '剩餘 50 張',
+};
+
 describe('SessionCard', () => {
   it('should render session information correctly', () => {
     render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={true}
@@ -54,6 +60,7 @@ describe('SessionCard', () => {
   it('should show remaining tickets correctly', () => {
     render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={true}
@@ -69,6 +76,7 @@ describe('SessionCard', () => {
   it('should apply selected styling when selected', () => {
     const { container } = render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={true}
         isAvailable={true}
@@ -86,6 +94,7 @@ describe('SessionCard', () => {
     const mockOnSelect = jest.fn();
     const { container } = render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={true}
@@ -104,6 +113,7 @@ describe('SessionCard', () => {
   it('should show sold out when no tickets available', () => {
     render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={false}
@@ -119,6 +129,7 @@ describe('SessionCard', () => {
   it('should be disabled when sold out', () => {
     const { container } = render(
       <SessionCard
+        {...baseProps}
         session={mockSession}
         isSelected={false}
         isAvailable={false}

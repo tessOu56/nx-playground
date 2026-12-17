@@ -55,6 +55,8 @@ export function FeaturedCities({
                   city: city.id,
                   dates: 'all',
                   category: '',
+                  visitDate: '',
+                  visitMode: '',
                 }}
               />
             </div>

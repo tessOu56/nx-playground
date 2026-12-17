@@ -120,6 +120,8 @@ export interface Event {
   timezone?: string;
   /** Official listing URL when the catalog has one */
   sourceUrl?: string;
+  /** Open-data / venue feed id for external exhibitions (e.g. nact-tokyo) */
+  listingSource?: string;
   /** Free-text admission as published by the source */
   priceText?: string;
   /** ISO 4217 for on-site / display amounts */

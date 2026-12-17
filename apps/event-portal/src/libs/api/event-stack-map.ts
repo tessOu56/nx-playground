@@ -401,6 +401,13 @@ export function toPortalEvent(api: EventStackEvent): Event {
       : undefined;
   const sample = catalog.sample === true || api.source === 'sample';
   const closures = parseEventClosureSchedule(catalog.closures);
+  const listingSource =
+    typeof api.source === 'string' &&
+    api.source.trim() &&
+    api.source !== 'metalcraft' &&
+    api.source !== 'sample'
+      ? api.source.trim()
+      : undefined;
 
   const sessionsWithSaleState = sessions.map(session => ({
     ...session,
@@ -441,6 +448,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
     region,
     timezone,
     sourceUrl,
+    listingSource,
     priceText,
     currency: eventCurrency,
     sample,

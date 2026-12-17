@@ -1,10 +1,12 @@
 import { getEvent, listEvents } from '@nx-playground/api-client/event-stack';
 
+import { isFixtureCatalogEnabled } from './labelled-demo-catalog';
 import {
-  labelledDemoPortalEvent,
-  labelledDemoPortalEvents,
-  isFixtureCatalogEnabled,
-} from './labelled-demo-catalog';
+  getExhibitionById,
+  hitToPortalEvent,
+  hitToPortalEventDetail,
+  searchExhibitions,
+} from '../exhibition-search';
 import {
   enrichEventStackEvent,
   enrichEventStackEvents,
@@ -15,24 +17,44 @@ import { toPortalEventDetail, toPublicCatalogEvents } from './event-stack-map';
 
 export async function fetchPortalEvents() {
   if (isFixtureCatalogEnabled()) {
-    return labelledDemoPortalEvents();
+    const result = await searchExhibitions({
+      keyword: '',
+      dateMode: 'all',
+      limit: 48,
+      now: new Date(),
+    });
+    return result.items.map(hitToPortalEvent);
   }
   try {
     const page = await listEvents({ limit: 50 });
     return toPublicCatalogEvents(enrichEventStackEvents(page.items));
   } catch {
-    return labelledDemoPortalEvents();
+    const result = await searchExhibitions({
+      keyword: '',
+      dateMode: 'all',
+      limit: 48,
+      now: new Date(),
+    });
+    return result.items.map(hitToPortalEvent);
   }
 }
 
 export async function fetchPortalEvent(eventId: string) {
   if (isFixtureCatalogEnabled()) {
-    return labelledDemoPortalEvent(eventId);
+    const found = await getExhibitionById(eventId);
+    if (!found) {
+      throw new Error(`labelled-demo event ${eventId} not found`);
+    }
+    return hitToPortalEventDetail(found.item);
   }
   try {
     const event = enrichEventStackEvent(await getEvent(eventId));
     return toPortalEventDetail(event);
   } catch {
-    return labelledDemoPortalEvent(eventId);
+    const found = await getExhibitionById(eventId);
+    if (!found) {
+      throw new Error(`labelled-demo event ${eventId} not found`);
+    }
+    return hitToPortalEventDetail(found.item);
   }
 }

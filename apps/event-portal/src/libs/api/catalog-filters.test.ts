@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { filterCatalog, uniqueCategories } from './catalog-filters';
+import { parseEventClosureSchedule } from '@nx-playground/api-fixtures';
+
+import { filterCatalog, matchesVisitDateFilter, uniqueCategories } from './catalog-filters';
 import type { Event } from '../../types';
 
 function listing(partial: Partial<Event> & Pick<Event, 'id' | 'title'>): Event {
@@ -99,6 +101,40 @@ describe('catalog-filters', () => {
         now,
       }).map(event => event.id),
       ['summer']
+    );
+  });
+
+  it('filters by visit date within run vs open that day', () => {
+    const closures = parseEventClosureSchedule({
+      periods: [{ startDate: '2026-12-28', endDate: '2027-01-05' }],
+    });
+    const nact = listing({
+      id: 'event_ext_nact_shojo_manga',
+      title: 'NACT',
+      region: 'TOKYO',
+      date: '2026-10-28',
+      endsAt: '2027-02-08T08:30:00.000Z',
+      timezone: 'Asia/Tokyo',
+      closures,
+    });
+    assert.equal(
+      matchesVisitDateFilter(nact, '2026-12-30', 'within_run'),
+      true
+    );
+    assert.equal(
+      matchesVisitDateFilter(nact, '2026-12-30', 'open_that_day'),
+      false
+    );
+    assert.deepEqual(
+      filterCatalog([nact], {
+        query: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '2026-12-30',
+        visitMode: 'open_that_day',
+      }),
+      []
     );
   });
 });

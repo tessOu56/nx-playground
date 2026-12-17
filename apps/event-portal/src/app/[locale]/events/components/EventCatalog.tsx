@@ -8,7 +8,12 @@ import { EventCatalogSkeleton } from './EventCatalogSkeleton';
 import { EventStackCards } from './EventStackCards';
 
 import { Input } from '@/components';
-import { type DateFilter, uniqueCategories } from '@/libs/api/catalog-filters';
+import { DatePicker } from '@nx-playground/ui-components';
+import {
+  type DateFilter,
+  type VisitDateMode,
+  uniqueCategories,
+} from '@/libs/api/catalog-filters';
 import {
   catalogEmptyKind,
   catalogQueryString,
@@ -221,12 +226,31 @@ export function EventCatalog({
     filters.q.length > 0 ||
     filters.city !== 'all' ||
     filters.dates !== 'all' ||
-    filters.category.length > 0;
+    filters.category.length > 0 ||
+    filters.visitDate.length > 0;
+
+  const visitModeLabel =
+    filters.visitMode === 'open_that_day'
+      ? copy.visitModeOpenThatDay
+      : copy.visitModeWithinRun;
 
   const clearFilters = () => {
     setDraftQ('');
-    setFilters({ q: '', city: 'all', dates: 'all', category: '' }, 'push');
+    setFilters(
+      {
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '',
+        visitMode: '',
+      },
+      'push'
+    );
   };
+
+  const pickerLocale =
+    locale === 'en' ? 'en' : locale === 'ja' ? 'ja' : 'zh-TW';
 
   const onSearchChange = (value: string) => {
     setDraftQ(value.slice(0, MAX_QUERY_TEXT));
@@ -348,6 +372,69 @@ export function EventCatalog({
             ))}
           </div>
         </fieldset>
+
+        <fieldset className='space-y-2'>
+          <legend className='text-sm font-medium text-foreground'>
+            {copy.filterVisitDate}
+          </legend>
+          <DatePicker
+            id='event-visit-date'
+            locale={pickerLocale}
+            value={filters.visitDate || undefined}
+            placeholder={copy.filterVisitDate}
+            aria-label={copy.filterVisitDate}
+            onChange={isoDate => {
+              setFilters(
+                {
+                  visitDate: isoDate,
+                  visitMode: (filters.visitMode ||
+                    'within_run') as VisitDateMode,
+                },
+                'push'
+              );
+            }}
+          />
+          {filters.visitDate ? (
+            <div className='flex flex-wrap gap-2 pt-1'>
+              {(
+                [
+                  ['within_run', copy.visitModeWithinRun],
+                  ['open_that_day', copy.visitModeOpenThatDay],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type='button'
+                  className={chipClass(filters.visitMode === value)}
+                  aria-pressed={filters.visitMode === value}
+                  onClick={() =>
+                    setFilters({ visitMode: value as VisitDateMode }, 'push')
+                  }
+                >
+                  {label}
+                </button>
+              ))}
+              <button
+                type='button'
+                className='min-h-9 text-sm font-medium text-muted-foreground underline-offset-2 hover:underline'
+                onClick={() =>
+                  setFilters({ visitDate: '', visitMode: '' }, 'push')
+                }
+              >
+                {copy.clearVisitDate}
+              </button>
+            </div>
+          ) : null}
+        </fieldset>
+
+        {filters.visitDate ? (
+          <p
+            className='rounded-md border border-border bg-muted px-3 py-2 text-sm font-medium text-foreground'
+            data-testid='catalog-visit-filter-active'
+          >
+            {copy.activeVisitFilter(filters.visitDate, visitModeLabel)}
+          </p>
+        ) : null}
 
         <div className='grid gap-4 sm:grid-cols-2'>
           <div>

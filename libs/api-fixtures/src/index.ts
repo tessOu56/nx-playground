@@ -19,7 +19,10 @@ export {
   ticketIsValidForCheckIn,
   ticketSpecsFromOrderData,
 } from './ticket';
-export { isMetalcraftPortalCatalogEvent } from './portal-catalog';
+export {
+  isAttendeePortalCatalogEvent,
+  isMetalcraftPortalCatalogEvent,
+} from './portal-catalog';
 export { EventStackStore, loadFixtureEvents, loadFixtureUsers } from './store';
 export { createEventSchema, eventRecordSchema } from './schema';
 export {
@@ -38,3 +41,9 @@ export {
   type EventClosureSchedule,
   type LocalizedClosureNote,
 } from './catalog/closure';
+export {
+  isoDateInTimeZone,
+  isIsoDateInClosureSchedule,
+  matchesCatalogVisitDate,
+  type CatalogVisitDateMode,
+} from './catalog/visit-date';

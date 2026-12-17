@@ -2,51 +2,68 @@ import Link from 'next/link';
 
 import { ExhibitionShareButton } from '@/components/line/ExhibitionShareButton';
 import { LineOfficialCta } from '@/components/line/LineOfficialCta';
+import {
+  isExternalExhibitionEventId,
+  isMetalcraftDemoEventId,
+} from '@/libs/catalog/event-origin';
 import { eventListKind } from '@/libs/api/event-stack-map';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import { withLocale } from '@/libs/i18n/localeRoutes';
 import type { EventDetail } from '@/types';
 
-function isMetalcraftOwned(event: EventDetail): boolean {
-  const organizer = event.organizerName ?? '';
-  return organizer.includes('Metalcraft') || organizer.includes('Plinth');
-}
-
 export function ExhibitionActions({
   event,
   locale,
+  e2eAnchor = false,
 }: {
   event: EventDetail;
   locale: string;
+  /** Sticky aside instance — avoids duplicate test ids when actions render twice. */
+  e2eAnchor?: boolean;
 }) {
   const copy = demoCopy(locale);
   const kind = eventListKind(event);
   const ended = kind === 'completed' || kind === 'sale_ended';
-  const owned = isMetalcraftOwned(event);
+  const isDemo = isMetalcraftDemoEventId(event.id);
+  const isExternal = isExternalExhibitionEventId(event.id);
   const registerHref = withLocale(`/events/${event.id}/checkout`, locale);
 
   return (
     <div
       className='rounded-xl border border-border bg-card p-5 shadow-sm'
       aria-label={copy.step3Title}
+      data-testid={e2eAnchor ? 'exhibition-actions' : undefined}
     >
+      {isExternal && event.listingSource ? (
+        <p
+          className='text-xs font-medium text-muted-foreground'
+          data-testid={e2eAnchor ? 'exhibition-listing-source' : undefined}
+        >
+          {copy.catalogSourceLabel(event.listingSource)}
+        </p>
+      ) : null}
       <h2 className='text-base font-semibold tracking-tight text-foreground'>
-        {ended ? copy.endedNotice : owned ? copy.registerCtaTitle : copy.step3Title}
+        {ended
+          ? copy.endedNotice
+          : isDemo
+            ? copy.registerCtaTitle
+            : copy.step3Title}
       </h2>
       <p className='mt-1 text-sm leading-6 text-muted-foreground'>
         {ended
           ? copy.endedNoticeHint
-          : owned
+          : isDemo
             ? copy.registerCtaHint
-            : event.sourceUrl
+            : isExternal
               ? copy.officialSourceHint
               : copy.lineChatHint}
       </p>
       <div className='mt-4 space-y-3'>
-        {!ended && owned ? (
+        {!ended && isDemo ? (
           <Link
             href={registerHref}
             className='inline-flex w-full items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90'
+            data-testid={e2eAnchor ? 'exhibition-register-cta' : undefined}
           >
             {copy.registerCtaButton}
           </Link>
@@ -57,9 +74,10 @@ export function ExhibitionActions({
             target='_blank'
             rel='noopener noreferrer'
             className='inline-flex w-full items-center justify-center rounded-md border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted'
-            aria-label={`${copy.officialSource}（${copy.externalLink}）`}
+            aria-label={`${copy.goToOfficial}（${copy.externalLink}）`}
+            data-testid={e2eAnchor ? 'exhibition-go-official' : undefined}
           >
-            {copy.officialSource}
+            {copy.goToOfficial}
           </a>
         ) : null}
         <ExhibitionShareButton
@@ -72,7 +90,7 @@ export function ExhibitionActions({
       {event.sample ? (
         <p className='mt-4 text-xs leading-5 text-amber-900'>{copy.sampleHint}</p>
       ) : null}
-      {!owned && !ended ? (
+      {isExternal && !ended ? (
         <p className='mt-4 text-xs leading-5 text-muted-foreground'>
           {copy.marketEventHint}
         </p>

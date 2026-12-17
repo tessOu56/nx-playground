@@ -21,10 +21,9 @@ interface TicketSelectorProps {
 
 export function TicketSelector({ event }: TicketSelectorProps) {
   const locale = String(useParams()?.locale ?? 'zh-TW');
+  const { addToast } = useToast();
   const { selectedSession, selectedTickets, updateTicketQuantity } =
     useCheckoutStore();
-  const { addToast } = useToast();
-
   const selectedSessionData = event.sessions?.find(
     (session: Session) => session.id === selectedSession
   );
@@ -68,17 +67,7 @@ export function TicketSelector({ event }: TicketSelectorProps) {
     return (
       <div className='bg-white rounded-lg shadow-md p-6' data-ticket-selector>
         <h2 className='text-xl font-semibold text-gray-900 mb-4'>報名狀態</h2>
-        <TicketNotifySignup
-          locale={locale}
-          saleState={saleState}
-          onSignup={() =>
-            addToast({
-              message: '已記錄您的通知登記（模擬，不會發票或扣款）。',
-              type: 'success',
-              duration: 4000,
-            })
-          }
-        />
+        <TicketNotifySignup locale={locale} saleState={saleState} />
       </div>
     );
   }

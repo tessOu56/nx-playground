@@ -188,12 +188,57 @@ export function demoCopy(locale: string | undefined) {
       'No seats available to purchase. Waitlist signup is notice-only; a ticket and QR are issued only after a seat is confirmed—not as purchasable stock.',
       '購入可能な席がありません。キャンセル待ちは通知のみで、席が確定してからチケットと QR を発行します。'
     ),
-    notifySignupButton: t(
+    notifyOnSaleButton: t(
       locale,
-      '完成登記（模擬）',
-      'Save signup (simulated)',
-      '登録（模擬）'
+      '登記開賣通知',
+      'Notify me when on sale',
+      '発売通知を登録'
     ),
+    notifyWaitlistButton: t(locale, '登記候補', 'Join waitlist', 'キャンセル待ち登録'),
+    notifyOnSaleConfirmed: t(
+      locale,
+      '已登記開賣通知；票種上架前不會發票或 QR。',
+      'You’re on the on-sale list—no ticket or QR until sales open.',
+      '発売通知を登録しました。発売まではチケットや QR は発行されません。'
+    ),
+    notifyWaitlistConfirmed: t(
+      locale,
+      '等待通知，尚未取得席次',
+      'You’re waitlisted—no seat yet; we’ll notify you if one opens.',
+      '通知を待っています。席はまだ確保されていません。'
+    ),
+    filterVisitDate: t(locale, '參觀日期', 'Visit date', '来場日'),
+    visitModeWithinRun: t(locale, '在展期內', 'Within the run', '会期中'),
+    visitModeOpenThatDay: t(locale, '當天開館', 'Open that day', '当日開館'),
+    activeVisitFilter: (visitDate: string, modeLabel: string) =>
+      t(
+        locale,
+        `參觀日 ${visitDate} · ${modeLabel}`,
+        `Visit ${visitDate} · ${modeLabel}`,
+        `来場日 ${visitDate} · ${modeLabel}`
+      ),
+    clearVisitDate: t(locale, '清除參觀日', 'Clear visit date', '来場日をクリア'),
+    metalcraftDemoBadge: t(
+      locale,
+      'Metalcraft 模擬報名',
+      'Metalcraft demo signup',
+      'Metalcraft 模擬申込'
+    ),
+    externalCatalogBadge: t(
+      locale,
+      '外部展覽',
+      'External exhibition',
+      '外部展覧会'
+    ),
+    catalogSourceLabel: (source: string) =>
+      t(locale, `資料來源：${source}`, `Source: ${source}`, `出典：${source}`),
+    goToOfficial: t(locale, '前往官方', 'Go to official site', '公式サイトへ'),
+    sessionSelectTitle: t(locale, '選擇場次', 'Choose a session', '会場を選ぶ'),
+    sessionRemaining: (count: number) =>
+      t(locale, `剩餘 ${count} 張`, `${count} left`, `残り ${count} 枚`),
+    sessionStatusNotOnSale: t(locale, '待開賣', 'Not on sale yet', '発売前'),
+    sessionStatusWaitlist: t(locale, '候補登記', 'Waitlist', 'キャンセル待ち'),
+    sessionStatusClosed: t(locale, '已截止', 'Closed', '受付終了'),
     closureInlineLabel: t(locale, '休館', 'Closed', '休館'),
     marketEventHint: t(
       locale,

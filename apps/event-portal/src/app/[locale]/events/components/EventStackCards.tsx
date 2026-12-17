@@ -6,6 +6,10 @@ import { highlightSegments } from '@/libs/api/catalog-highlight';
 import type { CatalogEmptyKind, CatalogQuery } from '@/libs/api/catalog-query';
 import { formatEventClosureInline } from '@nx-playground/api-fixtures';
 
+import {
+  isExternalExhibitionEventId,
+  isMetalcraftDemoEventId,
+} from '@/libs/catalog/event-origin';
 import { eventListKind, regionTimeZone } from '@/libs/api/event-stack-map';
 import { catalogPriceLabel, demoCopy } from '@/libs/i18n/demo-copy';
 import type { Event } from '@/types';
@@ -86,6 +90,8 @@ export function EventStackCards({
             city: 'all',
             dates: 'all',
             category: '',
+            visitDate: '',
+            visitMode: '',
           }
         }
         onClearFilters={onClearFilters}
@@ -153,6 +159,16 @@ export function EventStackCards({
                       {copy.sampleBadge}
                     </span>
                   ) : null}
+                  {isMetalcraftDemoEventId(event.id) ? (
+                    <span className='rounded-full bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-900'>
+                      {copy.metalcraftDemoBadge}
+                    </span>
+                  ) : null}
+                  {isExternalExhibitionEventId(event.id) ? (
+                    <span className='rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-900'>
+                      {copy.externalCatalogBadge}
+                    </span>
+                  ) : null}
                 </div>
                 <h2 className='line-clamp-2 text-base font-semibold tracking-tight text-foreground'>
                   <HighlightedText text={event.title} query={highlightQuery} />
@@ -166,6 +182,11 @@ export function EventStackCards({
                 <p className='mt-1 text-sm text-foreground'>
                   {catalogPriceLabel(event, locale)}
                 </p>
+                {event.listingSource ? (
+                  <p className='mt-1 line-clamp-1 text-xs text-muted-foreground'>
+                    {copy.catalogSourceLabel(event.listingSource)}
+                  </p>
+                ) : null}
                 {event.organizerName ? (
                   <p className='mt-1 line-clamp-1 text-xs text-muted-foreground'>
                     <HighlightedText

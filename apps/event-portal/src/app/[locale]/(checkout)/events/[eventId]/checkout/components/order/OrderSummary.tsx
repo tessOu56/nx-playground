@@ -82,7 +82,10 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   };
 
   return (
-    <div className='sticky bottom-0 z-50 bg-white border-t shadow-lg p-4'>
+    <div
+      className='sticky bottom-0 z-50 bg-white border-t shadow-lg p-4'
+      data-testid='checkout-order-summary'
+    >
       <div className='max-w-4xl mx-auto'>
         {/* 訂單詳情 */}
         <div className='mb-3'>

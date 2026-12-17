@@ -28,6 +28,7 @@ export function TicketCard({
       className={`border rounded-lg p-4 transition-colors ${
         quantity > 0 ? 'border-blue-500 bg-blue-50' : 'border-gray-200'
       }`}
+      data-testid={`ticket-card-${ticket.id}`}
     >
       <div className='flex items-center justify-between mb-4'>
         <div className='flex-1'>
@@ -66,6 +67,8 @@ export function TicketCard({
             onClick={() => onQuantityChange(ticket.id, 1)}
             disabled={!canSell || quantity >= ticket.availableQuantity}
             className='w-10 h-10 rounded-full p-0 flex items-center justify-center'
+            data-testid={`ticket-increment-${ticket.id}`}
+            aria-label={`增加 ${ticket.name}`}
           >
             +
           </Button>

@@ -5,6 +5,7 @@ import {
   type SessionTicketSaleState,
 } from '@nx-playground/api-fixtures';
 
+import { isMetalcraftDemoEventId } from '@/libs/catalog/event-origin';
 import type { Event, Session } from '@/types';
 
 export type { SessionTicketSaleState };
@@ -41,6 +42,7 @@ export function eventSessionSaleState(
 export { sessionAllowsNotifySignup, sessionAllowsPurchase };
 
 export function eventSupportsRegistrationFlow(event: Event): boolean {
+  if (!isMetalcraftDemoEventId(event.id)) return false;
   return (
     event.sessions?.some(session => {
       const state = eventSessionSaleState(event, session);

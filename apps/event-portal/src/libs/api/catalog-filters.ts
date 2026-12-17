@@ -1,6 +1,14 @@
+import {
+  isoDateInTimeZone,
+  matchesCatalogVisitDate,
+  type CatalogVisitDateMode,
+} from '@nx-playground/api-fixtures';
+
 import type { Event } from '../../types';
 
 import { eventListKind, regionTimeZone } from './event-stack-map';
+
+export type VisitDateMode = CatalogVisitDateMode;
 
 export type CityFilter = 'all' | 'TAIPEI' | 'TOKYO';
 export type DateFilter = 'all' | 'now' | 'upcoming' | 'month' | 'past';
@@ -79,6 +87,32 @@ export function matchesDate(
   return eventStartAt <= end && eventEndAt >= start;
 }
 
+function runEndIsoDate(event: Event): string {
+  const timeZone = regionTimeZone(event.region, event.timezone);
+  if (event.endsAt) {
+    const end = new Date(event.endsAt);
+    if (!Number.isNaN(end.getTime())) {
+      return isoDateInTimeZone(end, timeZone);
+    }
+  }
+  return event.date;
+}
+
+export function matchesVisitDateFilter(
+  event: Event,
+  visitDate: string,
+  visitMode: VisitDateMode | ''
+): boolean {
+  if (!visitDate || !visitMode) return true;
+  return matchesCatalogVisitDate({
+    visitDate,
+    mode: visitMode,
+    runStartDate: event.date,
+    runEndDate: runEndIsoDate(event),
+    closures: event.closures,
+  });
+}
+
 export function filterCatalog(
   events: Event[],
   {
@@ -86,12 +120,16 @@ export function filterCatalog(
     city,
     dates,
     category,
+    visitDate,
+    visitMode,
     now,
   }: {
     query: string;
     city: CityFilter;
     dates: DateFilter;
     category: string;
+    visitDate?: string;
+    visitMode?: VisitDateMode | '';
     now?: Date;
   }
 ): Event[] {
@@ -101,6 +139,9 @@ export function filterCatalog(
     if (!matchesCity(event, city)) return false;
     if (!matchesDate(event, dates, now)) return false;
     if (category && event.category !== category) return false;
+    if (!matchesVisitDateFilter(event, visitDate ?? '', visitMode ?? '')) {
+      return false;
+    }
     return true;
   });
 }
