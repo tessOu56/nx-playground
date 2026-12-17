@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { formatEventClosureInline } from '@nx-playground/api-fixtures';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { formatEventClosureInline, loadFixtureEvents } from '@nx-playground/api-fixtures';
 
 import {
   eventDisplayKind,
@@ -234,14 +232,7 @@ describe('event-stack catalog map', () => {
   });
 
   it('maps ticket-not-on-sale sessions without purchasable inventory', () => {
-    const fixturesPath = resolve(
-      process.cwd(),
-      'libs/api-fixtures/src/events.json'
-    );
-    const fixtures = JSON.parse(readFileSync(fixturesPath, 'utf8')) as {
-      events: Array<{ id: string; data?: Record<string, unknown>; tags?: string[] }>;
-    };
-    const row = fixtures.events.find(event => event.id === 'event_mc_ticket_tbd');
+    const row = loadFixtureEvents().find(event => event.id === 'event_mc_ticket_tbd');
     assert.ok(row);
     const mapped = toPortalEvent({
       id: row.id,
@@ -262,14 +253,7 @@ describe('event-stack catalog map', () => {
   });
 
   it('maps NACT official closure next to catalog dates', () => {
-    const fixturesPath = resolve(
-      process.cwd(),
-      'libs/api-fixtures/src/events.json'
-    );
-    const fixtures = JSON.parse(readFileSync(fixturesPath, 'utf8')) as {
-      events: Array<{ id: string; data?: Record<string, unknown> }>;
-    };
-    const row = fixtures.events.find(
+    const row = loadFixtureEvents().find(
       event => event.id === 'event_ext_nact_shojo_manga'
     );
     assert.ok(row);
