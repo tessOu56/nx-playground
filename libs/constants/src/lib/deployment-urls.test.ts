@@ -18,6 +18,7 @@ describe('deployment URL resolver', () => {
       'https://nx-event-portal.vercel.app'
     );
     assert.equal(normalizeDeploymentOrigin('https://example.com///'), 'https://example.com');
+    assert.equal(normalizeDeploymentOrigin('https://example.com'), 'https://example.com');
   });
 
   it('prefers env overrides for event portal', () => {

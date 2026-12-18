@@ -27,7 +27,11 @@ function readEnv(env: DeploymentUrlEnv | undefined, key: string): string {
 export function normalizeDeploymentOrigin(url: string): string {
   const trimmed = url.trim();
   if (!trimmed) return '';
-  return trimmed.replace(/\/+$/, '');
+  let end = trimmed.length;
+  while (end > 0 && trimmed.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === trimmed.length ? trimmed : trimmed.slice(0, end);
 }
 
 export function resolveEventPortalBaseUrl(
