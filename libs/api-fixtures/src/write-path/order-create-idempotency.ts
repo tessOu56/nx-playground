@@ -1,8 +1,9 @@
-const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
-const IDEMPOTENT_REPLAYED_HEADER = 'X-Idempotent-Replayed';
 import type { Request, Response } from 'express';
 
 import { IdempotencyStore, payloadFingerprint } from './idempotency-store';
+
+const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+const IDEMPOTENT_REPLAYED_HEADER = 'X-Idempotent-Replayed';
 
 const orderIdempotency = new IdempotencyStore();
 

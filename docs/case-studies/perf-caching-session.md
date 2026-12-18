@@ -144,11 +144,11 @@ pnpm exec nx run-many -t test,build \
   --skip-nx-cache
 ```
 
-| Target | 結果（待本 branch push 後以 Actions 為準） |
+| Target | 結果（merge `main` 後本機 `nx … --skip-nx-cache`） |
 | --- | --- |
-| `api-client:test` | 見 PR #129 CI |
-| `@nx-playground/api-fixtures:test` | 見 PR #129 CI |
-| `@nx-playground/event-portal:test` | 見 PR #129 CI |
-| `@nx-playground/api-server:test` | 見 PR #129 CI |
+| `api-client:test` | **11** passed |
+| `@nx-playground/api-fixtures:test` | **24** passed |
+| `@nx-playground/event-portal:test` | **222** passed |
+| `@nx-playground/api-server:test` | **43** passed |
 
 `labelled-demo-idempotency.test.ts` TAP duration 於本機 merge 後約 **~40 ms**（僅 idempotency suite，非 Lighthouse）。
