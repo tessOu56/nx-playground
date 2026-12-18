@@ -18,6 +18,12 @@
     "type:util"
   ],
   "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --import tsx --test libs/constants/src/lib/deployment-urls.test.ts"
+      }
+    },
     "nx-release-publish": {
       "options": {
         "packageRoot": "dist/{projectRoot}"

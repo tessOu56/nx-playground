@@ -1,3 +1,4 @@
+import { exampleStorefrontPlinthLotUrl } from '@nx-playground/constants';
 import { Card, Input } from '@nx-playground/ui-components';
 import { useFormContext } from 'react-hook-form';
 
@@ -91,7 +92,7 @@ export function EventIntroduction() {
               <Text variant='content'>Plinth 拍品深鏈</Text>
               <Input
                 {...register('plinthLotUrl')}
-                placeholder='https://metalcraft-storefront-eta.vercel.app/en/lots/lot-1'
+                placeholder={exampleStorefrontPlinthLotUrl()}
               />
               <Text variant='note' className='w-full text-start'>
                 mock URL 可。參加者從 portal 點過去；不在 nx 出價。

@@ -25,6 +25,7 @@
         "../../libs/api-client/src/event-stack/index.ts"
       ],
       "@nx-playground/api-fixtures": ["../../libs/api-fixtures/src/index.ts"],
+      "@nx-playground/constants": ["../../libs/constants/src/index.ts"],
       "@nx-playground/exhibition-embeddings": [
         "../../libs/exhibition-embeddings/src/index.ts"
       ],

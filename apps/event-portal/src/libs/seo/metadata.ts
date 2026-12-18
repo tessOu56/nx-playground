@@ -2,6 +2,8 @@ import { type Metadata } from 'next';
 
 import { getPageInfoByPath } from '@/libs';
 
+import { publicSiteUrl } from './public-site-url';
+
 export function generateMetadata(pathname: string): Metadata {
   const pageInfo = getPageInfoByPath(pathname);
 
@@ -39,7 +41,7 @@ export function generatePageMetadata(pathname: string): Metadata {
   return {
     ...baseMetadata,
     alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nx-event-portal.vercel.app'}${pathname}`,
+      canonical: `${publicSiteUrl()}${pathname}`,
     },
   };
 }

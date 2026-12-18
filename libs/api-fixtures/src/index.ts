@@ -36,7 +36,9 @@ export {
 export {
   closureLabelForLocale,
   formatEventClosureInline,
+  formatEventClosureLabeledInline,
   parseEventClosureSchedule,
+  stripRedundantClosureLabelPrefix,
   type EventClosurePeriod,
   type EventClosureSchedule,
   type LocalizedClosureNote,

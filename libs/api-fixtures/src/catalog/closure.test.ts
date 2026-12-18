@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 
 import {
   formatEventClosureInline,
+  formatEventClosureLabeledInline,
   parseEventClosureSchedule,
 } from './closure';
 import {
@@ -73,5 +74,29 @@ describe('event closure schedule', () => {
       'Asia/Tokyo'
     );
     assert.ok(line?.includes('年末年始休館'));
+  });
+
+  it('does not duplicate the closure label for NACT-style summaries', () => {
+    const schedule = parseEventClosureSchedule({
+      periods: [
+        {
+          startDate: '2026-12-28',
+          endDate: '2027-01-05',
+          note: { 'zh-TW': '年末年始休館（國立美術館官網公告）' },
+        },
+      ],
+      summary: {
+        'zh-TW': '休館：12/28–1/5 年末年始',
+        en: 'Closed Dec 28–Jan 5 (year-end)',
+        ja: '休館：12/28–1/5 年末年始',
+      },
+    });
+    const labeled = formatEventClosureLabeledInline(
+      schedule,
+      'zh-TW',
+      'Asia/Tokyo'
+    );
+    assert.equal(labeled, '休館：12/28–1/5 年末年始');
+    assert.equal((labeled?.match(/休館/g) ?? []).length, 1);
   });
 });

@@ -1,3 +1,8 @@
+import {
+  DEPLOYMENT_URL_DEFAULTS,
+  resolveEventPortalBaseUrl,
+} from '@nx-playground/constants';
+
 export const AUTH_JWT_AUDIENCE = 'event-stack-api';
 
 function ownerLineClientId(): string {
@@ -65,12 +70,14 @@ export function betterAuthTrustedOrigins(): string[] {
     .filter(Boolean);
   return Array.from(
     new Set([
-      'http://localhost:3000',
-      'http://localhost:3002',
-      'http://localhost:3004',
+      DEPLOYMENT_URL_DEFAULTS.localPortal,
+      DEPLOYMENT_URL_DEFAULTS.localCms,
+      DEPLOYMENT_URL_DEFAULTS.localAuth,
       'http://127.0.0.1:3000',
       'http://127.0.0.1:3002',
-      'https://nx-event-portal.vercel.app',
+      resolveEventPortalBaseUrl(
+        typeof process !== 'undefined' ? process.env : undefined
+      ),
       betterAuthBaseUrl(),
       ...extra,
     ])

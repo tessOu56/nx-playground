@@ -1,3 +1,5 @@
+import { resolveApiBaseUrl } from '@nx-playground/constants';
+
 import {
   OWNER_LIFF_ID,
   OWNER_LIFF_URL,
@@ -8,8 +10,9 @@ import {
 // 環境變數配置
 export const ENV_CONFIG = {
   // API 相關
-  API_BASE_URL:
-    process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001/api',
+  API_BASE_URL: resolveApiBaseUrl(
+    typeof process !== 'undefined' ? process.env : undefined
+  ),
   API_TIMEOUT: parseInt(process.env.NEXT_PUBLIC_API_TIMEOUT ?? '10000', 10),
 
   // LINE（owner STOP-013 only; leftover third-party IDs are treated as unset）

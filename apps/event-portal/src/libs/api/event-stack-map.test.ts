@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { formatEventClosureInline, loadFixtureEvents } from '@nx-playground/api-fixtures';
+import {
+  formatEventClosureLabeledInline,
+  loadFixtureEvents,
+} from '@nx-playground/api-fixtures';
 
 import {
   eventDisplayKind,
@@ -271,12 +274,12 @@ describe('event-stack catalog map', () => {
       timezone: 'Asia/Tokyo',
       data: row.data,
     });
-    const inline = formatEventClosureInline(
+    const labeled = formatEventClosureLabeledInline(
       mapped.closures,
       'zh-TW',
       'Asia/Tokyo'
     );
-    assert.ok(inline?.includes('12/28'));
-    assert.ok(inline?.includes('1/5'));
+    assert.equal(labeled, '休館：12/28–1/5 年末年始');
+    assert.equal((labeled?.match(/休館/g) ?? []).length, 1);
   });
 });

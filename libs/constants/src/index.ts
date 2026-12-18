@@ -28,3 +28,6 @@ export * from './lib/validation';
 
 // App constants
 export * from './lib/app';
+
+// Deployment / cross-app origins
+export * from './lib/deployment-urls';

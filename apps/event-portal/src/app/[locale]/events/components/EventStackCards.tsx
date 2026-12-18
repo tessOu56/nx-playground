@@ -4,7 +4,7 @@ import { CatalogEmpty } from './CatalogEmpty';
 import { Image } from '@/components';
 import { highlightSegments } from '@/libs/api/catalog-highlight';
 import type { CatalogEmptyKind, CatalogQuery } from '@/libs/api/catalog-query';
-import { formatEventClosureInline } from '@nx-playground/api-fixtures';
+import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
 
 import {
   isExternalExhibitionEventId,
@@ -112,13 +112,13 @@ export function EventStackCards({
         const domain = event.domainKind ?? 'exhibition';
         const timeZone = regionTimeZone(event.region, event.timezone);
         const dateRange = formatListDateRange(event, locale);
-        const closureInline = formatEventClosureInline(
+        const closureLabeled = formatEventClosureLabeledInline(
           event.closures,
           locale,
           timeZone
         );
-        const dateLine = closureInline
-          ? `${dateRange} · ${copy.closureInlineLabel}：${closureInline}`
+        const dateLine = closureLabeled
+          ? `${dateRange} · ${closureLabeled}`
           : dateRange;
         const venueLine = [event.location, event.venueHint]
           .filter(Boolean)

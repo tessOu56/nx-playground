@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 
+import { exampleStorefrontPlinthLotUrl } from '@nx-playground/constants';
 import { describe, it } from 'vitest';
 
 import { toCatalogData, toCreateEventDto } from './eventsService';
@@ -108,7 +109,7 @@ describe('CMS catalog DTO', () => {
     const auction: EventFormValue = {
       ...form,
       eventKind: 'auction',
-      plinthLotUrl: 'https://metalcraft-storefront-eta.vercel.app/en/lots/lot-1',
+      plinthLotUrl: exampleStorefrontPlinthLotUrl(),
     };
     const catalog = toCatalogData(auction);
     assert.equal(catalog.kind, 'auction');

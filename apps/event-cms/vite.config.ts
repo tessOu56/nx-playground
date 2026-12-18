@@ -88,6 +88,10 @@ export default defineConfig(({ mode }) => {
         '../../libs/ui-components/src/index.ts'
       ),
       '@nx-playground/i18n': resolve(__dirname, '../../libs/i18n/src/index.ts'),
+      '@nx-playground/constants': resolve(
+        __dirname,
+        '../../libs/constants/src/index.ts'
+      ),
     },
   },
   build: {

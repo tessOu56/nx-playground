@@ -4,6 +4,8 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { logger } from '@nx-playground/logger';
 import { json, urlencoded } from 'express';
 
+import { defaultEventStackCorsOrigins } from '@nx-playground/constants';
+
 import { AppModule } from './app.module';
 import { StructuredExceptionFilter } from './common/http/structured-exception.filter';
 import { loadRootEnv } from './common/prisma/load-root-env';
@@ -30,12 +32,9 @@ async function bootstrap() {
 
   // CORS
   app.enableCors({
-    origin: process.env.CORS_ORIGIN?.split(',').map(origin => origin.trim()) || [
-      'https://nx-event-portal.vercel.app',
-      'http://localhost:3002',
-      'http://localhost:3000',
-      'http://localhost:3004',
-    ],
+    origin:
+      process.env.CORS_ORIGIN?.split(',').map(origin => origin.trim()) ||
+      defaultEventStackCorsOrigins(process.env),
     credentials: true,
   });
 
