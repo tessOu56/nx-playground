@@ -28,6 +28,9 @@
     "paths": {
       "@nx-playground/analytics": ["libs/analytics/src/index.ts"],
       "@nx-playground/api-fixtures": ["libs/api-fixtures/src/index.ts"],
+      "@nx-playground/api-fixtures/write-path": [
+        "libs/api-fixtures/src/write-path/index.ts"
+      ],
       "@nx-playground/api-client/event-stack": [
         "libs/api-client/src/event-stack/index.ts"
       ],

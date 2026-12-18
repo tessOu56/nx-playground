@@ -1,10 +1,14 @@
 import {
+  BadRequestException,
   Body,
+  ConflictException,
   Controller,
   Get,
   Param,
   Post,
   Query,
+  Req,
+  Res,
   UseGuards,
 } from '@nestjs/common';
 import {
@@ -14,6 +18,12 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import {
+  beginIdempotentOrderCreate,
+  finishIdempotentOrderCreate,
+  markIdempotentReplay,
+} from '@nx-playground/api-fixtures/write-path';
+import type { Request, Response } from 'express';
 
 import { AdminBearerGuard } from '../../guards/admin-bearer.guard';
 import { TicketListResponse } from '../tickets/dto/ticket-list-response.dto';
@@ -36,8 +46,31 @@ export class OrdersController {
   @ApiOperation({ summary: 'Create an order for an event' })
   @ApiResponse({ status: 201, type: Order })
   @ApiResponse({ status: 400, description: 'Invalid event or user' })
-  async create(@Body() dto: CreateOrderDto) {
-    return this.ordersService.create(dto);
+  async create(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+    @Body() dto: CreateOrderDto
+  ) {
+    const gate = beginIdempotentOrderCreate<Order>(request);
+    if (gate.kind === 'missing_key') {
+      throw new BadRequestException(
+        'IDEMPOTENCY_KEY_REQUIRED: Idempotency-Key header is required for order creation'
+      );
+    }
+    if (gate.kind === 'conflict') {
+      throw new ConflictException(
+        'IDEMPOTENCY_KEY_REUSED: Idempotency-Key was already used with a different payload'
+      );
+    }
+    if (gate.kind === 'replay') {
+      markIdempotentReplay(response);
+      response.status(gate.status);
+      return gate.body;
+    }
+
+    const created = await this.ordersService.create(dto);
+    finishIdempotentOrderCreate(request, response, 201, created);
+    return created;
   }
 
   @Get()

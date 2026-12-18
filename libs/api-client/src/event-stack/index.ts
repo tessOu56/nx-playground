@@ -9,6 +9,18 @@ export {
   shouldUseLabelledDemoBff,
   labelledDemoBffBaseUrl,
 } from './http';
+export type { EventStackRequestOptions } from './http';
+export {
+  IDEMPOTENCY_KEY_HEADER,
+  IDEMPOTENT_REPLAYED_HEADER,
+  REQUEST_ID_HEADER,
+  EventStackHttpError,
+  isStructuredApiError,
+  readRequestIdFromHeaders,
+  resolveRequestId,
+  structuredErrorBody,
+  type StructuredApiError,
+} from './write-path';
 export * from './types';
 export * from './operations';
 // Hooks stay off this entry so Next.js Server Components can import fetch ops.

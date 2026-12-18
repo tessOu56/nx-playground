@@ -46,26 +46,34 @@ export function useCreateOrder() {
       totalAmount: number;
       totalTickets: number;
       currency?: 'TWD' | 'JPY';
+      idempotencyKey: string;
+      requestId?: string;
     }) => {
       if (!isReady) {
         throw new Error('Attendee identity is not ready');
       }
       const settlement =
         orderData.totalAmount === 0 ? 'free' : 'pay_on_site';
-      const apiOrder = await createOrder({
-        eventId: orderData.eventId,
-        userId,
-        issueTickets: true,
-        data: {
-          sessionId: orderData.sessionId,
-          tickets: orderData.tickets,
-          settlement,
-          paymentMethod: orderData.paymentMethod,
-          totalAmount: orderData.totalAmount,
-          totalTickets: orderData.totalTickets,
-          ...(orderData.currency ? { currency: orderData.currency } : {}),
+      const apiOrder = await createOrder(
+        {
+          eventId: orderData.eventId,
+          userId,
+          issueTickets: true,
+          data: {
+            sessionId: orderData.sessionId,
+            tickets: orderData.tickets,
+            settlement,
+            paymentMethod: orderData.paymentMethod,
+            totalAmount: orderData.totalAmount,
+            totalTickets: orderData.totalTickets,
+            ...(orderData.currency ? { currency: orderData.currency } : {}),
+          },
         },
-      });
+        {
+          idempotencyKey: orderData.idempotencyKey,
+          requestId: orderData.requestId,
+        }
+      );
 
       const confirmed = apiOrder;
       const listed = await listOrderTickets(confirmed.id);

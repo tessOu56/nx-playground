@@ -1017,7 +1017,11 @@ importers:
 
   libs/api-client: {}
 
-  libs/api-fixtures: {}
+  libs/api-fixtures:
+    dependencies:
+      zod:
+        specifier: ^3.24.0
+        version: 3.25.76
 
   libs/auth-client: {}
 

@@ -1,5 +1,18 @@
 /** Hobby `nx-event-stack-api` currently serves the Next portal, not api-mock. */
+import {
+  EventStackHttpError,
+  IDEMPOTENCY_KEY_HEADER,
+  isStructuredApiError,
+  REQUEST_ID_HEADER,
+  resolveRequestId,
+} from './write-path';
+
 const BROKEN_HOBBY_MOCK = /nx-event-stack-api\.vercel\.app/i;
+
+export type EventStackRequestOptions = {
+  idempotencyKey?: string;
+  requestId?: string;
+};
 
 function envApiBase(env: NodeJS.ProcessEnv | undefined): string {
   if (!env) return '';
@@ -54,15 +67,20 @@ export function getEventStackBaseUrl(): string {
 
 export async function eventStackRequest<T>(
   path: string,
-  init?: RequestInit
+  init?: RequestInit & EventStackRequestOptions
 ): Promise<T> {
+  const { idempotencyKey, requestId: requestIdOption, ...fetchInit } =
+    init ?? {};
+  const requestId = resolveRequestId(requestIdOption);
   const url = `${getEventStackBaseUrl()}${path}`;
   const response = await fetch(url, {
-    ...init,
-    credentials: init?.credentials ?? 'include',
+    ...fetchInit,
+    credentials: fetchInit.credentials ?? 'include',
     headers: {
       'Content-Type': 'application/json',
-      ...(init?.headers ?? {}),
+      [REQUEST_ID_HEADER]: requestId,
+      ...(idempotencyKey ? { [IDEMPOTENCY_KEY_HEADER]: idempotencyKey } : {}),
+      ...(fetchInit.headers ?? {}),
     },
   });
 
@@ -70,6 +88,14 @@ export async function eventStackRequest<T>(
   const body = await response.text();
 
   if (!response.ok) {
+    try {
+      const parsed = JSON.parse(body) as unknown;
+      if (isStructuredApiError(parsed)) {
+        throw new EventStackHttpError(response.status, parsed);
+      }
+    } catch (error) {
+      if (error instanceof EventStackHttpError) throw error;
+    }
     throw new Error(`event-stack ${response.status} ${path}: ${body.slice(0, 180)}`);
   }
 

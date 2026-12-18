@@ -1,7 +1,11 @@
 'use client';
 
+import { useRef, useState } from 'react';
+
 import { Button, useToast } from '@/components';
+import { createSubmissionIdempotencyKey } from '@/libs/api/idempotency-key';
 import { useCreateOrder } from '@/libs/api/hooks/useOrders';
+import { EventStackHttpError } from '@nx-playground/api-client/event-stack';
 import { useLocalizedRouter } from '@/libs/i18n';
 import { formatMoney } from '@/libs/money/currency';
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
@@ -21,6 +25,10 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const createOrderMutation = useCreateOrder();
   const { isReady, isLiffIdentity } = useAttendeeUserId();
   const { setSelectedOrderId } = useOrderStore();
+  const submissionIdempotencyKey = useRef<string | null>(null);
+  const [recoveryRequestId, setRecoveryRequestId] = useState<string | null>(
+    null
+  );
 
   // 使用 store 方法獲取所有需要的狀態和計算
   const {
@@ -52,7 +60,11 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
     const { selectedSession, selectedTickets, selectedPaymentMethod } =
       useCheckoutStore.getState();
 
-    // 創建訂單資料
+    submissionIdempotencyKey.current ??= createSubmissionIdempotencyKey(
+      `checkout:${event.id}`
+    );
+    setRecoveryRequestId(null);
+
     const orderData = {
       eventId: event.id,
       sessionId: selectedSession ?? '',
@@ -61,22 +73,28 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
       totalAmount,
       totalTickets,
       currency: summaryCurrency,
+      idempotencyKey: submissionIdempotencyKey.current,
     };
 
     try {
-      // 使用 React Query mutation 創建訂單和帳單
       const result = await createOrderMutation.mutateAsync(orderData);
 
+      submissionIdempotencyKey.current = null;
       setSelectedOrderId(result.order.id);
       clearCheckoutData();
 
       router.push(`/orders/${result.order.id}`);
     } catch (error) {
       console.error('創建訂單失敗:', error);
+      const requestId =
+        error instanceof EventStackHttpError ? error.requestId : null;
+      setRecoveryRequestId(requestId);
       addToast({
-        message: '創建訂單失敗，請重試',
+        message: requestId
+          ? `創建訂單失敗（requestId: ${requestId}）`
+          : '創建訂單失敗，請重試',
         type: 'error',
-        duration: 5000,
+        duration: 8000,
       });
     }
   };
@@ -143,12 +161,33 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
         {/* 按鈕 */}
         <Button
           onClick={handleNextStep}
-          disabled={!canProceedToNext || hasError || !isReady}
+          disabled={
+            !canProceedToNext ||
+            hasError ||
+            !isReady ||
+            createOrderMutation.isPending
+          }
           variant='primary'
           className='w-full h-11 text-base font-semibold'
         >
-          {hasError ? '無法結帳' : !isReady ? '載入身分中…' : '參加'}
+          {createOrderMutation.isPending
+            ? '送出中…'
+            : hasError
+              ? '無法結帳'
+              : !isReady
+                ? '載入身分中…'
+                : '參加'}
         </Button>
+
+        {recoveryRequestId ? (
+          <p
+            className='text-xs text-red-600 mt-2 text-center'
+            data-testid='checkout-error-request-id'
+          >
+            若問題持續，請提供 requestId 給客服：
+            <span className='font-mono ml-1'>{recoveryRequestId}</span>
+          </p>
+        ) : null}
 
         {hasError ? (
           <p className='text-xs text-red-500 mt-2 text-center'>
