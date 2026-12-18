@@ -181,6 +181,7 @@ model Event {
   @@index([region])
   @@index([lastSeenAt])
   @@index([status])
+  @@index([status, region])
   @@map("events")
 }
 

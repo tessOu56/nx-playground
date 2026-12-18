@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
+import { normalizePagination } from '../../common/http/pagination';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { scheduleEventEmbedding } from '../embeddings/pipeline';
 
@@ -17,10 +18,11 @@ export class EventsService {
     page?: number;
     limit?: number;
   }) {
-    const { status, region, page = 1, limit = 10 } = query;
-    const pageNum = Number(page) || 1;
-    const limitNum = Number(limit) || 10;
-    const skip = (pageNum - 1) * limitNum;
+    const { status, region, page, limit } = query;
+    const { page: pageNum, limit: limitNum, skip } = normalizePagination(
+      page,
+      limit
+    );
 
     const where = {
       ...(status ? { status } : {}),
