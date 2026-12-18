@@ -48,6 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           PORT=3100
+          cd apps/event-portal
           pnpm exec next start --port "$PORT" &
           SERVER_PID=$!
           cleanup() { kill "$SERVER_PID" 2>/dev/null || true; }
@@ -59,7 +60,6 @@ jobs:
             sleep 2
           done
           curl -sf "http://127.0.0.1:${PORT}/api/health" >/dev/null
-          cd apps/event-portal
           pnpm dlx @lhci/cli@0.14.0 autorun \
             --config=./lighthouserc.cjs \
             --collect.url="http://127.0.0.1:${PORT}/zh-TW/events"
