@@ -400,6 +400,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
       ? api.timezone.trim()
       : undefined;
   const sample = catalog.sample === true || api.source === 'sample';
+  const summaryOnly = catalog.summaryOnly === true;
   const closures = parseEventClosureSchedule(catalog.closures);
   const listingSource =
     typeof api.source === 'string' &&
@@ -452,6 +453,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
     priceText,
     currency: eventCurrency,
     sample,
+    summaryOnly: summaryOnly || undefined,
   };
 }
 

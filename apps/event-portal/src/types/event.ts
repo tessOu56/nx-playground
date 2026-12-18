@@ -128,6 +128,8 @@ export interface Event {
   currency?: 'TWD' | 'JPY';
   /** Fixture / sample row — not an official listing */
   sample?: boolean;
+  /** External scrape with run dates only — daily hours unknown */
+  summaryOnly?: boolean;
   /** Official closure windows from catalog data (optional) */
   closures?: EventClosureSchedule;
   /** Legacy mock-only field */

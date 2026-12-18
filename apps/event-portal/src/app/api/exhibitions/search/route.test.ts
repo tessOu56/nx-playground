@@ -30,6 +30,36 @@ describe('GET /api/exhibitions/search', () => {
     assert.ok((body.items[0]?.rank ?? 0) > 0);
   });
 
+  it('filters visitDate=2026-12-29 open_that_day on GET', async () => {
+    process.env.EXHIBITION_SEARCH_RATE_LIMIT = '0';
+    delete process.env.DATABASE_URL;
+    const unfiltered = await GET(
+      new Request('http://localhost/api/exhibitions/search?limit=48')
+    );
+    const filtered = await GET(
+      new Request(
+        'http://localhost/api/exhibitions/search?limit=48&visitDate=2026-12-29&visitMode=open_that_day'
+      )
+    );
+    assert.equal(filtered.status, 200);
+    const allBody = (await unfiltered.json()) as { total: number };
+    const body = (await filtered.json()) as {
+      source: string;
+      total: number;
+      items: Array<{ id: string }>;
+    };
+    assert.equal(body.source, 'sample');
+    assert.ok(body.total < allBody.total);
+    assert.equal(
+      body.items.some(item => item.id === 'event_ext_nact_shojo_manga'),
+      false
+    );
+    assert.equal(
+      body.items.some(item => item.id.startsWith('event_mc_tokyo')),
+      false
+    );
+  });
+
   it('rejects oversized query strings', async () => {
     process.env.EXHIBITION_SEARCH_RATE_LIMIT = '0';
     const response = await GET(

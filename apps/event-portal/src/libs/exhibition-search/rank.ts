@@ -157,13 +157,18 @@ function matchesVisitDate(
     (doc.region === 'TOKYO' ? 'Asia/Tokyo' : 'Asia/Taipei');
   const runStart = isoDateInTimeZone(doc.startDate, timeZone);
   const runEnd = isoDateInTimeZone(doc.endDate, timeZone);
-  const closures = parseEventClosureSchedule(doc.data?.closures);
+  const data = doc.data ?? {};
+  const closures = parseEventClosureSchedule(data.closures);
+  const hasSessions =
+    Array.isArray(data.sessions) && data.sessions.length > 0;
   return matchesCatalogVisitDate({
     visitDate,
     mode: visitMode,
     runStartDate: runStart,
     runEndDate: runEnd,
     closures,
+    summaryOnly: data.summaryOnly === true,
+    hasSessions,
   });
 }
 

@@ -47,6 +47,23 @@ async function queryEmbeddingFor(
   }
 }
 
+function sqlSearchInput(input: ExhibitionSearchInput): ExhibitionSearchInput {
+  const visitDate = input.visitDate?.trim() ?? '';
+  const visitMode = input.visitMode ?? '';
+  if (!visitDate || !visitMode) return input;
+  const limit = input.limit ?? 48;
+  if (limit >= 160) return input;
+  return { ...input, limit: 160 };
+}
+
+function rankSearchHits(
+  items: ExhibitionDocument[],
+  input: ExhibitionSearchInput,
+  source: 'postgres' | 'sample'
+): ExhibitionSearchResult {
+  return { source, items: rankDocuments(items, input) };
+}
+
 export async function searchExhibitions(
   input: ExhibitionSearchInput,
   deps?: SearchExhibitionsDeps
@@ -57,14 +74,15 @@ export async function searchExhibitions(
   const embedding = await queryEmbeddingFor(input.keyword, deps);
   const runSql = deps?.searchSql ?? searchExhibitionsSql;
   const sql = deps?.exhibitionSql ?? getExhibitionSql();
+  const sqlInput = sqlSearchInput(input);
   try {
-    const items = await runSql(input, sql, embedding);
-    return { source: 'postgres', items };
+    const items = await runSql(sqlInput, sql, embedding);
+    return rankSearchHits(items, input, 'postgres');
   } catch {
     if (embedding) {
       try {
-        const items = await runSql(input, sql, null);
-        return { source: 'postgres', items };
+        const items = await runSql(sqlInput, sql, null);
+        return rankSearchHits(items, input, 'postgres');
       } catch {
         /* fall through to sample */
       }

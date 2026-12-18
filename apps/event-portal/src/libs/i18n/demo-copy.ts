@@ -158,6 +158,13 @@ export function demoCopy(locale: string | undefined) {
       'Metalcraft 主催：無料または現地払い。ここでは申込みを模擬し、課金はありません。料金は現地払いです。'
     ),
     registerCtaButton: t(locale, '前往報名', 'Register now', '申し込みへ'),
+    checkoutRegisterCtaLabel: t(locale, '參加', 'Register', '参加する'),
+    checkoutRegisterSelectionHint: t(
+      locale,
+      '請先在上方選取場次與票數，即可繼續報名',
+      'Select a session and ticket quantity above to continue.',
+      '上で日時と枚数を選ぶと申し込みできます。'
+    ),
     ticketsPendingDetail: t(
       locale,
       '票種上架後開放報名',

@@ -87,6 +87,15 @@ export function matchesDate(
   return eventStartAt <= end && eventEndAt >= start;
 }
 
+function runStartIsoDate(event: Event): string {
+  const timeZone = regionTimeZone(event.region, event.timezone);
+  const start = new Date(`${event.date}T00:00:00.000Z`);
+  if (!Number.isNaN(start.getTime())) {
+    return isoDateInTimeZone(start, timeZone);
+  }
+  return event.date;
+}
+
 function runEndIsoDate(event: Event): string {
   const timeZone = regionTimeZone(event.region, event.timezone);
   if (event.endsAt) {
@@ -95,7 +104,7 @@ function runEndIsoDate(event: Event): string {
       return isoDateInTimeZone(end, timeZone);
     }
   }
-  return event.date;
+  return runStartIsoDate(event);
 }
 
 export function matchesVisitDateFilter(
@@ -104,12 +113,15 @@ export function matchesVisitDateFilter(
   visitMode: VisitDateMode | ''
 ): boolean {
   if (!visitDate || !visitMode) return true;
+  const hasSessions = (event.sessions?.length ?? 0) > 0;
   return matchesCatalogVisitDate({
     visitDate,
     mode: visitMode,
-    runStartDate: event.date,
+    runStartDate: runStartIsoDate(event),
     runEndDate: runEndIsoDate(event),
     closures: event.closures,
+    summaryOnly: event.summaryOnly,
+    hasSessions,
   });
 }
 
