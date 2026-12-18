@@ -24,6 +24,7 @@ import {
 } from './line-account-map';
 import { passkeyRelyingParty } from './passkey-rp';
 import { identityPrisma } from './prisma';
+import { PORTAL_BETTER_AUTH_COOKIE_CACHE } from './session-cache';
 import { listIdentityRoles } from './roles';
 import {
   LastSignInMethodError,
@@ -74,7 +75,8 @@ export const auth = betterAuth({
     modelName: 'identitySession',
     expiresIn: 60 * 60 * 24 * 7,
     cookieCache: {
-      enabled: false,
+      enabled: PORTAL_BETTER_AUTH_COOKIE_CACHE.enabled,
+      maxAge: PORTAL_BETTER_AUTH_COOKIE_CACHE.maxAge,
     },
   },
   verification: {

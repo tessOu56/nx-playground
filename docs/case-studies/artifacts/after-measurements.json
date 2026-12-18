@@ -1,0 +1,22 @@
+{
+  "label": "after",
+  "measuredAt": "2026-12-18T07:24:37.312Z",
+  "environment": {
+    "node": "v22.24.0",
+    "port": 3099,
+    "EVENT_STACK_LABELLED_DEMO_BFF": "1"
+  },
+  "build": {
+    "nextStaticBytes": 2716678
+  },
+  "apiHeaders": {
+    "GET /api/events?limit=5": {
+      "status": 200,
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300"
+    },
+    "GET /api/health": {
+      "status": 200,
+      "cacheControl": "public, max-age=15, stale-while-revalidate=60"
+    }
+  }
+}

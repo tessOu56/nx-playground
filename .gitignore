@@ -103,3 +103,4 @@ docs/platform-inbox/
 .claude/worktrees
 .nx/polygraph
 .nx/self-healing
+apps/event-portal/.lighthouseci/

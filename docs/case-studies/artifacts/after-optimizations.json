@@ -1,0 +1,52 @@
+{
+  "label": "after",
+  "gitRef": "cursor/perf-caching-session-c67b",
+  "measuredAt": "2026-12-18T07:24:37.312Z",
+  "environment": {
+    "node": "v22.24.0",
+    "app": "@nx-playground/event-portal",
+    "serverPort": 3099,
+    "env": {
+      "EVENT_STACK_LABELLED_DEMO_BFF": "1",
+      "BETTER_AUTH_SECRET": "ci-only-better-auth-secret"
+    }
+  },
+  "build": {
+    "command": "pnpm exec nx build @nx-playground/event-portal --skip-nx-cache",
+    "nextStaticBytes": 2716678
+  },
+  "apiHeaders": {
+    "GET /api/events?limit=5": {
+      "cache-control": "public, max-age=60, stale-while-revalidate=300"
+    },
+    "GET /api/health": {
+      "cache-control": "public, max-age=15, stale-while-revalidate=60"
+    }
+  },
+  "apiLatencySeconds": {
+    "endpoint": "GET /api/events?limit=5",
+    "runs": [0.00484, 0.009181, 0.003589],
+    "command": "curl -sf -o /dev/null -w '%{time_total}' http://127.0.0.1:3099/api/events?limit=5"
+  },
+  "lighthouse": {
+    "url": "http://127.0.0.1:3099/zh-TW/events",
+    "summary": {
+      "performance": 0.68,
+      "accessibility": 0.96,
+      "best-practices": 1,
+      "seo": 0.92
+    },
+    "report": "docs/case-studies/artifacts/lighthouse/manifest.json"
+  },
+  "auth": {
+    "betterAuthSessionCookieCacheEnabled": true,
+    "cookieCacheMaxAgeSec": 300
+  },
+  "reactQuery": {
+    "clientPersistence": true,
+    "persistStorage": "sessionStorage",
+    "persistedQueryRoots": ["events", "event", "lineSettings"],
+    "defaultStaleTimeMs": 300000,
+    "defaultGcTimeMs": 1800000
+  }
+}

@@ -105,8 +105,9 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
 
 ### 3.2 Session
 
-- Better Auth `cookieCache.enabled: false`（每次驗 session 走 adapter，避免 stale cookie 快取誤判）。
+- Better Auth `cookieCache`：`enabled: true`、`maxAge: 300`（見 `apps/event-portal/src/libs/auth/session-cache.ts` 與 `auth.ts`）。
 - Session TTL：`expiresIn` 7 天（秒數見 `auth.ts`）。
+- React Query `sessionStorage` 持久化白名單與 `gcTime` 30 分鐘 — 見 case study 與 `query-persist.ts`。
 
 ### 3.3 寫路徑一致性 — `Idempotency-Key`
 

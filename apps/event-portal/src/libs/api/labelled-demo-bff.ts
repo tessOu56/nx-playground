@@ -13,6 +13,12 @@ import {
   payloadFingerprint,
 } from '../../../../../libs/api-fixtures/src/write-path/index';
 
+import {
+  CACHE_POLICY,
+  type CachePolicy,
+  jsonResponseHeaders,
+} from '../http/cache-control';
+
 let store: EventStackStore | undefined;
 const orderIdempotency = new IdempotencyStore();
 
@@ -31,6 +37,7 @@ type JsonInit = {
   status: number;
   body: unknown;
   requestId: string;
+  cacheControl?: CachePolicy;
   extraHeaders?: Record<string, string>;
 };
 
@@ -41,14 +48,16 @@ function jsonResponse(init: JsonInit): Response {
       : typeof init.body === 'string'
         ? init.body
         : JSON.stringify(init.body);
+  const headers = new Headers(
+    jsonResponseHeaders(init.cacheControl ?? CACHE_POLICY.NO_STORE)
+  );
+  headers.set(REQUEST_ID_HEADER, init.requestId);
+  for (const [key, value] of Object.entries(init.extraHeaders ?? {})) {
+    headers.set(key, value);
+  }
   return new Response(payload, {
     status: init.status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      [REQUEST_ID_HEADER]: init.requestId,
-      ...(init.extraHeaders ?? {}),
-    },
+    headers,
   });
 }
 
@@ -248,6 +257,7 @@ export async function handleLabelledDemoRequest(
             ? Number(url.searchParams.get('limit'))
             : 50,
         }),
+        cacheControl: CACHE_POLICY.PUBLIC_CATALOG,
       });
     case 'getEvent': {
       const event = demoStore.getEvent(route.params.id);
@@ -259,7 +269,12 @@ export async function handleLabelledDemoRequest(
           requestId
         );
       }
-      return jsonResponse({ status: 200, body: event, requestId });
+      return jsonResponse({
+        status: 200,
+        body: event,
+        requestId,
+        cacheControl: CACHE_POLICY.PUBLIC_CATALOG,
+      });
     }
     case 'listOrders':
       return jsonResponse({

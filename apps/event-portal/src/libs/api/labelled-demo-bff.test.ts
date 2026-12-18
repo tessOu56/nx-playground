@@ -16,6 +16,10 @@ describe('labelled-demo BFF', () => {
       new Request('https://nx-event-portal.vercel.app/api/events?limit=50')
     );
     assert.equal(listed.status, 200);
+    assert.match(
+      listed.headers.get('cache-control') ?? '',
+      /stale-while-revalidate=300/
+    );
     const catalog = (await listed.json()) as { items: { id: string }[] };
     assert.equal(
       catalog.items.some(event => event.id === 'event_mc_forged_light'),
@@ -43,6 +47,7 @@ describe('labelled-demo BFF', () => {
       })
     );
     assert.equal(created.status, 201);
+    assert.equal(created.headers.get('cache-control'), 'no-store');
     const order = (await created.json()) as { id: string; status: string };
     assert.equal(order.status, 'confirmed');
     const tickets = await handleLabelledDemoRequest(
