@@ -2,7 +2,7 @@
 
 import { Image } from '@/components';
 import { PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
-import { formatEventClosureInline } from '@nx-playground/api-fixtures';
+import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
 
 import { eventListKind, regionTimeZone } from '@/libs/api/event-stack-map';
 import { catalogPriceLabel, demoCopy } from '@/libs/i18n/demo-copy';
@@ -199,7 +199,7 @@ export function EventInfoHeader({
     locale,
     timeZone
   );
-  const closureInline = formatEventClosureInline(
+  const closureLabeled = formatEventClosureLabeledInline(
     event.closures,
     locale,
     timeZone
@@ -247,9 +247,7 @@ export function EventInfoHeader({
             <Fact
               label={copy.when}
               value={
-                closureInline
-                  ? `${dateLabel} · ${copy.closureInlineLabel}：${closureInline}`
-                  : dateLabel
+                closureLabeled ? `${dateLabel} · ${closureLabeled}` : dateLabel
               }
             />
             <Fact label={copy.price} value={catalogPriceLabel(event, locale)} />

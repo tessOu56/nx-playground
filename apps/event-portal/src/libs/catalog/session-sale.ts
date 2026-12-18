@@ -50,3 +50,16 @@ export function eventSupportsRegistrationFlow(event: Event): boolean {
     }) ?? false
   );
 }
+
+/** All registration-capable sessions are notify / waitlist only (no purchasable inventory). */
+export function eventRegistrationIsNotifyOnly(event: Event): boolean {
+  if (!eventSupportsRegistrationFlow(event)) return false;
+  const sessions = event.sessions ?? [];
+  if (sessions.length === 0) return false;
+  return sessions.every(session => {
+    const state = eventSessionSaleState(event, session);
+    return (
+      sessionAllowsNotifySignup(state) && !sessionAllowsPurchase(state)
+    );
+  });
+}

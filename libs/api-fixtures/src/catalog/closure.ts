@@ -99,3 +99,32 @@ export function closureLabelForLocale(locale: string): string {
   if (locale === 'ja') return '休館';
   return '休館';
 }
+
+/** Removes a redundant leading closure label when summary text already includes it. */
+export function stripRedundantClosureLabelPrefix(
+  text: string,
+  locale: string
+): string {
+  const trimmed = text.trim();
+  if (!trimmed) return trimmed;
+  if (locale === 'en') {
+    return trimmed.replace(/^\s*Closed\s*[:：]\s*/i, '');
+  }
+  return trimmed.replace(/^\s*休館\s*[:：]\s*/, '');
+}
+
+/**
+ * Single labeled closure line for catalog cards and detail headers
+ * (e.g. `休館：12/28–1/5 年末年始` without duplicating the label).
+ */
+export function formatEventClosureLabeledInline(
+  schedule: EventClosureSchedule | undefined,
+  locale: string,
+  timeZone: string
+): string | undefined {
+  const inline = formatEventClosureInline(schedule, locale, timeZone);
+  if (!inline) return undefined;
+  const label = closureLabelForLocale(locale);
+  const body = stripRedundantClosureLabelPrefix(inline, locale);
+  return `${label}：${body}`;
+}

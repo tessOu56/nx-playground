@@ -238,6 +238,27 @@ pnpm audit --audit-level high
 
 ---
 
+## 5.5 Deployment URL 與目錄 UX（event-portal）
+
+### 集中設定（`@nx-playground/constants` · `deployment-urls.ts`）
+
+| 變數 | 用途 | Hobby 預設 |
+| --- | --- | --- |
+| `PORTAL_PUBLIC_URL` / `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_EVENT_PORTAL_BASE_URL` | Portal 公開 origin（canonical、LINE Flex、BFF） | `https://nx-event-portal.vercel.app` |
+| `NEXT_PUBLIC_API_BASE_URL` | Nest / mock API base（含 `/api`） | `http://localhost:3001/api` |
+| `NEXT_PUBLIC_STOREFRONT_BASE_URL` | Metalcraft storefront（Plinth lot 深連結範例） | `https://metalcraft-storefront-eta.vercel.app` |
+| `NEXT_PUBLIC_PLINTH_BASE_URL` | Plinth Workers 服務 | `https://plinth.tess-portfolio.workers.dev` |
+| `NEXT_PUBLIC_AI_SEARCH_BASE_URL` | AI search Workers 服務 | `https://ai.tess-portfolio.workers.dev` |
+
+`resolveEventPortalBaseUrl` 等 resolver 會 trim 尾隨 `/`；Nest / api-mock 預設 CORS 清單取自 `defaultEventStackCorsOrigins()`。
+
+### 展覽休館與報名 CTA
+
+- **休館**：`formatEventClosureLabeledInline`（`libs/api-fixtures`）組出單一標籤行（例：`休館：12/28–1/5 年末年始`），卡片與詳情標題不再重複「休館」。
+- **票種未開賣**：Metalcraft demo 活動若所有 session 皆為 `not_on_sale` / waitlist notify-only（如 Hammer & Fire II），詳情側欄 CTA 與 checkout session 一致顯示「登記開賣通知」，而非「前往報名」。
+
+---
+
 ## 6. 相關文件
 
 | 文件 | 用途 |

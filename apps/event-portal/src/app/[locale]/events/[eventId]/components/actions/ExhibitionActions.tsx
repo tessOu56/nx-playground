@@ -7,6 +7,7 @@ import {
   isMetalcraftDemoEventId,
 } from '@/libs/catalog/event-origin';
 import { eventListKind } from '@/libs/api/event-stack-map';
+import { eventRegistrationIsNotifyOnly } from '@/libs/catalog/session-sale';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import { withLocale } from '@/libs/i18n/localeRoutes';
 import type { EventDetail } from '@/types';
@@ -25,6 +26,7 @@ export function ExhibitionActions({
   const kind = eventListKind(event);
   const ended = kind === 'completed' || kind === 'sale_ended';
   const isDemo = isMetalcraftDemoEventId(event.id);
+  const notifyOnlyRegistration = isDemo && eventRegistrationIsNotifyOnly(event);
   const isExternal = isExternalExhibitionEventId(event.id);
   const registerHref = withLocale(`/events/${event.id}/checkout`, locale);
 
@@ -46,14 +48,18 @@ export function ExhibitionActions({
         {ended
           ? copy.endedNotice
           : isDemo
-            ? copy.registerCtaTitle
+            ? notifyOnlyRegistration
+              ? copy.notifyOnSaleTitle
+              : copy.registerCtaTitle
             : copy.step3Title}
       </h2>
       <p className='mt-1 text-sm leading-6 text-muted-foreground'>
         {ended
           ? copy.endedNoticeHint
           : isDemo
-            ? copy.registerCtaHint
+            ? notifyOnlyRegistration
+              ? copy.notifyOnSaleBody
+              : copy.registerCtaHint
             : isExternal
               ? copy.officialSourceHint
               : copy.lineChatHint}
@@ -65,7 +71,9 @@ export function ExhibitionActions({
             className='inline-flex w-full items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90'
             data-testid={e2eAnchor ? 'exhibition-register-cta' : undefined}
           >
-            {copy.registerCtaButton}
+            {notifyOnlyRegistration
+              ? copy.notifyOnSaleButton
+              : copy.registerCtaButton}
           </Link>
         ) : null}
         {event.sourceUrl ? (

@@ -1,7 +1,10 @@
 /** User-facing Metalcraft / Plinth identity (not the nx-playground repo name). */
 
-export const PORTAL_PUBLIC_ORIGIN =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nx-event-portal.vercel.app';
+import { resolveEventPortalBaseUrl } from '@nx-playground/constants';
+
+export const PORTAL_PUBLIC_ORIGIN = resolveEventPortalBaseUrl(
+  typeof process !== 'undefined' ? process.env : undefined
+);
 
 export const PORTAL_BRAND = {
   short: 'Metalcraft · Plinth',

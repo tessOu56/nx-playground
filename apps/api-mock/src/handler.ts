@@ -1,16 +1,14 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
+import { defaultEventStackCorsOrigins } from '@nx-playground/constants';
+
 import { getEventStackRepo } from './data/get-store.js';
 
-const DEFAULT_CORS_ORIGINS = [
-  'https://nx-event-portal.vercel.app',
-  'http://localhost:3000',
-  'http://localhost:3002',
-  'http://localhost:3004',
-];
-
 export function allowedCorsOrigins(): string[] {
-  return (process.env.CORS_ORIGIN || DEFAULT_CORS_ORIGINS.join(','))
+  return (
+    process.env.CORS_ORIGIN ||
+    defaultEventStackCorsOrigins(process.env).join(',')
+  )
     .split(',')
     .map(origin => origin.trim())
     .filter(Boolean);
@@ -22,7 +20,7 @@ export function corsHeaders(req: IncomingMessage): Record<string, string> {
   const allow =
     requestOrigin && allowed.includes(requestOrigin)
       ? requestOrigin
-      : allowed[0] ?? 'https://nx-event-portal.vercel.app';
+      : allowed[0] ?? defaultEventStackCorsOrigins(process.env)[0];
   return {
     'Access-Control-Allow-Origin': allow,
     'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
