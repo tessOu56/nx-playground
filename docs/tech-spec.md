@@ -232,14 +232,14 @@ pnpm exec nx run-many -t test,build \
   --skip-nx-cache
 ```
 
-### 5.3 實測測試計數（本 branch Cloud Agent，2025-12-18）
+### 5.3 實測測試計數（本 branch Cloud Agent，2026-12-18）
 
 | Project | 結果 |
 | --- | --- |
-| `api-client` | **10** tests passed |
-| `@nx-playground/api-fixtures` | **24** tests passed |
-| `@nx-playground/event-portal` | **216** tests passed |
-| `@nx-playground/api-server` | **43** tests passed |
+| `api-client` | 見 CI / 本機 `nx test` |
+| `@nx-playground/api-fixtures` | 見 CI |
+| `@nx-playground/event-portal` | 見 CI |
+| `@nx-playground/api-server` | **58** unit tests（含 health、pagination、structured filter、orders confirm） |
 
 完整表格與 build 成功紀錄：**[perf-caching-session.md](./case-studies/perf-caching-session.md)**。
 
@@ -274,7 +274,59 @@ pnpm audit --audit-level high
 
 ---
 
-## 6. 相關文件
+## 6. Nest API & Postgres（as-built）
+
+### 6.1 模組與資料層
+
+| 模組 | 路徑 | 持久化 |
+| --- | --- | --- |
+| Events | `apps/api-server/src/modules/events` | `events` + optional `forms` join |
+| Orders / Tickets | `modules/orders`, `modules/tickets` | `orders`, `tickets` |
+| Users (demo) | `modules/users` | `users` |
+| Identity / RBAC | `identity.module`, `guards/*` | Better Auth tables + `user_role` |
+| Health | `health/health.service.ts` | `$queryRaw SELECT 1` readiness |
+
+**Prisma SSOT：** `apps/api-server/prisma/schema.prisma`；歷史已收斂為 baseline migration `20261216150000_baseline`（`pg_trgm`、`vector`、generated `search_document` / `search_tsv`、GIN indexes）。Collector 專用 role `event_collector` 於 baseline GRANT。
+
+**近期索引：** `events_status_region_idx`（`status`, `region`）對應 `GET /api/events?status=&region=` 與 portal Postgres recall 的常見過濾組合。
+
+### 6.2 列表分頁與輸入邊界
+
+- 共用：`apps/api-server/src/common/http/pagination.ts` → `normalizePagination`。
+- 規則：`page ≥ 1`；`limit` 預設 **10**、上限 **100**（避免 `take` 過大拖垮連線池）。
+- 套用：`EventsService.findAll`、`OrdersService.findAll`、`UsersService.findAll`。
+- 寫入驗證：global `ValidationPipe`（`whitelist` + `forbidNonWhitelisted` + `transform`）於 `main.ts`。
+
+### 6.3 健康檢查
+
+| 路徑 | 用途 | HTTP |
+| --- | --- | --- |
+| `/health`、`/api/health` | Liveness（程序存活，不查 DB） | 200 |
+| `/health/ready`、`/api/health/ready` | Readiness（Postgres `SELECT 1`） | 200 / **503** `degraded` |
+
+實作：`HealthService` + root adapter 註冊（`main.ts`）與 `HealthController` 同型別 payload（`health.types.ts`）。
+
+### 6.4 寫路徑交易與批次
+
+- **確認訂單發票：** `OrdersService.confirm` 於單一 `$transaction` 內 `order.update` + `ticket.createMany`（取代逐張 `create`，避免 N+1）。
+- **取消訂單：** `ticket.updateMany` where `status = issued`（取代逐張 update）。
+- Idempotency / state machine 語意不變（`@nx-playground/api-fixtures/write-path`）。
+
+### 6.5 錯誤 envelope
+
+- Global `StructuredExceptionFilter` → `{ code, message, requestId, details? }`（與 `libs/api-client` `structuredErrorBody` 對齊）。
+- `X-Request-Id`：`RequestIdMiddleware` 於所有路由。
+
+### 6.6 後端 / DB 除錯 playbook
+
+1. **503 on `/health/ready`：** 檢查 `DATABASE_URL`（Neon pooled URL）、Cloud Run / 本機防火牆、`assertPostgresUrl` 是否拒絕非 `postgresql:` scheme。
+2. **Catalog 搜尋慢或全表掃：** 確認 migration 已套用 `events_search_tsv_idx`、`events_search_document_trgm_idx`；`EXPLAIN` portal 查詢見 `apps/event-portal/src/libs/exhibition-search/sql.ts`（參數化 Prisma tagged template）。
+3. **訂單 409：** 依 `code` 分支 — `ORDER_STATE_CONFLICT` / `ORDER_VERSION_CONFLICT` / `IDEMPOTENCY_KEY_REUSED`（§3.4）。
+4. **多 instance idempotency：** in-memory store 不跨 pod；需外接 Redis/DB 前勿假設強一致 replay。
+
+---
+
+## 7. 相關文件
 
 | 文件 | 用途 |
 | --- | --- |

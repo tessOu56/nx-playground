@@ -10,6 +10,7 @@ import {
   type CancelOrderCommand,
 } from '@nx-playground/api-fixtures/write-path';
 
+import { normalizePagination } from '../../common/http/pagination';
 import { PrismaService } from '../../common/prisma/prisma.service';
 
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -93,10 +94,11 @@ export class OrdersService {
   }
 
   async findAll(query: { userId?: string; page?: number; limit?: number }) {
-    const { userId, page = 1, limit = 10 } = query;
-    const pageNum = Number(page) || 1;
-    const limitNum = Number(limit) || 10;
-    const skip = (pageNum - 1) * limitNum;
+    const { userId, page, limit } = query;
+    const { page: pageNum, limit: limitNum, skip } = normalizePagination(
+      page,
+      limit
+    );
     const where = userId ? { userId } : {};
 
     const [rows, total] = await Promise.all([
@@ -146,17 +148,16 @@ export class OrdersService {
           data: JSON.stringify({ ...parsedData, version: nextVersion }),
         },
       });
-      for (const spec of specs) {
-        for (let i = 0; i < spec.quantity; i += 1) {
-          await tx.ticket.create({
-            data: {
-              orderId: existing.id,
-              eventId: existing.eventId,
-              type: spec.type,
-              status: 'issued',
-            },
-          });
-        }
+      const ticketRows = specs.flatMap(spec =>
+        Array.from({ length: spec.quantity }, () => ({
+          orderId: existing.id,
+          eventId: existing.eventId,
+          type: spec.type,
+          status: 'issued' as const,
+        }))
+      );
+      if (ticketRows.length > 0) {
+        await tx.ticket.createMany({ data: ticketRows });
       }
       return updated;
     });
@@ -219,15 +220,10 @@ export class OrdersService {
           data: JSON.stringify(result.order.data),
         },
       });
-      const tickets = await tx.ticket.findMany({ where: { orderId: id } });
-      for (const ticket of tickets) {
-        if (ticket.status === 'issued') {
-          await tx.ticket.update({
-            where: { id: ticket.id },
-            data: { status: 'cancelled' },
-          });
-        }
-      }
+      await tx.ticket.updateMany({
+        where: { orderId: id, status: 'issued' },
+        data: { status: 'cancelled' },
+      });
       return updated;
     });
 

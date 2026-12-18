@@ -10,6 +10,7 @@ import { AppModule } from './app.module';
 import { StructuredExceptionFilter } from './common/http/structured-exception.filter';
 import { loadRootEnv } from './common/prisma/load-root-env';
 import { assertPostgresUrl } from './common/prisma/postgres-url';
+import { HealthService } from './health/health.service';
 
 // Initialize logger for API Server
 logger.setContext({
@@ -68,8 +69,13 @@ async function bootstrap() {
     res.json(document);
   });
 
+  const health = app.get(HealthService);
   app.getHttpAdapter().get('/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'api-server', storage: 'postgres' });
+    res.json(health.liveness());
+  });
+  app.getHttpAdapter().get('/health/ready', async (_req, res) => {
+    const snapshot = await health.readiness();
+    res.status(health.isReady(snapshot) ? 200 : 503).json(snapshot);
   });
 
   app.getHttpAdapter().get('/', (_req, res) => {
