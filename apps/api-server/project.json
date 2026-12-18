@@ -77,6 +77,9 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
+      "dependsOn": [
+        "prisma-generate"
+      ],
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}"
       ],
