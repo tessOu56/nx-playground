@@ -1,0 +1,34 @@
+{
+  "label": "before",
+  "gitRef": "main",
+  "measuredAt": "2026-12-18T07:18:52Z",
+  "environment": {
+    "node": "24.x",
+    "app": "@nx-playground/event-portal",
+    "serverPort": 3099,
+    "env": {
+      "EVENT_STACK_LABELLED_DEMO_BFF": "1",
+      "BETTER_AUTH_SECRET": "ci-only-better-auth-secret"
+    }
+  },
+  "build": {
+    "command": "pnpm exec nx build @nx-playground/event-portal --skip-nx-cache",
+    "nextStaticBytes": 2713218
+  },
+  "apiHeaders": {
+    "GET /api/events?limit=5": {
+      "cache-control": "no-store"
+    },
+    "GET /api/health": {
+      "cache-control": null
+    }
+  },
+  "auth": {
+    "betterAuthSessionCookieCacheEnabled": false
+  },
+  "reactQuery": {
+    "clientPersistence": false,
+    "defaultStaleTimeMs": 300000,
+    "defaultGcTimeMs": 600000
+  }
+}

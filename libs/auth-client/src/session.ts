@@ -34,16 +34,40 @@ export function hasOrganizerAccess(user: AuthUser | null | undefined): boolean {
   return Boolean(user?.roles.some(role => ELEVATED.has(role)));
 }
 
+const SESSION_CLIENT_CACHE_TTL_MS = 30_000;
+
+let sessionClientCache:
+  | { authUrl: string; user: AuthUser | null; fetchedAt: number }
+  | undefined;
+
+export function clearBetterAuthSessionClientCache(): void {
+  sessionClientCache = undefined;
+}
+
 export async function fetchBetterAuthSession(
   authUrl: string
 ): Promise<AuthUser | null> {
   const base = authUrl.replace(/\/$/, '');
+  const now = Date.now();
+  if (
+    sessionClientCache &&
+    sessionClientCache.authUrl === base &&
+    now - sessionClientCache.fetchedAt < SESSION_CLIENT_CACHE_TTL_MS
+  ) {
+    return sessionClientCache.user;
+  }
+
   const response = await fetch(`${base}/api/auth/get-session`, {
     credentials: 'include',
   });
-  if (response.status === 401) return null;
+  if (response.status === 401) {
+    sessionClientCache = { authUrl: base, user: null, fetchedAt: now };
+    return null;
+  }
   if (!response.ok) return null;
-  return mapBetterAuthSession(await response.json());
+  const user = mapBetterAuthSession(await response.json());
+  sessionClientCache = { authUrl: base, user, fetchedAt: now };
+  return user;
 }
 
 export async function signOutBetterAuth(authUrl: string): Promise<void> {
@@ -52,4 +76,5 @@ export async function signOutBetterAuth(authUrl: string): Promise<void> {
     method: 'POST',
     credentials: 'include',
   });
+  clearBetterAuthSessionClientCache();
 }

@@ -1,5 +1,10 @@
-import { NextResponse } from 'next/server';
 import { loadFixtureEvents } from '@nx-playground/api-fixtures';
+import { NextResponse } from 'next/server';
+
+import {
+  CACHE_POLICY,
+  cacheControlHeader,
+} from '@/libs/http/cache-control';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +23,11 @@ export async function GET() {
       catalogEvents,
       fundsPath: false,
     },
-    { status: 200 }
+    {
+      status: 200,
+      headers: {
+        'Cache-Control': cacheControlHeader(CACHE_POLICY.PUBLIC_HEALTH),
+      },
+    }
   );
 }

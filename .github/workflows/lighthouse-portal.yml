@@ -1,0 +1,71 @@
+name: Portal Lighthouse
+
+on:
+  pull_request:
+    paths:
+      - 'apps/event-portal/**'
+      - 'libs/api-client/**'
+      - 'libs/auth-client/**'
+      - 'docs/case-studies/**'
+      - 'apps/event-portal/lighthouserc.cjs'
+      - '.github/workflows/lighthouse-portal.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: lighthouse-portal-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          version: 11.28.8
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm exec prisma generate --schema=apps/api-server/prisma/schema.prisma
+
+      - name: Build event-portal
+        run: pnpm exec nx build @nx-playground/event-portal --skip-nx-cache
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+          BETTER_AUTH_URL: http://127.0.0.1:3100
+          BETTER_AUTH_SECRET: ci-only-better-auth-secret
+          EVENT_STACK_LABELLED_DEMO_BFF: '1'
+
+      - name: Run Lighthouse CI
+        run: |
+          set -euo pipefail
+          PORT=3100
+          pnpm exec next start --port "$PORT" &
+          SERVER_PID=$!
+          cleanup() { kill "$SERVER_PID" 2>/dev/null || true; }
+          trap cleanup EXIT
+          for i in $(seq 1 60); do
+            if curl -sf "http://127.0.0.1:${PORT}/api/health" >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -sf "http://127.0.0.1:${PORT}/api/health" >/dev/null
+          cd apps/event-portal
+          pnpm exec lhci autorun \
+            --config=./lighthouserc.cjs \
+            --collect.url="http://127.0.0.1:${PORT}/zh-TW/events"
+        env:
+          CI: true
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+          BETTER_AUTH_URL: http://127.0.0.1:3100
+          BETTER_AUTH_SECRET: ci-only-better-auth-secret
+          EVENT_STACK_LABELLED_DEMO_BFF: '1'

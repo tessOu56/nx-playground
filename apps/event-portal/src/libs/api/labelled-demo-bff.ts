@@ -1,5 +1,11 @@
 import { EventStackStore } from '@nx-playground/api-fixtures';
 
+import {
+  CACHE_POLICY,
+  type CachePolicy,
+  jsonResponseHeaders,
+} from '../http/cache-control';
+
 let store: EventStackStore | undefined;
 
 export function getLabelledDemoStore(): EventStackStore {
@@ -12,13 +18,14 @@ export function resetLabelledDemoStore(): EventStackStore {
   return store;
 }
 
-function json(status: number, body: unknown): Response {
+function json(
+  status: number,
+  body: unknown,
+  cacheControl: CachePolicy = CACHE_POLICY.NO_STORE
+): Response {
   return new Response(body === undefined ? null : JSON.stringify(body), {
     status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-    },
+    headers: jsonResponseHeaders(cacheControl),
   });
 }
 
@@ -101,14 +108,15 @@ export async function handleLabelledDemoRequest(
           limit: url.searchParams.get('limit')
             ? Number(url.searchParams.get('limit'))
             : 50,
-        })
+        }),
+        CACHE_POLICY.PUBLIC_CATALOG
       );
     case 'getEvent': {
       const event = demoStore.getEvent(route.params.id);
       if (!event) {
         return json(404, { message: `Event ${route.params.id} not found` });
       }
-      return json(200, event);
+      return json(200, event, CACHE_POLICY.PUBLIC_CATALOG);
     }
     case 'listOrders':
       return json(
