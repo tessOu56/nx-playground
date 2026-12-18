@@ -128,6 +128,49 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
 
 **邊界：** in-memory store 預設最多 **256** 筆、TTL **24 h**；多 replica 間不重複（production 若要強一致需外接 Redis/DB — **尚未實作**）。
 
+### 3.4 訂單取消狀態機 — `POST /api/orders/{id}/cancel`
+
+**契約（BFF + Nest，與 `POST /api/orders` 相同 header / error envelope）：**
+
+| 規則 | 行為 |
+| --- | --- |
+| Headers | 必須 `Idempotency-Key`；建議 `X-Request-Id`（response 必定回顯） |
+| Body（Zod） | `reason?`（1–500 字）、`expectedVersion?`（整數 ≥ 1，optimistic concurrency） |
+| 允許轉換 | `pending` / `confirmed` → `cancelled` |
+| 終態 | `cancelled`（非 replay 路徑）、`refunded`、`checked_in` → **409** `ORDER_STATE_CONFLICT`，`details.currentStatus` + `details.allowedTransitions` |
+| Version | `order.data.version` 缺省為 **1**；`confirm` / `cancel` 成功後遞增；`expectedVersion` 不符 → **409** `ORDER_VERSION_CONFLICT` |
+| Idempotency | fingerprint = `sha256({ orderId, body })`；同 key + 同 payload → **200** replay + `X-Idempotent-Replayed: true`；同 key + 不同 payload → **409** `IDEMPOTENCY_KEY_REUSED` |
+| 副作用 | 已 `issued` 票券標為 `cancelled`；`data.cancelledAt`、`data.cancellationReason?`、`data.audit[]` 追加 `order.cancelled` 事件 |
+
+**狀態轉換（cancel 視角）：**
+
+```text
+pending ──cancel──► cancelled
+confirmed ──cancel──► cancelled
+
+cancelled ──(retry, new key)──► 409 ORDER_STATE_CONFLICT
+refunded / checked_in ──cancel──► 409 ORDER_STATE_CONFLICT
+```
+
+**實作位置：**
+
+| 層 | 模組 |
+| --- | --- |
+| State machine + apply | `libs/api-fixtures/src/write-path/order-state-machine.ts`、`cancel-order.ts`、`order-version.ts` |
+| Schema + idempotency | `cancel-order.schema.ts`、`order-cancel-idempotency.ts` |
+| In-memory store | `EventStackStore.cancelOrder` |
+| Nest | `OrdersController.cancel`、`OrdersService.cancel` |
+| Portal BFF | `labelled-demo-bff.ts` → `handleCancelOrder` |
+| Client | `cancelOrder()` in `operations.ts`、`useCancelOrder` + `OrderCancelAction` |
+
+**除錯 checklist（cancel）：**
+
+1. UI：`data-testid=order-cancel-error-request-id` 或 toast 內 `requestId`。
+2. 比對 `X-Request-Id` / response `requestId` 與 BFF log。
+3. **409 `ORDER_STATE_CONFLICT`**：讀 `details.currentStatus`；若已是 `cancelled`，檢查是否重試未帶相同 `Idempotency-Key`。
+4. **409 `ORDER_VERSION_CONFLICT`**：比對 UI `concurrencyVersion`（來自 `order.data.version`）與 API `details.currentVersion`；先 `GET /orders/{id}` 再送 cancel。
+5. **409 `IDEMPOTENCY_KEY_REUSED`**：同 key 曾用於不同 `reason` / `expectedVersion`；换新 key 或還原 payload。
+
 ---
 
 ## 4. Root-Cause Debugging & Observability

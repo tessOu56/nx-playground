@@ -7,7 +7,11 @@ import {
   stubLineAttendeeUser,
 } from './attendee-user-id';
 import { DEMO_USER_ID } from './types';
+import { applyOrderCancellation } from './write-path/cancel-order';
+import type { CancelOrderCommand } from './write-path/cancel-order';
+
 import { ticketIsValidForCheckIn, ticketSpecsFromOrderData } from './ticket';
+import { readOrderVersion } from './write-path/order-version';
 
 import type {
   CreateEventInput,
@@ -226,7 +230,7 @@ export class EventStackStore {
       eventId: input.eventId,
       userId,
       status: input.status ?? 'pending',
-      data: input.data ?? {},
+      data: { ...(input.data ?? {}), version: 1 },
       createdAt: stamped,
       updatedAt: stamped,
     };
@@ -248,9 +252,11 @@ export class EventStackStore {
     if (!existing) return undefined;
     if (existing.status === 'confirmed') return existing;
     const stamped = nowIso();
+    const nextVersion = readOrderVersion(existing.data ?? {}) + 1;
     const updated = {
       ...existing,
       status: 'confirmed',
+      data: { ...existing.data, version: nextVersion },
       updatedAt: stamped,
     };
     this.orders.set(id, updated);
@@ -269,6 +275,62 @@ export class EventStackStore {
       }
     }
     return updated;
+  }
+
+  cancelOrder(
+    id: string,
+    command: CancelOrderCommand
+  ):
+    | OrderRecord
+    | { error: 'not_found' }
+    | {
+        error: 'state_conflict';
+        currentStatus: string;
+        allowedTransitions: string[];
+      }
+    | {
+        error: 'version_conflict';
+        currentVersion: number;
+        expectedVersion: number;
+      } {
+    const existing = this.orders.get(id);
+    if (!existing) {
+      return { error: 'not_found' };
+    }
+    const stamped = nowIso();
+    const result = applyOrderCancellation(existing, command, stamped);
+    if (result.kind === 'state_conflict') {
+      return {
+        error: 'state_conflict',
+        currentStatus: result.currentStatus,
+        allowedTransitions: result.allowedTransitions,
+      };
+    }
+    if (result.kind === 'version_conflict') {
+      return {
+        error: 'version_conflict',
+        currentVersion: result.currentVersion,
+        expectedVersion: result.expectedVersion,
+      };
+    }
+    if (result.kind !== 'success') {
+      return {
+        error: 'state_conflict',
+        currentStatus: existing.status,
+        allowedTransitions: [],
+      };
+    }
+    this.orders.set(id, result.order);
+    for (const ticket of this.listTicketsByOrder(id)) {
+      if (ticket.status === 'issued') {
+        this.tickets.set(ticket.id, {
+          ...ticket,
+          status: 'cancelled',
+          updatedAt: stamped,
+        });
+      }
+    }
+    return result.order;
   }
 
   listTicketsByOrder(orderId: string): TicketRecord[] {

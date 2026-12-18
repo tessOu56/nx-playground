@@ -15,6 +15,8 @@ export interface Order {
   paymentMethod: PaymentMethod; // 用戶選擇的付款方式
   createdAt: string;
   updatedAt: string;
+  /** Optimistic concurrency version from EventStack `order.data.version`. */
+  concurrencyVersion?: number;
   confirmedBy?: string;
   confirmedAt?: string;
 }

@@ -8,9 +8,13 @@ import {
   structuredErrorBody,
 } from '@nx-playground/api-client/event-stack';
 import {
+  cancelOrderWriteBodySchema,
   createOrderWriteBodySchema,
+  getOrderCancelIdempotencyStore,
   IdempotencyStore,
+  cancelIdempotencyFingerprint,
   payloadFingerprint,
+  resetOrderCancelIdempotencyStoreForTests,
 } from '../../../../../libs/api-fixtures/src/write-path/index';
 
 import {
@@ -30,6 +34,7 @@ export function getLabelledDemoStore(): EventStackStore {
 export function resetLabelledDemoStore(): EventStackStore {
   store = new EventStackStore();
   orderIdempotency.clear();
+  resetOrderCancelIdempotencyStoreForTests();
   return store;
 }
 
@@ -80,6 +85,7 @@ function match(
   pathname: string
 ): { name: string; params: Record<string, string> } | null {
   const eventsId = pathname.match(/^\/api\/events\/([^/]+)$/);
+  const ordersCancel = pathname.match(/^\/api\/orders\/([^/]+)\/cancel$/);
   const ordersConfirm = pathname.match(/^\/api\/orders\/([^/]+)\/confirm$/);
   const ordersTickets = pathname.match(/^\/api\/orders\/([^/]+)\/tickets$/);
   const ticketsCheckIn = pathname.match(/^\/api\/tickets\/([^/]+)\/check-in$/);
@@ -98,6 +104,9 @@ function match(
   }
   if (method === 'POST' && pathname === '/api/orders') {
     return { name: 'createOrder', params: {} };
+  }
+  if (ordersCancel && method === 'POST') {
+    return { name: 'cancelOrder', params: { id: ordersCancel[1] } };
   }
   if (ordersConfirm && method === 'POST') {
     return { name: 'confirmOrder', params: { id: ordersConfirm[1] } };
@@ -118,6 +127,121 @@ function match(
     return { name: 'getOrder', params: { id: ordersId[1] } };
   }
   return null;
+}
+
+async function handleCancelOrder(
+  request: Request,
+  orderId: string,
+  requestId: string
+): Promise<Response> {
+  const idempotencyKey = request.headers.get(IDEMPOTENCY_KEY_HEADER)?.trim();
+  if (!idempotencyKey) {
+    return errorResponse(
+      400,
+      'IDEMPOTENCY_KEY_REQUIRED',
+      'Idempotency-Key header is required for order cancellation',
+      requestId
+    );
+  }
+
+  const rawText = await request.text();
+  let parsedJson: unknown;
+  try {
+    parsedJson = rawText.trim() ? JSON.parse(rawText) : {};
+  } catch {
+    return errorResponse(
+      400,
+      'INVALID_JSON',
+      'Request body must be JSON',
+      requestId
+    );
+  }
+
+  const validation = cancelOrderWriteBodySchema.safeParse(parsedJson);
+  if (!validation.success) {
+    return errorResponse(
+      400,
+      'VALIDATION_ERROR',
+      'Invalid cancel payload',
+      requestId,
+      validation.error.flatten()
+    );
+  }
+
+  const body = validation.data;
+  const cancelIdempotency = getOrderCancelIdempotencyStore();
+  const fingerprint = cancelIdempotencyFingerprint(orderId, body);
+  const cached = cancelIdempotency.lookup(idempotencyKey, fingerprint);
+  if (cached.kind === 'conflict') {
+    return errorResponse(
+      409,
+      'IDEMPOTENCY_KEY_REUSED',
+      'Idempotency-Key was already used with a different cancel payload',
+      requestId
+    );
+  }
+  if (cached.kind === 'replay') {
+    return jsonResponse({
+      status: cached.entry.status,
+      body: cached.entry.body,
+      requestId,
+      extraHeaders: {
+        [IDEMPOTENT_REPLAYED_HEADER]: 'true',
+        'content-type': cached.entry.contentType,
+      },
+    });
+  }
+
+  const demoStore = getLabelledDemoStore();
+  const result = demoStore.cancelOrder(orderId, {
+    ...body,
+    requestId,
+  });
+  if ('error' in result) {
+    if (result.error === 'not_found') {
+      return errorResponse(
+        404,
+        'ORDER_NOT_FOUND',
+        `Order ${orderId} not found`,
+        requestId
+      );
+    }
+    if (result.error === 'state_conflict') {
+      return errorResponse(
+        409,
+        'ORDER_STATE_CONFLICT',
+        `Order ${orderId} cannot be cancelled from status ${result.currentStatus}`,
+        requestId,
+        {
+          currentStatus: result.currentStatus,
+          allowedTransitions: result.allowedTransitions,
+        }
+      );
+    }
+    return errorResponse(
+      409,
+      'ORDER_VERSION_CONFLICT',
+      `Order ${orderId} version mismatch`,
+      requestId,
+      {
+        currentVersion: result.currentVersion,
+        expectedVersion: result.expectedVersion,
+      }
+    );
+  }
+
+  const successBody = JSON.stringify(result);
+  cancelIdempotency.remember(idempotencyKey, fingerprint, {
+    status: 200,
+    body: successBody,
+    contentType: 'application/json; charset=utf-8',
+  });
+
+  return jsonResponse({
+    status: 200,
+    body: successBody,
+    requestId,
+  });
 }
 
 async function handleCreateOrder(
@@ -292,6 +416,8 @@ export async function handleLabelledDemoRequest(
       });
     case 'createOrder':
       return handleCreateOrder(request, requestId);
+    case 'cancelOrder':
+      return handleCancelOrder(request, route.params.id, requestId);
     case 'getOrder': {
       const order = demoStore.getOrder(route.params.id);
       if (!order) {

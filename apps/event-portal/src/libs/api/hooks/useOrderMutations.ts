@@ -2,12 +2,20 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  cancelOrder as cancelOrderApi,
   confirmOrder as confirmOrderApi,
   createOrder,
   listOrderTickets,
+  EventStackHttpError,
 } from '@nx-playground/api-client/event-stack';
 
+import { toPortalOrder } from '../map-event-stack-order';
 import { toPortalTicket } from '../map-event-stack-ticket';
+import {
+  optimisticCancelledOrder,
+  patchOrdersListAfterCancel,
+} from '../cancel-order-optimistic';
+import { createSubmissionIdempotencyKey } from '../idempotency-key';
 
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
 
@@ -264,6 +272,110 @@ export function useUpdateOrderStatus() {
       });
     },
   });
+}
+
+export type CancelOrderVariables = {
+  orderId: string;
+  reason?: string;
+  expectedVersion?: number;
+  idempotencyKey: string;
+  requestId?: string;
+};
+
+export type CancelOrderMutationError = {
+  message: string;
+  requestId: string | null;
+  code: string | null;
+};
+
+// 取消訂單（寫路徑：idempotency + optimistic rollback）
+export function useCancelOrder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (variables: CancelOrderVariables) => {
+      const apiOrder = await cancelOrderApi(
+        variables.orderId,
+        {
+          reason: variables.reason,
+          expectedVersion: variables.expectedVersion,
+        },
+        {
+          idempotencyKey: variables.idempotencyKey,
+          requestId: variables.requestId,
+        }
+      );
+      return toPortalOrder(apiOrder);
+    },
+    onMutate: async variables => {
+      const detailKey = ['event-stack', 'order', variables.orderId] as const;
+      await queryClient.cancelQueries({ queryKey: detailKey });
+      const previousDetail = queryClient.getQueryData<Order>(detailKey);
+      const optimisticUpdated = previousDetail
+        ? optimisticCancelledOrder(previousDetail)
+        : undefined;
+      if (optimisticUpdated) {
+        queryClient.setQueryData(detailKey, optimisticUpdated);
+      }
+
+      const listPatch = (items: Order[] | undefined) =>
+        patchOrdersListAfterCancel(items, variables.orderId);
+
+      const previousLists: Array<{
+        key: readonly unknown[];
+        data: unknown;
+      }> = [];
+      for (const key of [
+        ['event-stack', 'ordersList', 'user'] as const,
+        ['orders', 'user'] as const,
+        ['orders'] as const,
+      ]) {
+        const queries = queryClient.getQueriesData<Order[]>({ queryKey: key });
+        for (const [queryKey, data] of queries) {
+          previousLists.push({ key: queryKey, data });
+          if (Array.isArray(data)) {
+            queryClient.setQueryData(queryKey, listPatch(data));
+          }
+        }
+      }
+
+      return { previousDetail, previousLists };
+    },
+    onError: (_error, variables, context) => {
+      const detailKey = ['event-stack', 'order', variables.orderId] as const;
+      if (context?.previousDetail !== undefined) {
+        queryClient.setQueryData(detailKey, context.previousDetail);
+      }
+      for (const entry of context?.previousLists ?? []) {
+        queryClient.setQueryData(entry.key, entry.data);
+      }
+    },
+    onSuccess: (order, variables) => {
+      queryClient.setQueryData(['event-stack', 'order', variables.orderId], order);
+      queryClient.invalidateQueries({
+        queryKey: ['event-stack', 'ordersList', 'user'],
+      });
+    },
+  });
+}
+
+export function cancelOrderMutationError(error: unknown): CancelOrderMutationError {
+  if (error instanceof EventStackHttpError) {
+    return {
+      message: error.message,
+      requestId: error.requestId,
+      code: error.code,
+    };
+  }
+  return {
+    message: error instanceof Error ? error.message : '取消訂單失敗',
+    requestId: null,
+    code: null,
+  };
+}
+
+export function createCancelOrderIdempotencyKey(orderId: string): string {
+  return createSubmissionIdempotencyKey(`cancel:${orderId}`);
 }
 
 // 確認訂單 (mutation)

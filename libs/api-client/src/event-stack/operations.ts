@@ -88,6 +88,23 @@ export function confirmOrder(id: string): Promise<EventStackOrder> {
   return eventStackRequest(`/orders/${id}/confirm`, { method: 'POST' });
 }
 
+export type CancelOrderBody = {
+  reason?: string;
+  expectedVersion?: number;
+};
+
+export function cancelOrder(
+  id: string,
+  body: CancelOrderBody = {},
+  options?: EventStackRequestOptions
+): Promise<EventStackOrder> {
+  return eventStackRequest(`/orders/${id}/cancel`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+    ...options,
+  });
+}
+
 export function listOrderTickets(orderId: string): Promise<TicketListResponse> {
   return eventStackRequest(`/orders/${orderId}/tickets`);
 }

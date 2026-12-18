@@ -19,21 +19,28 @@ export class StructuredExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException) {
       const status = exception.getStatus();
       const payload = exception.getResponse();
+      const record =
+        typeof payload === 'object' && payload !== null
+          ? (payload as Record<string, unknown>)
+          : undefined;
       const message =
         typeof payload === 'string'
           ? payload
-          : typeof payload === 'object' &&
-              payload !== null &&
-              'message' in payload
-            ? String((payload as { message: unknown }).message)
+          : record && 'message' in record
+            ? String(record.message)
             : exception.message;
-      const details =
-        typeof payload === 'object' && payload !== null && 'message' in payload
-          ? payload
-          : undefined;
+      const code =
+        record && typeof record.code === 'string'
+          ? record.code
+          : this.codeForStatus(status);
+      let details: unknown;
+      if (record && 'message' in record) {
+        const { code: _code, message: _message, ...rest } = record;
+        details = Object.keys(rest).length > 0 ? rest : record;
+      }
 
       response.status(status).json(
-        structuredErrorBody(this.codeForStatus(status), message, requestId, details)
+        structuredErrorBody(code, message, requestId, details)
       );
       return;
     }
