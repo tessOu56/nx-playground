@@ -60,7 +60,7 @@ jobs:
           done
           curl -sf "http://127.0.0.1:${PORT}/api/health" >/dev/null
           cd apps/event-portal
-          pnpm exec lhci autorun \
+          pnpm dlx @lhci/cli@0.14.0 autorun \
             --config=./lighthouserc.cjs \
             --collect.url="http://127.0.0.1:${PORT}/zh-TW/events"
         env:

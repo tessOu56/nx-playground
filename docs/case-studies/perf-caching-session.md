@@ -109,7 +109,7 @@ pnpm exec nx build @nx-playground/event-portal --skip-nx-cache
 cd apps/event-portal && EVENT_STACK_LABELLED_DEMO_BFF=1 BETTER_AUTH_SECRET=ci-only-better-auth-secret pnpm exec next start --port 3099
 # 終端 B
 node scripts/perf/measure-portal.mjs --label after --skip-build --port 3099
-cd apps/event-portal && pnpm exec lhci autorun --config=./lighthouserc.cjs --collect.url="http://127.0.0.1:3099/zh-TW/events"
+cd apps/event-portal && pnpm dlx @lhci/cli@0.14.0 autorun --config=./lighthouserc.cjs --collect.url="http://127.0.0.1:3099/zh-TW/events"
 pnpm exec nx test @nx-playground/event-portal
 pnpm exec nx test auth-client api-client
 ```
