@@ -31,6 +31,12 @@ export function toPortalOrder(api: EventStackOrder): Order {
     Number(api.data.totalTickets ?? api.data.quantity ?? 1) || 1;
   const totalAmount = Number(api.data.totalAmount ?? 0) || 0;
   const currency = parseIsoCurrency(api.data.currency);
+  const versionRaw = api.data.version;
+  const concurrencyVersion =
+    typeof versionRaw === 'number' && Number.isInteger(versionRaw) && versionRaw >= 1
+      ? versionRaw
+      : 1;
+
   return {
     id: api.id,
     eventId: api.eventId,
@@ -42,6 +48,7 @@ export function toPortalOrder(api: EventStackOrder): Order {
     paymentMethod: paymentMethodFromData(api.data),
     createdAt: api.createdAt,
     updatedAt: api.updatedAt,
+    concurrencyVersion,
   };
 }
 

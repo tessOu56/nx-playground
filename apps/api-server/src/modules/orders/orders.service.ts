@@ -1,8 +1,14 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  applyOrderCancellation,
+  readOrderVersion,
+  type CancelOrderCommand,
+} from '@nx-playground/api-fixtures/write-path';
 
 import { PrismaService } from '../../common/prisma/prisma.service';
 
@@ -69,12 +75,13 @@ export class OrdersService {
       throw new BadRequestException(`User ${userId} not found`);
     }
 
+    const orderData = { ...(dto.data ?? {}), version: 1 };
     const row = await this.prisma.order.create({
       data: {
         eventId: dto.eventId,
         userId,
         status: dto.status ?? 'pending',
-        data: JSON.stringify(dto.data ?? {}),
+        data: JSON.stringify(orderData),
       },
     });
 
@@ -129,10 +136,15 @@ export class OrdersService {
     }
 
     const specs = ticketSpecsFromOrderData(parseOrderData(existing.data));
+    const parsedData = parseOrderData(existing.data);
+    const nextVersion = readOrderVersion(parsedData) + 1;
     const row = await this.prisma.$transaction(async tx => {
       const updated = await tx.order.update({
         where: { id },
-        data: { status: 'confirmed' },
+        data: {
+          status: 'confirmed',
+          data: JSON.stringify({ ...parsedData, version: nextVersion }),
+        },
       });
       for (const spec of specs) {
         for (let i = 0; i < spec.quantity; i += 1) {
@@ -148,6 +160,77 @@ export class OrdersService {
       }
       return updated;
     });
+    return toOrderEntity(row);
+  }
+
+  async cancel(
+    id: string,
+    command: CancelOrderCommand,
+    requestId?: string
+  ): Promise<Order> {
+    const existing = await this.prisma.order.findUnique({ where: { id } });
+    if (!existing) {
+      throw new NotFoundException({
+        code: 'ORDER_NOT_FOUND',
+        message: `Order ${id} not found`,
+      });
+    }
+
+    const entity = toOrderEntity(existing);
+    const cancelledAt = new Date().toISOString();
+    const result = applyOrderCancellation(
+      {
+        ...entity,
+        updatedAt: entity.updatedAt,
+      },
+      { ...command, requestId },
+      cancelledAt
+    );
+
+    if (result.kind === 'state_conflict') {
+      throw new ConflictException({
+        code: 'ORDER_STATE_CONFLICT',
+        message: `Order ${id} cannot be cancelled from status ${result.currentStatus}`,
+        currentStatus: result.currentStatus,
+        allowedTransitions: result.allowedTransitions,
+      });
+    }
+    if (result.kind === 'version_conflict') {
+      throw new ConflictException({
+        code: 'ORDER_VERSION_CONFLICT',
+        message: `Order ${id} version mismatch`,
+        currentVersion: result.currentVersion,
+        expectedVersion: result.expectedVersion,
+      });
+    }
+
+    if (result.kind !== 'success') {
+      throw new ConflictException({
+        code: 'ORDER_STATE_CONFLICT',
+        message: `Order ${id} cannot be cancelled`,
+      });
+    }
+
+    const row = await this.prisma.$transaction(async tx => {
+      const updated = await tx.order.update({
+        where: { id },
+        data: {
+          status: 'cancelled',
+          data: JSON.stringify(result.order.data),
+        },
+      });
+      const tickets = await tx.ticket.findMany({ where: { orderId: id } });
+      for (const ticket of tickets) {
+        if (ticket.status === 'issued') {
+          await tx.ticket.update({
+            where: { id: ticket.id },
+            data: { status: 'cancelled' },
+          });
+        }
+      }
+      return updated;
+    });
+
     return toOrderEntity(row);
   }
 }

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
-import { OrderInfoHeader } from '../order';
+import { OrderCancelAction, OrderInfoHeader } from '../order';
 
 import { useOrder, useOrderItems, useOrderTickets, useBillByOrder } from '@/libs';
 import { withLocale } from '@/libs/i18n/localeRoutes';
@@ -69,6 +69,8 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
         orderItems={orderItems ?? []}
         bill={bill}
       />
+
+      <OrderCancelAction order={order} />
 
       <section className='rounded-xl border border-border bg-card p-5 shadow-sm'>
         <h2 className='text-base font-semibold text-foreground'>電子票券</h2>

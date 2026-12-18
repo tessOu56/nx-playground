@@ -19,8 +19,11 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import {
+  beginIdempotentOrderCancel,
   beginIdempotentOrderCreate,
+  finishIdempotentOrderCancel,
   finishIdempotentOrderCreate,
+  markIdempotentCancelReplay,
   markIdempotentReplay,
 } from '@nx-playground/api-fixtures/write-path';
 import type { Request, Response } from 'express';
@@ -29,6 +32,7 @@ import { AdminBearerGuard } from '../../guards/admin-bearer.guard';
 import { TicketListResponse } from '../tickets/dto/ticket-list-response.dto';
 import { TicketsService } from '../tickets/tickets.service';
 
+import { CancelOrderDto } from './dto/cancel-order.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrderListResponse } from './dto/order-list-response.dto';
 import { Order } from './entities/order.entity';
@@ -103,6 +107,47 @@ export class OrdersController {
   @ApiResponse({ status: 404, description: 'Order not found' })
   async findOne(@Param('id') id: string) {
     return this.ordersService.findOne(id);
+  }
+
+  @Post(':id/cancel')
+  @ApiOperation({ summary: 'Cancel an order' })
+  @ApiParam({ name: 'id', type: String })
+  @ApiResponse({ status: 200, type: Order })
+  @ApiResponse({ status: 404, description: 'Order not found' })
+  @ApiResponse({ status: 409, description: 'State or idempotency conflict' })
+  async cancel(
+    @Param('id') id: string,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+    @Body() dto: CancelOrderDto
+  ) {
+    const gate = beginIdempotentOrderCancel<Order>(request, id);
+    if (gate.kind === 'missing_key') {
+      throw new BadRequestException({
+        code: 'IDEMPOTENCY_KEY_REQUIRED',
+        message: 'Idempotency-Key header is required for order cancellation',
+      });
+    }
+    if (gate.kind === 'conflict') {
+      throw new ConflictException({
+        code: 'IDEMPOTENCY_KEY_REUSED',
+        message:
+          'Idempotency-Key was already used with a different cancel payload',
+      });
+    }
+    if (gate.kind === 'replay') {
+      markIdempotentCancelReplay(response);
+      response.status(gate.status);
+      return gate.body;
+    }
+
+    const requestId =
+      (request as Request & { requestId?: string }).requestId ??
+      request.header('X-Request-Id') ??
+      undefined;
+    const cancelled = await this.ordersService.cancel(id, dto, requestId);
+    finishIdempotentOrderCancel(request, id, response, 200, cancelled);
+    return cancelled;
   }
 
   @Post(':id/confirm')
