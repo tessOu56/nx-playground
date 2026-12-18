@@ -136,5 +136,29 @@ describe('catalog-filters', () => {
       }),
       []
     );
+    assert.equal(
+      matchesVisitDateFilter(nact, '2026-12-29', 'open_that_day'),
+      false
+    );
+  });
+
+  it('drops summary-only listings for open_that_day when hours are unknown', () => {
+    const external = listing({
+      id: 'event_ext_tfam_demo',
+      title: 'External',
+      region: 'TAIPEI',
+      date: '2026-10-01',
+      endsAt: '2027-03-01T10:00:00.000Z',
+      summaryOnly: true,
+      sessions: [],
+    });
+    assert.equal(
+      matchesVisitDateFilter(external, '2026-12-29', 'open_that_day'),
+      false
+    );
+    assert.equal(
+      matchesVisitDateFilter(external, '2026-12-29', 'within_run'),
+      true
+    );
   });
 });

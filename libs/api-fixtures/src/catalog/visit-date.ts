@@ -26,17 +26,52 @@ export function isIsoDateInClosureSchedule(
   );
 }
 
+/** Signals whether daily open/closed hours are known enough for `open_that_day`. */
+export type VisitScheduleSignals = {
+  closures?: EventClosureSchedule;
+  /** Scrape-only listing — run dates only, no weekly hours */
+  summaryOnly?: boolean;
+  /** Ticketed sessions imply scheduled opening */
+  hasSessions?: boolean;
+};
+
+export function isVisitScheduleKnown(signals: VisitScheduleSignals): boolean {
+  if (signals.hasSessions) return true;
+  if (signals.closures?.periods.length) return true;
+  if (signals.summaryOnly) return false;
+  return true;
+}
+
 export function matchesCatalogVisitDate(input: {
   visitDate: string;
   mode: CatalogVisitDateMode;
   runStartDate: string;
   runEndDate: string;
   closures?: EventClosureSchedule;
+  summaryOnly?: boolean;
+  hasSessions?: boolean;
 }): boolean {
-  const { visitDate, mode, runStartDate, runEndDate, closures } = input;
+  const {
+    visitDate,
+    mode,
+    runStartDate,
+    runEndDate,
+    closures,
+    summaryOnly,
+    hasSessions,
+  } = input;
   if (!isIsoDate(visitDate)) return true;
   if (!isIsoDate(runStartDate) || !isIsoDate(runEndDate)) return false;
   if (visitDate < runStartDate || visitDate > runEndDate) return false;
   if (mode === 'within_run') return true;
+  if (
+    !isVisitScheduleKnown({
+      closures,
+      summaryOnly,
+      hasSessions,
+    })
+  ) {
+    return false;
+  }
   return !isIsoDateInClosureSchedule(closures, visitDate);
 }

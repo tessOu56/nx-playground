@@ -66,11 +66,26 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
 | 資料 | `listEvents` / exhibition fallback | `libs/api-client/src/event-stack/operations.ts` | Vercel 無 Nest URL 時走 labelled-demo BFF（見 `shouldUseLabelledDemoBff`） |
 | Cache | React Query `staleTime` 5 min | `useEvents.ts`、`QueryProvider.tsx` | 減少重複 GET；mutation 不受影響 |
 
+**參觀日 filter（`visitDate` + `visitMode`）**
+
+- Query 解析：`apps/event-portal/src/libs/api/catalog-query.ts`（無效 `visitMode` 時預設 `within_run`）。
+- 判定 SSOT：`libs/api-fixtures/src/catalog/visit-date.ts` → `matchesCatalogVisitDate`，並在 `rankDocuments` / `searchExhibitions`（含 Postgres recall 後）套用。
+- `visitMode=open_that_day`（venue 當地曆日）必須 **全部** 成立才列入：
+  1. `visitDate` 落在展期 `runStartDate…runEndDate`（IANA timezone 換算）。
+  2. 不在 `closures.periods` 休館區間內。
+  3. 非「未知開館日」：`summaryOnly` 且無 `sessions`、無 `closures` 之外部 scrape **不** 列入；有場次或結構化休館曆則可評估。
+  4. SSR（`events/page.tsx` → `loadPortalCatalog`）與 client `/api/exhibitions/search` 共用同一 predicate，避免 reload 後回到未過濾的 39 筆。
+- `within_run` 僅檢查展期；`all` / 未帶參數不套用參觀日。
+
+**Checkout「參加」CTA**
+
+- `OrderSummary` 在 `canProceed` 為 false 時維持 disabled，並以 `aria-describedby` 指向同區塊的 `checkout-register-selection-hint`（`demo-copy`：`checkoutRegisterSelectionHint`，zh-TW / en / ja）。
+
 ### 2.2 Checkout / 報名（寫入路徑）
 
 | 面向 | 技術 | 路徑 | 取捨 |
 | --- | --- | --- | --- |
-| UI | Checkout store + `OrderSummary` | `apps/event-portal/.../checkout/components/order/OrderSummary.tsx` | 按鈕在 `isPending` 時鎖定；失敗顯示 `requestId` |
+| UI | Checkout store + `OrderSummary` | `apps/event-portal/.../checkout/components/order/OrderSummary.tsx` | 按鈕在 `isPending` 或未完成場次／票種選擇時鎖定；未完成選擇時顯示 `checkoutRegisterSelectionHint`；失敗顯示 `requestId` |
 | Client mutation | TanStack Query `useCreateOrder` | `useOrderMutations.ts` | 單次提交固定 `Idempotency-Key`（`submissionIdempotencyKey` ref） |
 | HTTP | `createOrder` + headers | `libs/api-client/src/event-stack/http.ts` | 自動附 `X-Request-Id`、`Idempotency-Key` |
 | BFF | Memory store + Zod | `labelled-demo-bff.ts` + `libs/api-fixtures/src/write-path/*` | 託管 demo 不需 Postgres；與 Nest 相同 idempotency 語意 |

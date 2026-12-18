@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 
+import { exhibitionSearchFromCatalog } from './parse';
 import { getExhibitionById, searchExhibitions } from './search';
+import { sampleDocuments } from './sample';
 
 const NOW = new Date('2026-10-19T02:00:00.000Z');
+const VISIT_DAY = new Date('2026-12-29T12:00:00.000Z');
 
 describe('searchExhibitions sample fallback', () => {
   const previous = process.env.DATABASE_URL;
@@ -62,6 +65,52 @@ describe('searchExhibitions sample fallback', () => {
     assert.equal(await getExhibitionById('missing-id'), null);
   });
 
+  it('applies open_that_day on 2026-12-29 for zh-TW / ja parity inputs', async () => {
+    delete process.env.DATABASE_URL;
+    const catalogTotal = sampleDocuments().length;
+    const zhInput = exhibitionSearchFromCatalog(
+      {
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '2026-12-29',
+        visitMode: 'open_that_day',
+      },
+      VISIT_DAY,
+      48
+    );
+    const jaInput = exhibitionSearchFromCatalog(
+      {
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '2026-12-29',
+        visitMode: 'open_that_day',
+      },
+      VISIT_DAY,
+      48
+    );
+    const zh = await searchExhibitions(zhInput);
+    const ja = await searchExhibitions(jaInput);
+    assert.equal(zh.source, 'sample');
+    assert.equal(ja.source, 'sample');
+    assert.ok(zh.items.length < catalogTotal);
+    assert.deepEqual(
+      zh.items.map(item => item.id).sort(),
+      ja.items.map(item => item.id).sort()
+    );
+    assert.equal(
+      zh.items.some(item => item.id === 'event_ext_nact_shojo_manga'),
+      false
+    );
+    assert.equal(
+      zh.items.some(item => item.startDate > new Date('2027-04-01')),
+      false
+    );
+  });
+
   it('does not embed a query when DATABASE_URL is unset', async () => {
     delete process.env.DATABASE_URL;
     let called = false;
@@ -110,6 +159,48 @@ describe('searchExhibitions postgres hybrid fallback', () => {
       dimensions: 3,
       values: [0.1, 0.2, 0.3],
     });
+  });
+
+  it('post-filters postgres rows with rankDocuments visit rules', async () => {
+    process.env.DATABASE_URL = 'postgresql://example/event_stack';
+    const shojo = sampleDocuments().find(
+      item => item.id === 'event_ext_nact_shojo_manga'
+    );
+    assert.ok(shojo);
+    const future = sampleDocuments().find(
+      item => item.id === 'event_mc_tokyo_showcase'
+    );
+    assert.ok(future);
+    const allDocs = sampleDocuments();
+    const result = await searchExhibitions(
+      exhibitionSearchFromCatalog(
+        {
+          q: '',
+          city: 'all',
+          dates: 'all',
+          category: '',
+          visitDate: '2026-12-29',
+          visitMode: 'open_that_day',
+        },
+        VISIT_DAY,
+        48
+      ),
+      {
+        exhibitionSql: (async () => []) as never,
+        embedQuery: async () => null,
+        searchSql: async () => allDocs.map(doc => ({ ...doc, rank: 0 })),
+      }
+    );
+    assert.equal(result.source, 'postgres');
+    assert.equal(
+      result.items.some(item => item.id === 'event_ext_nact_shojo_manga'),
+      false
+    );
+    assert.equal(
+      result.items.some(item => item.id === 'event_mc_tokyo_showcase'),
+      false
+    );
+    assert.ok(result.items.length < allDocs.length);
   });
 
   it('retries FTS-only when hybrid SQL fails', async () => {

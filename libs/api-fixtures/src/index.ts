@@ -46,6 +46,8 @@ export {
 export {
   isoDateInTimeZone,
   isIsoDateInClosureSchedule,
+  isVisitScheduleKnown,
   matchesCatalogVisitDate,
   type CatalogVisitDateMode,
+  type VisitScheduleSignals,
 } from './catalog/visit-date';

@@ -6,6 +6,7 @@ import { Button, useToast } from '@/components';
 import { createSubmissionIdempotencyKey } from '@/libs/api/idempotency-key';
 import { useCreateOrder } from '@/libs/api/hooks/useOrders';
 import { EventStackHttpError } from '@nx-playground/api-client/event-stack';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { useLocalizedRouter } from '@/libs/i18n';
 import { formatMoney } from '@/libs/money/currency';
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
@@ -13,12 +14,18 @@ import { useCheckoutStore } from '@/stores/checkoutStore';
 import { useOrderStore } from '@/stores/orderStore';
 import type { Event, PaymentMethod } from '@/types';
 
+import {
+  CHECKOUT_REGISTER_HINT_ID,
+  shouldShowCheckoutSelectionHint,
+} from './order-summary-hint';
+
 interface OrderSummaryProps {
   event: Event;
   locale: string;
 }
 
 export function OrderSummary({ event, locale }: OrderSummaryProps) {
+  const copy = demoCopy(locale);
   const router = useLocalizedRouter();
   const summaryCurrency = event.currency ?? 'TWD';
   const { addToast } = useToast();
@@ -48,9 +55,12 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const totalAmount = getTotalAmount(event);
   const totalTickets = getTotalTickets(event);
   const canProceedToNext = canProceed(event);
-
-  // 檢查是否有錯誤狀態
   const hasError = !event?.sessions || event.sessions.length === 0;
+  const showSelectionHint = shouldShowCheckoutSelectionHint({
+    hasError,
+    isReady,
+    canProceedToNext,
+  });
 
   // 處理下一步導航
   const handleNextStep = async () => {
@@ -167,6 +177,9 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
             !isReady ||
             createOrderMutation.isPending
           }
+          aria-describedby={
+            showSelectionHint ? CHECKOUT_REGISTER_HINT_ID : undefined
+          }
           variant='primary'
           className='w-full h-11 text-base font-semibold'
         >
@@ -176,7 +189,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
               ? '無法結帳'
               : !isReady
                 ? '載入身分中…'
-                : '參加'}
+                : copy.checkoutRegisterCtaLabel}
         </Button>
 
         {recoveryRequestId ? (
@@ -201,9 +214,13 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
           <p className='text-xs text-amber-700 mt-2 text-center' data-testid='attendee-demo-identity'>
             尚未 LINE 登入，訂單不會綁到 LINE 帳號
           </p>
-        ) : !canProceedToNext ? (
-          <p className='text-xs text-gray-500 mt-2 text-center'>
-            請先選擇場次、票券和付款方式
+        ) : showSelectionHint ? (
+          <p
+            id={CHECKOUT_REGISTER_HINT_ID}
+            className='text-xs text-gray-600 mt-2 text-center'
+            data-testid='checkout-register-selection-hint'
+          >
+            {copy.checkoutRegisterSelectionHint}
           </p>
         ) : null}
       </div>
