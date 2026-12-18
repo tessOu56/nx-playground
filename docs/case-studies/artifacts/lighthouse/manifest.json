@@ -1,0 +1,14 @@
+[
+  {
+    "url": "http://127.0.0.1:3099/zh-TW/events",
+    "isRepresentativeRun": true,
+    "htmlPath": "/agent/repos/nx-playground/docs/case-studies/artifacts/lighthouse/127_0_0_1-_zh_TW_events-2026_12_18_07_24_41.report.html",
+    "jsonPath": "/agent/repos/nx-playground/docs/case-studies/artifacts/lighthouse/127_0_0_1-_zh_TW_events-2026_12_18_07_24_41.report.json",
+    "summary": {
+      "performance": 0.68,
+      "accessibility": 0.96,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  }
+]
