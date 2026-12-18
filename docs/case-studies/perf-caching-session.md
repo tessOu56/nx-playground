@@ -55,6 +55,7 @@ flowchart LR
 
 - `apps/event-portal/src/libs/http/cache-control.test.ts`
 - `apps/event-portal/src/libs/api/labelled-demo-bff.test.ts`（驗證目錄 SWR、POST `no-store`）
+- `apps/event-portal/src/libs/api/labelled-demo-idempotency.test.ts`（寫入冪等，見下文附錄）
 - `apps/event-portal/src/app/api/health/route.test.ts`
 - `apps/event-portal/src/libs/auth/session-cache.test.ts`
 - `apps/event-portal/src/libs/api/query-persist.test.ts`
@@ -122,3 +123,32 @@ pnpm exec nx test auth-client api-client
 - **Better Auth cookieCache** 為簽名 cookie 快取，仍依賴 session token；角色變更最壞情況下最多延遲 `maxAge`（300s）才反映，必要時可呼叫 `get-session?disableCookieCache`。
 - **React Query sessionStorage** 僅覆蓋公開查詢；訂單流程仍每次重新 fetch。
 - **Lighthouse 實驗室分數** 受 VM CPU 影響，CI workflow 採 **warn** 門檻，避免與主 `ci.yml` 互相拖垮。
+
+---
+
+## 附錄：Write-path idempotency 與 `X-Request-Id`（PR #129，不覆寫上述量測）
+
+與快取正交：`POST /api/orders` 仍使用 `CACHE_POLICY.NO_STORE`（`cache-control.ts`），並額外要求 `Idempotency-Key`；回應帶 `X-Request-Id`。實作：`libs/api-fixtures/src/write-path/idempotency-store.ts`、`labelled-demo-bff.ts` 的 `handleCreateOrder`。
+
+| 參數 | 預設 |
+| --- | --- |
+| `maxEntries` | `256` |
+| `ttlMs` | `86_400_000`（24 h） |
+| fingerprint | SHA-256 over stable JSON of request body |
+
+**合併後 CI 子集（Cloud Agent，2025-12-18，merge `main` 後重跑）**
+
+```bash
+pnpm exec nx run-many -t test,build \
+  --projects=api-client,@nx-playground/api-fixtures,@nx-playground/api-server,@nx-playground/event-portal \
+  --skip-nx-cache
+```
+
+| Target | 結果（merge `main` 後本機 `nx … --skip-nx-cache`） |
+| --- | --- |
+| `api-client:test` | **11** passed |
+| `@nx-playground/api-fixtures:test` | **24** passed |
+| `@nx-playground/event-portal:test` | **222** passed |
+| `@nx-playground/api-server:test` | **43** passed |
+
+`labelled-demo-idempotency.test.ts` TAP duration 於本機 merge 後約 **~40 ms**（僅 idempotency suite，非 Lighthouse）。

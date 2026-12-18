@@ -1,4 +1,4 @@
-import { eventStackRequest, toQuery } from './http';
+import { eventStackRequest, toQuery, type EventStackRequestOptions } from './http';
 import type {
   CreateEventDto,
   CreateOrderDto,
@@ -61,10 +61,14 @@ export function getStats(): Promise<EventStackStats> {
   return eventStackRequest('/stats');
 }
 
-export function createOrder(body: CreateOrderDto): Promise<EventStackOrder> {
+export function createOrder(
+  body: CreateOrderDto,
+  options?: EventStackRequestOptions
+): Promise<EventStackOrder> {
   return eventStackRequest('/orders', {
     method: 'POST',
     body: JSON.stringify(body),
+    ...options,
   });
 }
 

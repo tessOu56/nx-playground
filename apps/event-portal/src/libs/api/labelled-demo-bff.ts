@@ -1,4 +1,17 @@
 import { EventStackStore } from '@nx-playground/api-fixtures';
+import {
+  IDEMPOTENCY_KEY_HEADER,
+  IDEMPOTENT_REPLAYED_HEADER,
+  readRequestIdFromHeaders,
+  REQUEST_ID_HEADER,
+  resolveRequestId,
+  structuredErrorBody,
+} from '@nx-playground/api-client/event-stack';
+import {
+  createOrderWriteBodySchema,
+  IdempotencyStore,
+  payloadFingerprint,
+} from '../../../../../libs/api-fixtures/src/write-path/index';
 
 import {
   CACHE_POLICY,
@@ -7,6 +20,7 @@ import {
 } from '../http/cache-control';
 
 let store: EventStackStore | undefined;
+const orderIdempotency = new IdempotencyStore();
 
 export function getLabelledDemoStore(): EventStackStore {
   store ??= new EventStackStore();
@@ -15,17 +29,49 @@ export function getLabelledDemoStore(): EventStackStore {
 
 export function resetLabelledDemoStore(): EventStackStore {
   store = new EventStackStore();
+  orderIdempotency.clear();
   return store;
 }
 
-function json(
+type JsonInit = {
+  status: number;
+  body: unknown;
+  requestId: string;
+  cacheControl?: CachePolicy;
+  extraHeaders?: Record<string, string>;
+};
+
+function jsonResponse(init: JsonInit): Response {
+  const payload =
+    init.body === undefined
+      ? null
+      : typeof init.body === 'string'
+        ? init.body
+        : JSON.stringify(init.body);
+  const headers = new Headers(
+    jsonResponseHeaders(init.cacheControl ?? CACHE_POLICY.NO_STORE)
+  );
+  headers.set(REQUEST_ID_HEADER, init.requestId);
+  for (const [key, value] of Object.entries(init.extraHeaders ?? {})) {
+    headers.set(key, value);
+  }
+  return new Response(payload, {
+    status: init.status,
+    headers,
+  });
+}
+
+function errorResponse(
   status: number,
-  body: unknown,
-  cacheControl: CachePolicy = CACHE_POLICY.NO_STORE
+  code: string,
+  message: string,
+  requestId: string,
+  details?: unknown
 ): Response {
-  return new Response(body === undefined ? null : JSON.stringify(body), {
+  return jsonResponse({
     status,
-    headers: jsonResponseHeaders(cacheControl),
+    body: structuredErrorBody(code, message, requestId, details),
+    requestId,
   });
 }
 
@@ -74,6 +120,99 @@ function match(
   return null;
 }
 
+async function handleCreateOrder(
+  request: Request,
+  requestId: string
+): Promise<Response> {
+  const idempotencyKey = request.headers.get(IDEMPOTENCY_KEY_HEADER)?.trim();
+  if (!idempotencyKey) {
+    return errorResponse(
+      400,
+      'IDEMPOTENCY_KEY_REQUIRED',
+      'Idempotency-Key header is required for order creation',
+      requestId
+    );
+  }
+
+  const rawText = await request.text();
+  let parsedJson: unknown;
+  try {
+    parsedJson = rawText.trim() ? JSON.parse(rawText) : {};
+  } catch {
+    return errorResponse(
+      400,
+      'INVALID_JSON',
+      'Request body must be JSON',
+      requestId
+    );
+  }
+
+  const validation = createOrderWriteBodySchema.safeParse(parsedJson);
+  if (!validation.success) {
+    return errorResponse(
+      400,
+      'VALIDATION_ERROR',
+      'Invalid order payload',
+      requestId,
+      validation.error.flatten()
+    );
+  }
+
+  const body = validation.data;
+  const fingerprint = payloadFingerprint(body);
+  const cached = orderIdempotency.lookup(idempotencyKey, fingerprint);
+  if (cached.kind === 'conflict') {
+    return errorResponse(
+      409,
+      'IDEMPOTENCY_KEY_REUSED',
+      'Idempotency-Key was already used with a different payload',
+      requestId
+    );
+  }
+  if (cached.kind === 'replay') {
+    return jsonResponse({
+      status: cached.entry.status,
+      body: cached.entry.body,
+      requestId,
+      extraHeaders: {
+        [IDEMPOTENT_REPLAYED_HEADER]: 'true',
+        'content-type': cached.entry.contentType,
+      },
+    });
+  }
+
+  const demoStore = getLabelledDemoStore();
+  const created = demoStore.createOrder({
+    eventId: body.eventId,
+    userId: body.userId,
+    status: body.status,
+    data: body.data as Record<string, unknown> | undefined,
+    issueTickets: body.issueTickets === true,
+  });
+  if ('error' in created) {
+    const response = errorResponse(
+      400,
+      'ORDER_REJECTED',
+      created.error,
+      requestId
+    );
+    return response;
+  }
+
+  const successBody = JSON.stringify(created);
+  orderIdempotency.remember(idempotencyKey, fingerprint, {
+    status: 201,
+    body: successBody,
+    contentType: 'application/json; charset=utf-8',
+  });
+
+  return jsonResponse({
+    status: 201,
+    body: successBody,
+    requestId,
+  });
+}
+
 /**
  * Memory fixture BFF for the public labelled demo (catalog + registration, no payments).
  */
@@ -82,24 +221,33 @@ export async function handleLabelledDemoRequest(
 ): Promise<Response> {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
+  const requestId = resolveRequestId(readRequestIdFromHeaders(request.headers));
+
   if (method === 'OPTIONS') {
-    return new Response(null, { status: 204 });
+    return new Response(null, {
+      status: 204,
+      headers: { [REQUEST_ID_HEADER]: requestId },
+    });
   }
 
   const route = match(method, url.pathname);
   if (!route) {
-    return json(404, {
-      message: `labelled-demo has no ${method} ${url.pathname}`,
-    });
+    return errorResponse(
+      404,
+      'NOT_FOUND',
+      `labelled-demo has no ${method} ${url.pathname}`,
+      requestId
+    );
   }
 
   const demoStore = getLabelledDemoStore();
 
   switch (route.name) {
     case 'listEvents':
-      return json(
-        200,
-        demoStore.listEvents({
+      return jsonResponse({
+        status: 200,
+        requestId,
+        body: demoStore.listEvents({
           status: url.searchParams.get('status') ?? undefined,
           region: url.searchParams.get('region') ?? undefined,
           page: url.searchParams.get('page')
@@ -109,19 +257,30 @@ export async function handleLabelledDemoRequest(
             ? Number(url.searchParams.get('limit'))
             : 50,
         }),
-        CACHE_POLICY.PUBLIC_CATALOG
-      );
+        cacheControl: CACHE_POLICY.PUBLIC_CATALOG,
+      });
     case 'getEvent': {
       const event = demoStore.getEvent(route.params.id);
       if (!event) {
-        return json(404, { message: `Event ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'EVENT_NOT_FOUND',
+          `Event ${route.params.id} not found`,
+          requestId
+        );
       }
-      return json(200, event, CACHE_POLICY.PUBLIC_CATALOG);
+      return jsonResponse({
+        status: 200,
+        body: event,
+        requestId,
+        cacheControl: CACHE_POLICY.PUBLIC_CATALOG,
+      });
     }
     case 'listOrders':
-      return json(
-        200,
-        demoStore.listOrders({
+      return jsonResponse({
+        status: 200,
+        requestId,
+        body: demoStore.listOrders({
           userId: url.searchParams.get('userId') ?? undefined,
           page: url.searchParams.get('page')
             ? Number(url.searchParams.get('page'))
@@ -129,72 +288,96 @@ export async function handleLabelledDemoRequest(
           limit: url.searchParams.get('limit')
             ? Number(url.searchParams.get('limit'))
             : undefined,
-        })
-      );
-    case 'createOrder': {
-      const body = (await request.json().catch(() => ({}))) as Record<
-        string,
-        unknown
-      >;
-      const created = demoStore.createOrder({
-        eventId: String(body.eventId ?? ''),
-        userId: body.userId as string | undefined,
-        status: body.status as string | undefined,
-        data: body.data as Record<string, unknown> | undefined,
-        issueTickets: body.issueTickets === true,
+        }),
       });
-      if ('error' in created) {
-        return json(400, { message: created.error });
-      }
-      return json(201, created);
-    }
+    case 'createOrder':
+      return handleCreateOrder(request, requestId);
     case 'getOrder': {
       const order = demoStore.getOrder(route.params.id);
       if (!order) {
-        return json(404, { message: `Order ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'ORDER_NOT_FOUND',
+          `Order ${route.params.id} not found`,
+          requestId
+        );
       }
-      return json(200, order);
+      return jsonResponse({ status: 200, body: order, requestId });
     }
     case 'confirmOrder': {
       const order = demoStore.confirmOrder(route.params.id);
       if (!order) {
-        return json(404, { message: `Order ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'ORDER_NOT_FOUND',
+          `Order ${route.params.id} not found`,
+          requestId
+        );
       }
-      return json(200, order);
+      return jsonResponse({ status: 200, body: order, requestId });
     }
     case 'listOrderTickets': {
       const order = demoStore.getOrder(route.params.id);
       if (!order) {
-        return json(404, { message: `Order ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'ORDER_NOT_FOUND',
+          `Order ${route.params.id} not found`,
+          requestId
+        );
       }
       const items = demoStore.listTicketsByOrder(route.params.id);
-      return json(200, { items, total: items.length });
+      return jsonResponse({
+        status: 200,
+        body: { items, total: items.length },
+        requestId,
+      });
     }
     case 'getTicket': {
       const ticket = demoStore.getTicket(route.params.id);
       if (!ticket) {
-        return json(404, { message: `Ticket ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'TICKET_NOT_FOUND',
+          `Ticket ${route.params.id} not found`,
+          requestId
+        );
       }
-      return json(200, ticket);
+      return jsonResponse({ status: 200, body: ticket, requestId });
     }
     case 'verifyTicket': {
       const payload = demoStore.verifyTicket(route.params.id);
       if (!payload) {
-        return json(404, { message: `Ticket ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'TICKET_NOT_FOUND',
+          `Ticket ${route.params.id} not found`,
+          requestId
+        );
       }
-      return json(200, payload);
+      return jsonResponse({ status: 200, body: payload, requestId });
     }
     case 'checkInTicket': {
       const result = demoStore.checkInTicket(route.params.id);
       if (result === undefined) {
-        return json(404, { message: `Ticket ${route.params.id} not found` });
+        return errorResponse(
+          404,
+          'TICKET_NOT_FOUND',
+          `Ticket ${route.params.id} not found`,
+          requestId
+        );
       }
       if ('error' in result) {
-        return json(400, { message: result.error });
+        return errorResponse(400, 'CHECK_IN_REJECTED', result.error, requestId);
       }
-      return json(200, result);
+      return jsonResponse({ status: 200, body: result, requestId });
     }
     default:
-      return json(501, { message: `No labelled-demo handler for ${route.name}` });
+      return errorResponse(
+        501,
+        'NOT_IMPLEMENTED',
+        `No labelled-demo handler for ${route.name}`,
+        requestId
+      );
   }
 }

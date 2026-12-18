@@ -5,6 +5,10 @@ module.exports = {
     '^.+\\.[tj]s$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.spec.json' }],
   },
   moduleNameMapper: {
+    '^@nx-playground/api-client/event-stack$':
+      '<rootDir>/../../libs/api-client/src/event-stack/index.ts',
+    '^@nx-playground/api-fixtures/write-path$':
+      '<rootDir>/../../libs/api-fixtures/src/write-path/index.ts',
     '^@nx-playground/permissions/server$':
       '<rootDir>/../../libs/permissions/src/server.ts',
     '^@nx-playground/exhibition-embeddings$':

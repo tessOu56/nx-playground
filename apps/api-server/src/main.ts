@@ -5,6 +5,7 @@ import { logger } from '@nx-playground/logger';
 import { json, urlencoded } from 'express';
 
 import { AppModule } from './app.module';
+import { StructuredExceptionFilter } from './common/http/structured-exception.filter';
 import { loadRootEnv } from './common/prisma/load-root-env';
 import { assertPostgresUrl } from './common/prisma/postgres-url';
 
@@ -20,6 +21,7 @@ async function bootstrap() {
   assertPostgresUrl(process.env.DATABASE_URL);
 
   const app = await NestFactory.create(AppModule);
+  app.useGlobalFilters(new StructuredExceptionFilter());
   app.use(json());
   app.use(urlencoded({ extended: true }));
 

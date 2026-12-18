@@ -9,7 +9,7 @@ test.describe('A — catalog visit date filter', () => {
     const closureDay =
       '/zh-TW/events?city=TOKYO&visitDate=2026-12-30&visitMode=open_that_day';
     await page.goto(closureDay, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#catalog-results')).toBeVisible();
+    await expect(page.getByTestId('catalog-results').first()).toBeVisible();
     await expect(page.getByTestId('catalog-visit-filter-active')).toContainText(
       '2026-12-30'
     );
@@ -25,7 +25,7 @@ test.describe('A — catalog visit date filter', () => {
     const withinRun =
       '/zh-TW/events?city=TOKYO&visitDate=2026-12-30&visitMode=within_run';
     await page.goto(withinRun, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#catalog-results')).toBeVisible();
+    await expect(page.getByTestId('catalog-results').first()).toBeVisible();
     await expect(page.getByTestId('catalog-visit-filter-active')).toContainText(
       '在展期內'
     );

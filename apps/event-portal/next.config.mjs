@@ -122,6 +122,10 @@ const nextConfig = {
         __dirname,
         '../../libs/api-fixtures/src/index.ts'
       ),
+      '@nx-playground/api-fixtures/write-path': path.resolve(
+        __dirname,
+        '../../libs/api-fixtures/src/write-path/index.ts'
+      ),
       '@nx-playground/exhibition-embeddings': path.resolve(
         __dirname,
         '../../libs/exhibition-embeddings/src/index.ts'
@@ -141,6 +145,10 @@ const nextConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@design-system': designSystemBasePath,
+      '@nx-playground/api-fixtures/write-path': path.resolve(
+        __dirname,
+        '../../libs/api-fixtures/src/write-path/index.ts'
+      ),
     };
 
     // 優化模組解析

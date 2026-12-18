@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { IDEMPOTENCY_KEY_HEADER } from '@nx-playground/api-client/event-stack';
+
 import {
   handleLabelledDemoRequest,
   resetLabelledDemoStore,
@@ -30,7 +32,10 @@ describe('labelled-demo BFF', () => {
     const created = await handleLabelledDemoRequest(
       new Request('https://nx-event-portal.vercel.app/api/orders', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          [IDEMPOTENCY_KEY_HEADER]: 'test-create-order',
+        },
         body: JSON.stringify({
           eventId: 'event_mc_forged_light',
           issueTickets: true,

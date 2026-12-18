@@ -1,0 +1,206 @@
+# nx-playground 技術產品規格（As-Built）
+
+> 狀態：**與本 repo 主幹程式一致**（write-path idempotency、`X-Request-Id`、structured errors）。規劃 SSOT 仍在 private **platform-command**，本文件不重複 roadmap。
+
+---
+
+## 1. Monorepo 架構
+
+### 1.1 目錄與邊界
+
+| 路徑 | Nx project | 角色 |
+| --- | --- | --- |
+| `apps/event-portal` | `@nx-playground/event-portal` | C-end Next.js 16（catalog、checkout、Better Auth、labelled-demo BFF） |
+| `apps/event-cms` | `@nx-playground/event-cms` | Organizer Vite + BFF → Nest |
+| `apps/api-server` | `@nx-playground/api-server` | NestJS 10 + Prisma/Postgres event-stack API |
+| `apps/auth` | `@nx-playground/auth` | Auth redirect 輔助 app |
+| `libs/api-client` | `api-client` | Orval + hand-written `event-stack` HTTP client |
+| `libs/api-fixtures` | `@nx-playground/api-fixtures` | In-memory `EventStackStore` + write-path idempotency |
+| `libs/validation` | `validation` | 共用 Zod schemas（表單/CMS；order write schema 在 api-fixtures/write-path） |
+| `libs/design-system` | `design-system` | Portal design tokens adapter |
+
+`.nxignore` / `labs/` 內 Angular、Vue、profile 等為 legacy mirror，**event-stack 新功能不延伸**（見 `AGENTS.md`）。
+
+### 1.2 Toolchain（repo 宣告）
+
+| 項目 | 來源 |
+| --- | --- |
+| Node | `>=24.22.1 <25`（`.nvmrc`、`package.json#engines`） |
+| pnpm | `11.28.8`（`packageManager`） |
+| Nx | workspace root `nx.json` / 各 `project.json` targets |
+
+### 1.3 典型本機埠（`AGENTS.md` / `docs/EVENT-STACK-DEMO.md`）
+
+| 服務 | 預設 URL |
+| --- | --- |
+| event-portal | `http://localhost:3000` |
+| api-server | `http://localhost:3001/api` |
+| event-cms | `http://localhost:3002` |
+| auth | `http://localhost:3004` |
+| api-mock | `http://localhost:3011/api` |
+
+### 1.4 Nx task graph（event-stack 相關）
+
+```text
+@nx-playground/event-portal:build
+  → depends on design-system / api-client build chain（project.json dependsOn）
+
+@nx-playground/event-portal:test
+  → dependsOn @nx-playground/api-server:prisma-generate
+
+@nx-playground/api-server:build
+  → dependsOn prisma-generate
+```
+
+CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,test,build`（排除 `tag:legacy`）。
+
+---
+
+## 2. Feature → Technology Matrix
+
+### 2.1 活動目錄瀏覽
+
+| 面向 | 技術 | 路徑 | 取捨 |
+| --- | --- | --- | --- |
+| UI | Next.js App Router、RSC 友善的 fetch | `apps/event-portal/src/libs/api/event-stack-fetch.ts` | Server 可直接 `listEvents`，client 用 React Query |
+| 資料 | `listEvents` / exhibition fallback | `libs/api-client/src/event-stack/operations.ts` | Vercel 無 Nest URL 時走 labelled-demo BFF（見 `shouldUseLabelledDemoBff`） |
+| Cache | React Query `staleTime` 5 min | `useEvents.ts`、`QueryProvider.tsx` | 減少重複 GET；mutation 不受影響 |
+
+### 2.2 Checkout / 報名（寫入路徑）
+
+| 面向 | 技術 | 路徑 | 取捨 |
+| --- | --- | --- | --- |
+| UI | Checkout store + `OrderSummary` | `apps/event-portal/.../checkout/components/order/OrderSummary.tsx` | 按鈕在 `isPending` 時鎖定；失敗顯示 `requestId` |
+| Client mutation | TanStack Query `useCreateOrder` | `useOrderMutations.ts` | 單次提交固定 `Idempotency-Key`（`submissionIdempotencyKey` ref） |
+| HTTP | `createOrder` + headers | `libs/api-client/src/event-stack/http.ts` | 自動附 `X-Request-Id`、`Idempotency-Key` |
+| BFF | Memory store + Zod | `labelled-demo-bff.ts` + `libs/api-fixtures/src/write-path/*` | 託管 demo 不需 Postgres；與 Nest 相同 idempotency 語意 |
+| API | Nest `OrdersController.create` | `orders.controller.ts` + `order-create-idempotency.ts` | Prisma 持久化；idempotency 目前 in-memory（單 instance），適合 demo/單 pod |
+
+### 2.3 身分（參加者 / Better Auth）
+
+| 面向 | 技術 | 路徑 |
+| --- | --- | --- |
+| Session | Better Auth + Prisma adapter | `apps/event-portal/src/libs/auth/auth.ts` |
+| LINE attendee id | `useAttendeeUserId` | `apps/event-portal/src/libs/line/useAttendeeUserId.ts` |
+| Order `userId` | 傳入 `createOrder` | `useOrderMutations.ts` |
+
+### 2.4 CMS / 營運（簡述）
+
+| App | Stack | 與 event-stack 關係 |
+| --- | --- | --- |
+| event-cms | Vite + session JWT → Nest | 不經 portal labelled-demo BFF |
+| api-server modules | events, orders, tickets, users, catalog, stats | OpenAPI `/api-json` 餵給 `api-client` |
+
+---
+
+## 3. Caching、Session 與 Write Consistency
+
+細項量測與指令輸出見 **[docs/case-studies/perf-caching-session.md](./case-studies/perf-caching-session.md)**。
+
+### 3.1 讀路徑
+
+- **HTTP**：Next `PageConfigs` 對 checkout/order 使用 `revalidate: 0`、`fetchCache: 'force-no-store'`（`libs/seo/presets.ts`）。
+- **Client SWR**：React Query 預設 `staleTime` / `gcTime` 見 case study。
+- **BFF GET**：`cache-control: no-store`（`labelled-demo-bff.ts`）。
+
+### 3.2 Session
+
+- Better Auth `cookieCache`：`enabled: true`、`maxAge: 300`（見 `apps/event-portal/src/libs/auth/session-cache.ts` 與 `auth.ts`）。
+- Session TTL：`expiresIn` 7 天（秒數見 `auth.ts`）。
+- React Query `sessionStorage` 持久化白名單與 `gcTime` 30 分鐘 — 見 case study 與 `query-persist.ts`。
+
+### 3.3 寫路徑一致性 — `Idempotency-Key`
+
+**契約（BFF + Nest `POST /api/orders`）：**
+
+1. 必須帶 header `Idempotency-Key`（否則 structured `400`，`code: IDEMPOTENCY_KEY_REQUIRED`）。
+2. Body 以 stable JSON fingerprint（SHA-256）；同 key + 同 payload → **replay** 快取回應，header `X-Idempotent-Replayed: true`。
+3. 同 key + 不同 payload → **409**，`code: IDEMPOTENCY_KEY_REUSED`。
+4. Invalid body → **400**，`code: VALIDATION_ERROR` + Zod flatten `details`（BFF）；Nest 仍用 `class-validator` DTO + global `StructuredExceptionFilter`。
+
+**實作位置：**
+
+| 層 | 模組 |
+| --- | --- |
+| Store + schema | `libs/api-fixtures/src/write-path/idempotency-store.ts`、`create-order.schema.ts` |
+| Nest 整合 | `order-create-idempotency.ts` + `OrdersController.create` |
+| Portal BFF | `apps/event-portal/src/libs/api/labelled-demo-bff.ts` → `handleCreateOrder` |
+
+**邊界：** in-memory store 預設最多 **256** 筆、TTL **24 h**；多 replica 間不重複（production 若要強一致需外接 Redis/DB — **尚未實作**）。
+
+---
+
+## 4. Root-Cause Debugging & Observability
+
+### 4.1 `X-Request-Id` 傳播
+
+| 跳點 | 行為 | 檔案 |
+| --- | --- | --- |
+| Browser → API | `eventStackRequest` 預設產生或沿用 `requestId` | `libs/api-client/src/event-stack/http.ts` |
+| Portal BFF | `resolveRequestId` + response header | `labelled-demo-bff.ts` |
+| Nest | `RequestIdMiddleware` 設 `req.requestId` + response header | `request-id.middleware.ts` |
+| 錯誤 JSON | `{ code, message, requestId, details? }` | `structured-error.ts`、`structured-exception.filter.ts` |
+
+**建議追查順序：** UI toast / `data-testid=checkout-error-request-id` → 同時間 portal logs → BFF route `/api/orders` →（若直連）Nest access log 搜尋相同 `X-Request-Id`。
+
+### 4.2 Structured errors（客戶端）
+
+- `EventStackHttpError` 帶 `status`、`code`、`requestId`（`libs/api-client/src/event-stack/write-path/structured-error.ts`）。
+- 非 structured body 仍 fallback 為 plain `Error` 字串（向後相容）。
+
+### 4.3 效能 / E2E
+
+- 單元測試耗時：見 case study TAP duration。
+- Playwright：`@nx-playground/event-portal:smoke`（本 spec 未宣稱已執行結果）。
+- Nest Swagger：`http://localhost:3001/api/docs`（`main.ts`）。
+
+---
+
+## 5. Verified Commands & Measured Baseline
+
+### 5.1 開發啟動
+
+```bash
+make setup   # 或 pnpm install && scripts/env-setup.sh
+pnpm dev:event-portal
+pnpm dev:api
+```
+
+### 5.2 本變更相關 CI 子集
+
+```bash
+pnpm exec nx run-many -t test,build \
+  --projects=api-client,@nx-playground/api-fixtures,@nx-playground/api-server,@nx-playground/event-portal \
+  --skip-nx-cache
+```
+
+### 5.3 實測測試計數（本 branch Cloud Agent，2025-12-18）
+
+| Project | 結果 |
+| --- | --- |
+| `api-client` | **10** tests passed |
+| `@nx-playground/api-fixtures` | **24** tests passed |
+| `@nx-playground/event-portal` | **216** tests passed |
+| `@nx-playground/api-server` | **43** tests passed |
+
+完整表格與 build 成功紀錄：**[perf-caching-session.md](./case-studies/perf-caching-session.md)**。
+
+### 5.4 Supply chain
+
+```bash
+pnpm audit --audit-level high
+```
+
+需在 PR 前與 `ci.yml` 一併綠燈；本文件不記錄 audit 輸出 snapshot，以免與日後 advisory 漂移。
+
+---
+
+## 6. 相關文件
+
+| 文件 | 用途 |
+| --- | --- |
+| `AGENTS.md` | Agent / 開發邊界 |
+| `docs/EVENT-STACK-DEMO.md` | 訪談 demo 路徑 |
+| `docs/DEV-ENVIRONMENT.md` | 平台差異 |
+| `docs/HOSTED-DEMO.md` | Vercel labelled-demo BFF 行為 |
+| `docs/security/threat-model.md` | 威脅模型（含 `/api` 面） |

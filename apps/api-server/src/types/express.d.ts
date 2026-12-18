@@ -7,6 +7,7 @@ declare global {
     interface Request {
       user?: UserWithRole;
       identity?: IdentityPrincipal;
+      requestId?: string;
     }
   }
 }

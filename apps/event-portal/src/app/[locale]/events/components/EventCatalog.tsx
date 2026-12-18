@@ -1,7 +1,14 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { CatalogSearchStatus } from './CatalogSearchStatus';
 import { EventCatalogSkeleton } from './EventCatalogSkeleton';
@@ -55,6 +62,7 @@ export function EventCatalog({
   locale: string;
 }) {
   const copy = demoCopy(locale);
+  const catalogResultsId = useId();
   const router = useRouter();
   const pathname = usePathname() || `/${locale}/events`;
   const searchParams = useSearchParams();
@@ -317,7 +325,7 @@ export function EventCatalog({
               maxLength={MAX_QUERY_TEXT}
               spellCheck={false}
               aria-describedby='event-search-hint event-search-kbd'
-              aria-controls='catalog-results'
+              aria-controls={catalogResultsId}
             />
             {draftQ ? (
               <button
@@ -510,7 +518,8 @@ export function EventCatalog({
       />
 
       <div
-        id='catalog-results'
+        id={catalogResultsId}
+        data-testid='catalog-results'
         aria-busy={pending}
         aria-label={copy.resultsLabel}
         className={
