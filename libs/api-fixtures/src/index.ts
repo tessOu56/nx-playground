@@ -45,9 +45,18 @@ export {
 } from './catalog/closure';
 export {
   isoDateInTimeZone,
+  isoWeekdayInTimeZone,
   isIsoDateInClosureSchedule,
   isVisitScheduleKnown,
+  isWeeklyClosedWeekday,
   matchesCatalogVisitDate,
   type CatalogVisitDateMode,
   type VisitScheduleSignals,
 } from './catalog/visit-date';
+export {
+  applyVenueScheduleToCatalogData,
+  resolveCatalogVisitSchedule,
+  VENUE_SCHEDULE_BY_SOURCE,
+  type CatalogVisitSchedule,
+  type VenueScheduleTemplate,
+} from './catalog/venue-schedules';

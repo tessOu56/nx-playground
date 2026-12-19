@@ -66,6 +66,7 @@ export function EventStackCards({
   empty = 'catalog',
   emptyQuery,
   onClearFilters,
+  onViewWithinRun,
   layout = 'grid',
   highlightQuery = '',
 }: {
@@ -74,6 +75,7 @@ export function EventStackCards({
   empty?: CatalogEmptyKind;
   emptyQuery?: CatalogQuery;
   onClearFilters?: () => void;
+  onViewWithinRun?: () => void;
   layout?: 'grid' | 'stack';
   highlightQuery?: string;
 }) {
@@ -95,6 +97,7 @@ export function EventStackCards({
           }
         }
         onClearFilters={onClearFilters}
+        onViewWithinRun={onViewWithinRun}
       />
     );
   }

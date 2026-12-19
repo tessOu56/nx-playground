@@ -13,6 +13,8 @@ import type { CancelOrderCommand } from './write-path/cancel-order';
 import { ticketIsValidForCheckIn, ticketSpecsFromOrderData } from './ticket';
 import { readOrderVersion } from './write-path/order-version';
 
+import { applyVenueScheduleToCatalogData } from './catalog/venue-schedules';
+
 import type {
   CreateEventInput,
   CreateOrderInput,
@@ -41,12 +43,18 @@ function asExhibitionRegion(value: unknown): ExhibitionRegion | undefined {
 
 export function loadFixtureEvents(): EventRecord[] {
   const stamped = nowIso();
-  return eventsSeed.events.map(event => ({
-    ...event,
-    region: asExhibitionRegion(event.region),
-    createdAt: stamped,
-    updatedAt: stamped,
-  }));
+  return eventsSeed.events.map(event => {
+    const data = event.data
+      ? applyVenueScheduleToCatalogData(event.data, event.source)
+      : event.data;
+    return {
+      ...event,
+      data: data ?? event.data,
+      region: asExhibitionRegion(event.region),
+      createdAt: stamped,
+      updatedAt: stamped,
+    };
+  });
 }
 
 export function loadFixtureUsers(): UserRecord[] {

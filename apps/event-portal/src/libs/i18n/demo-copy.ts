@@ -119,6 +119,24 @@ export function demoCopy(locale: string | undefined) {
       'Check back later, or ask on LINE for current dates.',
       'あとでもう一度確認するか、LINE で会期を聞いてください。'
     ),
+    emptyVisitOpenThatDay: t(
+      locale,
+      '沒有確認當天開館的展覽',
+      'No exhibitions confirmed open on this date',
+      'この日に開館が確認できた展覧会はありません'
+    ),
+    emptyVisitOpenThatDayHint: t(
+      locale,
+      '可能落在休館日、週休，或我們尚未取得開館時段。可改看仍在展期內的檔期。',
+      'They may be closed that day, on a regular weekly closure, or we have not confirmed opening hours yet. You can view exhibitions still within their run dates instead.',
+      '休館日・定休日、または開館情報が未確認の可能性があります。会期中の展覧会表示に切り替えられます。'
+    ),
+    viewExhibitionsWithinRun: t(
+      locale,
+      '查看在展期內的展覽',
+      'View exhibitions running on this date',
+      '会期中の展覧会を見る'
+    ),
     demoBannerTitle: t(
       locale,
       '標示示範',

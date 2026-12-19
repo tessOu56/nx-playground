@@ -10,12 +10,9 @@ test.describe('A — catalog visit date filter', () => {
       '/zh-TW/events?city=TOKYO&visitDate=2026-12-30&visitMode=open_that_day';
     await page.goto(closureDay, { waitUntil: 'domcontentloaded' });
     await expect(page.getByTestId('catalog-results').first()).toBeVisible();
-    await expect(page.getByTestId('catalog-visit-filter-active')).toContainText(
-      '2026-12-30'
-    );
-    await expect(page.getByTestId('catalog-visit-filter-active')).toContainText(
-      '當天開館'
-    );
+    const visitFilter = page.getByTestId('catalog-visit-filter-active').first();
+    await expect(visitFilter).toContainText('2026-12-30');
+    await expect(visitFilter).toContainText('當天開館');
     await expect
       .poll(() =>
         page.getByRole('link', { name: /少女漫画・インフィニティ/ }).count()
@@ -26,13 +23,48 @@ test.describe('A — catalog visit date filter', () => {
       '/zh-TW/events?city=TOKYO&visitDate=2026-12-30&visitMode=within_run';
     await page.goto(withinRun, { waitUntil: 'domcontentloaded' });
     await expect(page.getByTestId('catalog-results').first()).toBeVisible();
-    await expect(page.getByTestId('catalog-visit-filter-active')).toContainText(
-      '在展期內'
-    );
+    await expect(
+      page.getByTestId('catalog-visit-filter-active').first()
+    ).toContainText('在展期內');
     await expect(
       page.getByRole('link', { name: /少女漫画・インフィニティ/ })
     ).toBeVisible({ timeout: 15_000 });
 
     await page.screenshot({ path: SCREENSHOT, fullPage: true });
+  });
+
+  test('shows within-run CTA when 當天開館 has no confirmed rows', async ({
+    page,
+  }) => {
+    await page.goto(
+      '/zh-TW/events?q=zzzznotfoundxyz&visitDate=2026-12-29&visitMode=open_that_day',
+      { waitUntil: 'domcontentloaded' }
+    );
+    await expect(
+      page.getByTestId('events-visit-open-that-day-empty')
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: '沒有確認當天開館的展覽' })
+    ).toBeVisible();
+    const switchCta = page.getByTestId('catalog-visit-switch-within-run');
+    await expect(switchCta).toBeVisible();
+    await switchCta.click();
+    await expect(page).toHaveURL(/visitMode=within_run/);
+    await expect(page).toHaveURL(/visitDate=2026-12-29/);
+  });
+
+  test('open_that_day on 2026-12-29 lists confirmed TFAM exhibitions', async ({
+    page,
+  }) => {
+    await page.goto(
+      '/zh-TW/events?city=TAIPEI&visitDate=2026-12-29&visitMode=open_that_day',
+      { waitUntil: 'domcontentloaded' }
+    );
+    await expect(page.getByTestId('catalog-results').first()).toBeVisible();
+    await expect
+      .poll(() =>
+        page.getByRole('link', { name: /I Spy Love/ }).count()
+      )
+      .toBeGreaterThan(0);
   });
 });

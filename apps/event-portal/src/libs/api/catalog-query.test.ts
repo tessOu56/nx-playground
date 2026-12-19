@@ -104,6 +104,24 @@ describe('catalog-query', () => {
     assert.equal(isCatalogHref('zh-TW', '//evil.example/zh-TW/events'), false);
   });
 
+  it('uses visit-open empty state when open_that_day filters everything', () => {
+    assert.equal(
+      catalogEmptyKind({
+        total: 20,
+        filtered: 0,
+        query: {
+          q: '',
+          city: 'all',
+          dates: 'all',
+          category: '',
+          visitDate: '2026-12-29',
+          visitMode: 'open_that_day',
+        },
+      }),
+      'visitOpenThatDay'
+    );
+  });
+
   it('picks empty-state kinds without inventing listings', () => {
     assert.equal(
       catalogEmptyKind({

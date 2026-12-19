@@ -1,6 +1,7 @@
 import type { EventStackEvent } from '@nx-playground/api-client/event-stack';
 import {
   parseEventClosureSchedule,
+  resolveCatalogVisitSchedule,
   resolveSessionTicketSaleState,
   sessionAllowsPurchase,
 } from '@nx-playground/api-fixtures';
@@ -402,6 +403,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
   const sample = catalog.sample === true || api.source === 'sample';
   const summaryOnly = catalog.summaryOnly === true;
   const closures = parseEventClosureSchedule(catalog.closures);
+  const visitSchedule = resolveCatalogVisitSchedule(catalog);
   const listingSource =
     typeof api.source === 'string' &&
     api.source.trim() &&
@@ -454,6 +456,7 @@ export function toPortalEvent(api: EventStackEvent): Event {
     currency: eventCurrency,
     sample,
     summaryOnly: summaryOnly || undefined,
+    visitSchedule,
   };
 }
 

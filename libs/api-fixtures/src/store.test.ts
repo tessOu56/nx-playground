@@ -60,18 +60,28 @@ describe('event-stack fixtures', () => {
     assert.ok(taipei.items.every(event => event.region === 'TAIPEI'));
   });
 
-  it('external exhibition catalog rows are summary-only intel', () => {
+  it('external exhibitions merge venue visitSchedule when templates exist', () => {
     const external = loadFixtureEvents().filter(event =>
       event.id.startsWith('event_ext_')
     );
     assert.ok(external.length >= 20);
     for (const event of external) {
-      const data = event.data as { kind?: string; summaryOnly?: boolean };
+      const data = event.data as {
+        kind?: string;
+        summaryOnly?: boolean;
+        visitSchedule?: { hoursConfirmed?: boolean };
+      };
       assert.equal(data.kind, 'exhibition');
-      assert.equal(data.summaryOnly, true);
       assert.ok(event.sourceUrl);
       assert.notEqual(event.source, 'sample');
     }
+    const tfam = external.find(event => event.id === 'event_ext_tfam_ispy_love');
+    assert.equal(
+      (tfam?.data as { visitSchedule?: { hoursConfirmed: boolean } })
+        ?.visitSchedule?.hoursConfirmed,
+      true
+    );
+    assert.equal((tfam?.data as { summaryOnly?: boolean })?.summaryOnly, false);
   });
 
   it('published catalog events carry sessions and prices in data', () => {

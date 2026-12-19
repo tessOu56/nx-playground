@@ -2,6 +2,7 @@ import {
   isoDateInTimeZone,
   matchesCatalogVisitDate,
   parseEventClosureSchedule,
+  resolveCatalogVisitSchedule,
 } from '@nx-playground/api-fixtures';
 
 import { diceCoefficient, exhibitionSearchTokens } from './tokenize';
@@ -161,6 +162,9 @@ function matchesVisitDate(
   const closures = parseEventClosureSchedule(data.closures);
   const hasSessions =
     Array.isArray(data.sessions) && data.sessions.length > 0;
+  const visitSchedule = resolveCatalogVisitSchedule(
+    data as Record<string, unknown>
+  );
   return matchesCatalogVisitDate({
     visitDate,
     mode: visitMode,
@@ -169,6 +173,9 @@ function matchesVisitDate(
     closures,
     summaryOnly: data.summaryOnly === true,
     hasSessions,
+    hoursConfirmed: visitSchedule?.hoursConfirmed,
+    weeklyClosedWeekdays: visitSchedule?.weeklyClosedWeekdays,
+    timeZone,
   });
 }
 
