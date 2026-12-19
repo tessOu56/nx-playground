@@ -5,7 +5,10 @@ import {
   exhibitionAiSearchProvenanceHref,
 } from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
-import { PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
+import {
+  PLACEHOLDER_EVENT_IMAGE,
+  isIllustrativeCatalogImage,
+} from '@/libs/api/catalog-image';
 import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
 
 import { eventListKind, regionTimeZone } from '@/libs/api/event-stack-map';
@@ -223,6 +226,14 @@ export function EventInfoHeader({
             className='h-full w-full object-cover'
             fallback={PLACEHOLDER_EVENT_IMAGE}
           />
+          {isIllustrativeCatalogImage(event.image) ? (
+            <p
+              className='absolute inset-x-0 bottom-0 bg-black/55 px-3 py-1.5 text-xs font-medium text-white'
+              data-testid='exhibition-illustrative-cover'
+            >
+              {copy.illustrativeCover}
+            </p>
+          ) : null}
         </div>
 
         <div className='p-5 sm:p-6'>

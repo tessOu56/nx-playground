@@ -1,13 +1,11 @@
 import Link from 'next/link';
 
 import { CatalogEmpty } from './CatalogEmpty';
-import {
-  ExhibitionDataProvenanceLink,
-  exhibitionAiSearchProvenanceHref,
-} from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
 import { highlightSegments } from '@/libs/api/catalog-highlight';
+import { isIllustrativeCatalogImage } from '@/libs/api/catalog-image';
 import type { CatalogEmptyKind, CatalogQuery } from '@/libs/api/catalog-query';
+import { catalogVisitAvailability } from '@/libs/api/catalog-visit-status';
 import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
 
 import {
@@ -73,6 +71,7 @@ export function EventStackCards({
   onViewWithinRun,
   layout = 'grid',
   highlightQuery = '',
+  visitDate = '',
 }: {
   events: Event[];
   locale: string;
@@ -82,6 +81,7 @@ export function EventStackCards({
   onViewWithinRun?: () => void;
   layout?: 'grid' | 'stack';
   highlightQuery?: string;
+  visitDate?: string;
 }) {
   const copy = demoCopy(locale);
 
@@ -130,6 +130,20 @@ export function EventStackCards({
         const venueLine = [event.location, event.venueHint]
           .filter(Boolean)
           .join(' · ');
+        const visitAvailability = visitDate
+          ? catalogVisitAvailability(event, visitDate)
+          : null;
+        const visitLine =
+          visitAvailability === 'open'
+            ? copy.visitDayOpen(visitDate)
+            : visitAvailability === 'closed'
+              ? copy.visitDayClosed(visitDate)
+              : visitAvailability === 'unknown'
+                ? copy.visitDayUnknown(visitDate)
+                : visitAvailability === 'outside'
+                  ? copy.visitDayOutside(visitDate)
+                  : dateLine;
+        const illustrative = isIllustrativeCatalogImage(event.image);
         return (
           <li
             key={event.id}
@@ -140,7 +154,7 @@ export function EventStackCards({
               aria-label={`${event.title} — ${copy.viewDetails}`}
               className='catalog-card group block flex-1 text-left'
             >
-              <div className='aspect-[16/9] overflow-hidden bg-muted'>
+              <div className='relative aspect-[16/9] overflow-hidden bg-muted'>
                 <Image
                   src={event.image}
                   alt=''
@@ -150,9 +164,37 @@ export function EventStackCards({
                   className='h-full w-full object-cover'
                   fallback='/placeholder-event.svg'
                 />
+                {illustrative ? (
+                  <p
+                    className='absolute inset-x-0 bottom-0 bg-black/55 px-2 py-1 text-[11px] font-medium text-white'
+                    data-testid='catalog-card-illustrative-cover'
+                  >
+                    {copy.illustrativeCover}
+                  </p>
+                ) : null}
               </div>
-              <div className='flex h-[calc(100%-56.25%)] flex-col p-4'>
-                <div className='mb-3 flex flex-wrap items-center gap-1.5'>
+              <div className='flex flex-1 flex-col p-4'>
+                <h2 className='line-clamp-2 shrink-0 text-base font-semibold tracking-tight text-foreground'>
+                  <HighlightedText text={event.title} query={highlightQuery} />
+                </h2>
+                <p
+                  className='mt-2 shrink-0 text-sm font-medium text-foreground'
+                  data-testid='catalog-card-visit-status'
+                >
+                  {visitLine}
+                </p>
+                {venueLine ? (
+                  <p
+                    className='mt-1 line-clamp-2 shrink-0 text-sm text-muted-foreground'
+                    data-testid='catalog-card-venue'
+                  >
+                    <HighlightedText text={venueLine} query={highlightQuery} />
+                  </p>
+                ) : null}
+                {visitDate ? (
+                  <p className='mt-1 text-xs text-muted-foreground'>{dateLine}</p>
+                ) : null}
+                <div className='mt-3 flex flex-wrap items-center gap-1.5'>
                   {event.region ? (
                     <span className='rounded-full bg-foreground px-2 py-0.5 text-xs font-medium text-background'>
                       {copy.region[event.region]}
@@ -180,23 +222,9 @@ export function EventStackCards({
                     </span>
                   ) : null}
                 </div>
-                <h2 className='line-clamp-2 text-base font-semibold tracking-tight text-foreground'>
-                  <HighlightedText text={event.title} query={highlightQuery} />
-                </h2>
-                <p className='mt-2 text-sm text-foreground'>{dateLine}</p>
-                {venueLine ? (
-                  <p className='mt-1 line-clamp-1 text-sm text-muted-foreground'>
-                    <HighlightedText text={venueLine} query={highlightQuery} />
-                  </p>
-                ) : null}
-                <p className='mt-1 text-sm text-foreground'>
+                <p className='mt-2 text-sm text-foreground'>
                   {catalogPriceLabel(event, locale)}
                 </p>
-                {event.listingSource ? (
-                  <p className='mt-1 line-clamp-1 text-xs text-muted-foreground'>
-                    {copy.catalogSourceLabel(event.listingSource)}
-                  </p>
-                ) : null}
                 {event.organizerName ? (
                   <p className='mt-1 line-clamp-1 text-xs text-muted-foreground'>
                     <HighlightedText
@@ -210,17 +238,6 @@ export function EventStackCards({
                 </p>
               </div>
             </Link>
-            {exhibitionAiSearchProvenanceHref(event.listingSource, locale, event) ? (
-              <div className='border-t border-border px-4 py-2'>
-                <ExhibitionDataProvenanceLink
-                  listingSource={event.listingSource}
-                  locale={locale}
-                  eventId={event.id}
-                  officialUrl={event.sourceUrl}
-                  dataTestId='catalog-card-data-provenance-link'
-                />
-              </div>
-            ) : null}
           </li>
         );
       })}

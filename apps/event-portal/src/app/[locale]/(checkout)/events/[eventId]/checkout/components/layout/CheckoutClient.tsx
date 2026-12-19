@@ -22,6 +22,8 @@ import { useToast } from '@/components';
 import { useEvent } from '@/libs/api/hooks';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import { eventSupportsRegistrationFlow } from '@/libs/catalog/session-sale';
+import { isExternalExhibitionEventId } from '@/libs/catalog/event-origin';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import {
   shouldShowOrderSummary,
   shouldShowPaymentSection,
@@ -135,7 +137,9 @@ export function CheckoutClient({
     );
   }
 
+  const copy = demoCopy(locale);
   const canRegister = eventSupportsRegistrationFlow(event);
+  const isExternal = isExternalExhibitionEventId(event.id);
 
   const showOrderSummary = shouldShowOrderSummary(event, selectedSession);
   const showPayment = shouldShowPaymentSection(
@@ -146,17 +150,34 @@ export function CheckoutClient({
 
   if (!canRegister) {
     return (
-      <div className='rounded-lg bg-white p-6 text-center shadow-md'>
-        <h2 className='text-lg font-semibold text-gray-900'>目前無法報名</h2>
+      <div
+        className='rounded-lg bg-white p-6 text-center shadow-md'
+        data-testid='checkout-unavailable'
+      >
+        <h2 className='text-lg font-semibold text-gray-900'>
+          {isExternal ? copy.checkoutExternalTitle : '目前無法報名'}
+        </h2>
         <p className='mt-2 text-sm text-gray-600'>
-          這場活動已舉辦、已下架，或售票已截止。請回到列表選其他場次。
+          {isExternal
+            ? copy.checkoutExternalLead
+            : '這場活動已舉辦、已下架，或售票已截止。請回到列表選其他場次。'}
         </p>
+        {isExternal && event.sourceUrl ? (
+          <a
+            href={event.sourceUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='mt-4 inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90'
+          >
+            {copy.goToOfficial}
+          </a>
+        ) : null}
       </div>
     );
   }
 
   return (
-    <div className='space-y-6 pb-24'>
+    <div className='space-y-6'>
       {/* 場次選擇 */}
       <SessionSelector event={event} />
 

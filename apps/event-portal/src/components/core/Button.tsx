@@ -27,22 +27,29 @@ export function Button({
 
   const handleClick = useCallback(
     async (e: MouseEvent<HTMLButtonElement>) => {
-      if (disabled || externalLoading || internalLoading || isProcessing || !onClick) {
+      if (disabled || externalLoading || !onClick) {
+        return;
+      }
+      if (debounceMs > 0 && (internalLoading || isProcessing)) {
         return;
       }
 
-      setIsProcessing(true);
-      setInternalLoading(true);
+      if (debounceMs > 0) {
+        setIsProcessing(true);
+        setInternalLoading(true);
+      }
 
       try {
         await onClick(e);
       } catch (error) {
         console.error('Button click error:', error);
       } finally {
-        setTimeout(() => {
-          setInternalLoading(false);
-          setIsProcessing(false);
-        }, debounceMs);
+        if (debounceMs > 0) {
+          setTimeout(() => {
+            setInternalLoading(false);
+            setIsProcessing(false);
+          }, debounceMs);
+        }
       }
     },
     [onClick, disabled, externalLoading, internalLoading, isProcessing, debounceMs]
@@ -53,7 +60,11 @@ export function Button({
       {...props}
       variant={variant === 'primary' ? 'default' : variant}
       onClick={handleClick}
-      disabled={disabled || isProcessing || externalLoading || internalLoading}
+      disabled={
+        disabled ||
+        externalLoading ||
+        (debounceMs > 0 && (isProcessing || internalLoading))
+      }
     />
   );
 }

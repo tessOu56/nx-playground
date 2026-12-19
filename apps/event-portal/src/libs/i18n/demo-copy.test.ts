@@ -71,6 +71,13 @@ describe('demo-copy', () => {
     assert.match(zh.notifyOnSaleBody, /不會發票或 QR/);
     assert.equal(zh.notifyWaitlistButton, '登記候補');
     assert.equal(zh.notifyOnSaleButton, '登記開賣通知');
+    assert.equal(zh.checkoutExternalTitle, '外部展覽');
+    assert.match(zh.checkoutNotifySelectSessionHint, /不會發票或 QR/);
+    assert.equal(zh.checkoutSelectTicketsTitle, '選擇票種');
+    assert.match(zh.checkoutIdentityOptional, /不必先登入/);
+    assert.match(zh.checkoutIdentityOptionalBind, /LINE 登入/);
+    assert.equal(zh.illustrativeCover.includes('示意'), true);
+    assert.equal(zh.visitDayClosed('2026-12-29'), '2026-12-29 當天休館');
     assert.equal(zh.notifyWaitlistConfirmed, '等待通知，尚未取得席次');
     assert.equal(zh.notifyWaitlistTitle, '登記候補通知');
     assert.match(zh.notifyWaitlistBody, /候補僅登記通知/);

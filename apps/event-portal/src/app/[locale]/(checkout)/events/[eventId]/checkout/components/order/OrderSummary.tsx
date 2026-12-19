@@ -9,6 +9,7 @@ import { EventStackHttpError } from '@nx-playground/api-client/event-stack';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import { useLocalizedRouter } from '@/libs/i18n';
 import { formatMoney } from '@/libs/money/currency';
+import { canStartLineLogin, useLiff } from '@/libs';
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import { useOrderStore } from '@/stores/orderStore';
@@ -32,6 +33,8 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const { addToast } = useToast();
   const createOrderMutation = useCreateOrder();
   const { isReady, isLiffIdentity } = useAttendeeUserId();
+  const { login, isInitialized } = useLiff();
+  const lineLoginReady = canStartLineLogin();
   const { setSelectedOrderId } = useOrderStore();
   const submissionIdempotencyKey = useRef<string | null>(null);
   const [recoveryRequestId, setRecoveryRequestId] = useState<string | null>(
@@ -63,7 +66,15 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
     isReady,
     canProceedToNext,
   });
-  const selectionHint = checkoutSelectionHintCopy(copy, totalAmount);
+  const eventHasPaidTickets = Boolean(
+    event.sessions?.some(session =>
+      session.tickets?.some(ticket => ticket.price > 0)
+    )
+  );
+  const selectionHint = checkoutSelectionHintCopy(
+    copy,
+    totalTickets > 0 ? totalAmount === 0 : !eventHasPaidTickets
+  );
 
   // 處理下一步導航
   const handleNextStep = async () => {
@@ -116,7 +127,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
 
   return (
     <div
-      className='sticky bottom-0 z-50 bg-white border-t shadow-lg p-4'
+      className='bg-white border-t shadow-lg p-4'
       data-testid='checkout-order-summary'
     >
       <div className='max-w-4xl mx-auto'>
@@ -206,7 +217,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
             : hasError
               ? '無法結帳'
               : !isReady
-                ? '載入身分中…'
+                ? copy.checkoutCtaLoadingIdentity
                 : copy.checkoutRegisterCtaLabel}
         </Button>
 
@@ -226,21 +237,44 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
           </p>
         ) : !isReady ? (
           <p className='text-xs text-gray-500 mt-2 text-center'>
-            正在確認參加者身分
+            {copy.checkoutIdentityLoading}
           </p>
-        ) : !isLiffIdentity ? (
-          <p className='text-xs text-amber-700 mt-2 text-center' data-testid='attendee-demo-identity'>
-            尚未 LINE 登入，訂單不會綁到 LINE 帳號
-          </p>
-        ) : showSelectionHint ? (
-          <p
-            id={CHECKOUT_REGISTER_HINT_ID}
-            className='text-xs text-gray-600 mt-2 text-center'
-            data-testid='checkout-register-selection-hint'
-          >
-            {selectionHint}
-          </p>
-        ) : null}
+        ) : (
+          <>
+            {showSelectionHint ? (
+              <p
+                id={CHECKOUT_REGISTER_HINT_ID}
+                className='text-xs text-gray-600 mt-2 text-center'
+                data-testid='checkout-register-selection-hint'
+              >
+                {selectionHint}
+              </p>
+            ) : null}
+            {!isLiffIdentity ? (
+              <div
+                className='mt-2 text-center'
+                data-testid='attendee-demo-identity'
+              >
+                <p className='text-xs text-amber-700'>
+                  {copy.checkoutIdentityOptional}
+                  {lineLoginReady && isInitialized
+                    ? ` ${copy.checkoutIdentityOptionalBind}`
+                    : ''}
+                </p>
+                {lineLoginReady && isInitialized ? (
+                  <button
+                    type='button'
+                    onClick={() => login()}
+                    className='mt-2 text-xs font-medium text-foreground underline underline-offset-2'
+                    data-testid='checkout-line-login'
+                  >
+                    {copy.lineLogin}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </>
+        )}
       </div>
     </div>
   );
