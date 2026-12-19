@@ -2,6 +2,8 @@
 
 Official event pages used for `libs/api-fixtures/src/events.json`. Dates are UTC ISO start/end in the fixture; verify local opening hours on the linked page.
 
+**Venue opening rules** (weekly closed days + venue-wide closure windows) live in `src/catalog/venue-schedules.ts` and are merged in `loadFixtureEvents()`. Only sources with `visitSchedule.hoursConfirmed: true` participate in `visitMode=open_that_day`; others remain `summaryOnly` until a template is added.
+
 | id | title | official URL | verified date |
 | --- | --- | --- | --- |
 | event_ext_tfam_ispy_love | I Spy Love，發現愛 | https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&id=816 | 2026-10-03 … 2027-02-21 |

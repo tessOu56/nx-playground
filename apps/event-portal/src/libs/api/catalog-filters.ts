@@ -114,6 +114,8 @@ export function matchesVisitDateFilter(
 ): boolean {
   if (!visitDate || !visitMode) return true;
   const hasSessions = (event.sessions?.length ?? 0) > 0;
+  const timeZone = regionTimeZone(event.region, event.timezone);
+  const visitSchedule = event.visitSchedule;
   return matchesCatalogVisitDate({
     visitDate,
     mode: visitMode,
@@ -122,6 +124,9 @@ export function matchesVisitDateFilter(
     closures: event.closures,
     summaryOnly: event.summaryOnly,
     hasSessions,
+    hoursConfirmed: visitSchedule?.hoursConfirmed,
+    weeklyClosedWeekdays: visitSchedule?.weeklyClosedWeekdays,
+    timeZone,
   });
 }
 

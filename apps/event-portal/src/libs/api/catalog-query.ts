@@ -26,7 +26,12 @@ const DATES: readonly DateFilter[] = [
 ];
 export const MAX_QUERY_TEXT = 80;
 
-export type CatalogEmptyKind = 'catalog' | 'search' | 'city' | 'ended';
+export type CatalogEmptyKind =
+  | 'catalog'
+  | 'search'
+  | 'city'
+  | 'ended'
+  | 'visitOpenThatDay';
 
 function first(value: string | string[] | undefined | null): string {
   if (Array.isArray(value)) return value[0] ?? '';
@@ -180,6 +185,13 @@ export function catalogEmptyKind({
   query: CatalogQuery;
 }): CatalogEmptyKind | null {
   if (filtered > 0) return null;
+  if (
+    query.visitDate &&
+    query.visitMode === 'open_that_day' &&
+    total > 0
+  ) {
+    return 'visitOpenThatDay';
+  }
   if (total === 0) return 'catalog';
   const hasSearch = query.q.length > 0 || query.category.length > 0;
   if (!hasSearch && query.dates === 'past') return 'ended';

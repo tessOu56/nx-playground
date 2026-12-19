@@ -132,6 +132,11 @@ export interface Event {
   summaryOnly?: boolean;
   /** Official closure windows from catalog data (optional) */
   closures?: EventClosureSchedule;
+  /** Structured venue open/closed rules when hours are confirmed in fixtures */
+  visitSchedule?: {
+    hoursConfirmed: boolean;
+    weeklyClosedWeekdays?: number[];
+  };
   /** Legacy mock-only field */
   registrationFormTemplate?: unknown;
 }

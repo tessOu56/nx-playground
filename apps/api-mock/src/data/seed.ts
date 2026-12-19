@@ -1,5 +1,8 @@
-import type { EventRecord, UserRecord } from '@nx-playground/api-fixtures';
-import eventsJson from './events.json' with { type: 'json' };
+import {
+  loadFixtureEvents,
+  type EventRecord,
+  type UserRecord,
+} from '@nx-playground/api-fixtures';
 
 export const usersSeed: { users: UserRecord[] } = {
   users: [
@@ -30,5 +33,7 @@ export const usersSeed: { users: UserRecord[] } = {
 export const eventsSeed: {
   events: Omit<EventRecord, 'createdAt' | 'updatedAt'>[];
 } = {
-  events: eventsJson.events as Omit<EventRecord, 'createdAt' | 'updatedAt'>[],
+  events: loadFixtureEvents().map(
+    ({ createdAt: _createdAt, updatedAt: _updatedAt, ...event }) => event
+  ),
 };

@@ -403,7 +403,7 @@ export function EventCatalog({
             }}
           />
           {filters.visitDate ? (
-            <div className='flex flex-wrap gap-2 pt-1'>
+            <div className='flex min-w-0 flex-wrap gap-2 pt-1'>
               {(
                 [
                   ['within_run', copy.visitModeWithinRun],
@@ -538,6 +538,12 @@ export function EventCatalog({
             emptyQuery={filters}
             highlightQuery={filters.q}
             onClearFilters={hasActiveFilters ? clearFilters : undefined}
+            onViewWithinRun={
+              emptyKind === 'visitOpenThatDay' && filters.visitDate
+                ? () =>
+                    setFilters({ visitMode: 'within_run' as VisitDateMode }, 'push')
+                : undefined
+            }
           />
         ) : null}
       </div>

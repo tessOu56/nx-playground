@@ -1,4 +1,4 @@
-import type { EventClosureSchedule } from './closure.js';
+import type { EventClosureSchedule } from './closure';
 
 export type CatalogVisitDateMode = 'within_run' | 'open_that_day';
 
@@ -33,10 +33,46 @@ export type VisitScheduleSignals = {
   summaryOnly?: boolean;
   /** Ticketed sessions imply scheduled opening */
   hasSessions?: boolean;
+  /** From catalog `visitSchedule.hoursConfirmed` after venue template merge */
+  hoursConfirmed?: boolean;
 };
+
+const WEEKDAY_SHORT_TO_INDEX: Record<string, number> = {
+  Sun: 0,
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6,
+};
+
+/** 0 = Sunday … 6 = Saturday for a local ISO calendar date in the given IANA zone. */
+export function isoWeekdayInTimeZone(isoDate: string, timeZone: string): number {
+  if (!isIsoDate(isoDate)) return NaN;
+  const noon = new Date(`${isoDate}T12:00:00.000Z`);
+  const short = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    weekday: 'short',
+  }).format(noon);
+  const key = short.replace(/\./g, '').slice(0, 3);
+  return WEEKDAY_SHORT_TO_INDEX[key] ?? NaN;
+}
+
+export function isWeeklyClosedWeekday(
+  isoDate: string,
+  timeZone: string,
+  weeklyClosedWeekdays: number[] | undefined
+): boolean {
+  if (!weeklyClosedWeekdays?.length) return false;
+  const weekday = isoWeekdayInTimeZone(isoDate, timeZone);
+  if (Number.isNaN(weekday)) return false;
+  return weeklyClosedWeekdays.includes(weekday);
+}
 
 export function isVisitScheduleKnown(signals: VisitScheduleSignals): boolean {
   if (signals.hasSessions) return true;
+  if (signals.hoursConfirmed) return true;
   if (signals.closures?.periods.length) return true;
   if (signals.summaryOnly) return false;
   return true;
@@ -50,6 +86,9 @@ export function matchesCatalogVisitDate(input: {
   closures?: EventClosureSchedule;
   summaryOnly?: boolean;
   hasSessions?: boolean;
+  hoursConfirmed?: boolean;
+  weeklyClosedWeekdays?: number[];
+  timeZone?: string;
 }): boolean {
   const {
     visitDate,
@@ -59,6 +98,9 @@ export function matchesCatalogVisitDate(input: {
     closures,
     summaryOnly,
     hasSessions,
+    hoursConfirmed,
+    weeklyClosedWeekdays,
+    timeZone = 'UTC',
   } = input;
   if (!isIsoDate(visitDate)) return true;
   if (!isIsoDate(runStartDate) || !isIsoDate(runEndDate)) return false;
@@ -69,9 +111,16 @@ export function matchesCatalogVisitDate(input: {
       closures,
       summaryOnly,
       hasSessions,
+      hoursConfirmed,
     })
   ) {
     return false;
   }
-  return !isIsoDateInClosureSchedule(closures, visitDate);
+  if (isIsoDateInClosureSchedule(closures, visitDate)) return false;
+  if (
+    isWeeklyClosedWeekday(visitDate, timeZone, weeklyClosedWeekdays)
+  ) {
+    return false;
+  }
+  return true;
 }

@@ -97,6 +97,10 @@ describe('searchExhibitions sample fallback', () => {
     assert.equal(zh.source, 'sample');
     assert.equal(ja.source, 'sample');
     assert.ok(zh.items.length < catalogTotal);
+    assert.ok(
+      zh.items.length >= 5,
+      `expected confirmed open exhibitions on 2026-12-29, got ${zh.items.length}`
+    );
     assert.deepEqual(
       zh.items.map(item => item.id).sort(),
       ja.items.map(item => item.id).sort()

@@ -73,8 +73,12 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
 - `visitMode=open_that_day`（venue 當地曆日）必須 **全部** 成立才列入：
   1. `visitDate` 落在展期 `runStartDate…runEndDate`（IANA timezone 換算）。
   2. 不在 `closures.periods` 休館區間內。
-  3. 非「未知開館日」：`summaryOnly` 且無 `sessions`、無 `closures` 之外部 scrape **不** 列入；有場次或結構化休館曆則可評估。
-  4. SSR（`events/page.tsx` → `loadPortalCatalog`）與 client `/api/exhibitions/search` 共用同一 predicate，避免 reload 後回到未過濾的 39 筆。
+  3. 不在 `visitSchedule.weeklyClosedWeekdays` 定休日（venue 時區 `isoWeekdayInTimeZone`）。
+  4. 非「未知開館日」：`summaryOnly` 且無 `sessions`、無 `closures`、無 `visitSchedule.hoursConfirmed` 之外部 scrape **不** 列入。
+  5. SSR（`events/page.tsx` → `loadPortalCatalog`）與 client `/api/exhibitions/search` 共用同一 predicate，避免 reload 後回到未過濾的 39 筆。
+- **開館資料 SSOT**：`libs/api-fixtures/src/catalog/venue-schedules.ts`（`VENUE_SCHEDULE_BY_SOURCE`）依 `data.source` 合併 `visitSchedule`、`closures`，並在 `loadFixtureEvents()` 寫入 seed；未收錄的來源維持 `summaryOnly`（誠實排除於 `open_that_day`）。維護索引見 `libs/api-fixtures/SOURCES.md`。
+- **0 筆空狀態**：`catalogEmptyKind` → `visitOpenThatDay`；`CatalogEmpty` 顯示「沒有確認當天開館的展覽」＋ primary CTA「查看在展期內的展覽」（保留 `visitDate` 與其他篩選，僅將 `visitMode` 改為 `within_run`）。
+- **除錯**：比對單筆 `matchesCatalogVisitDate` 輸入（run 邊界、`closures`、`weeklyClosedWeekdays`、`hoursConfirmed`）；回歸測試 `libs/api-fixtures/src/catalog/fixture-visit-audit.test.ts`（`2026-12-26` / `2026-12-29`）；Playwright `e2e/acceptance-a-visit-date.spec.ts`。
 - `within_run` 僅檢查展期；`all` / 未帶參數不套用參觀日。
 
 **Checkout「參加」CTA**
