@@ -123,11 +123,24 @@ export function catalogHrefStorageKey(locale: string): string {
   return `nx-catalog:${locale}`;
 }
 
+export const CATALOG_QUERY_STORAGE_KEY = 'nx-catalog-query';
+
+function catalogHrefFromStoredQuery(locale: string, stored: string): string | null {
+  const query = parseCatalogQuery(new URLSearchParams(stored));
+  const href = catalogHref(locale, query);
+  return isCatalogHref(locale, href) ? href : null;
+}
+
 export function rememberCatalogHref(locale: string, href: string): void {
   if (typeof sessionStorage === 'undefined') return;
   if (!isCatalogHref(locale, href)) return;
   try {
     sessionStorage.setItem(catalogHrefStorageKey(locale), href);
+    const queryIndex = href.indexOf('?');
+    sessionStorage.setItem(
+      CATALOG_QUERY_STORAGE_KEY,
+      queryIndex >= 0 ? href.slice(queryIndex + 1) : ''
+    );
   } catch {
     /* private mode / quota */
   }
@@ -139,6 +152,11 @@ export function readRememberedCatalogHref(
 ): string {
   if (typeof sessionStorage === 'undefined') return fallback;
   try {
+    const storedQuery = sessionStorage.getItem(CATALOG_QUERY_STORAGE_KEY);
+    if (storedQuery !== null) {
+      const href = catalogHrefFromStoredQuery(locale, storedQuery);
+      if (href) return href;
+    }
     const stored = sessionStorage.getItem(catalogHrefStorageKey(locale));
     if (stored && isCatalogHref(locale, stored)) return stored;
   } catch {

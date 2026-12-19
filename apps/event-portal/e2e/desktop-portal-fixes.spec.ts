@@ -86,6 +86,27 @@ test.describe('Desktop portal E2E regressions', () => {
     );
   });
 
+  test('detail back link keeps filters after switching language', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(
+      '/zh-TW/events?city=TOKYO&visitDate=2026-12-29&visitMode=within_run',
+      { waitUntil: 'domcontentloaded' }
+    );
+    await expect(
+      page.getByTestId('catalog-results').locator('li').first()
+    ).toBeVisible();
+    await page.getByRole('link', { name: /查看詳情/ }).first().click();
+    await page.getByRole('link', { name: 'EN', exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/events\/[^/?]+/);
+    await page.getByRole('link', { name: 'Back to exhibitions' }).click();
+    await expect(page).toHaveURL(/\/en\/events\?/);
+    await expect(page).toHaveURL(/city=TOKYO/);
+    await expect(page).toHaveURL(/visitDate=2026-12-29/);
+    await expect(page).toHaveURL(/visitMode=within_run/);
+  });
+
   test('clear filters after returning from a dated list resets city and date', async ({
     page,
   }) => {

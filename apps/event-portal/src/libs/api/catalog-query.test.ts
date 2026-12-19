@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  CATALOG_QUERY_STORAGE_KEY,
   catalogEmptyKind,
   catalogHref,
   catalogPath,
@@ -11,6 +12,8 @@ import {
   parseCatalogQuery,
   parseCityFilter,
   parseDateFilter,
+  readRememberedCatalogHref,
+  rememberCatalogHref,
   sameCatalogQuery,
 } from './catalog-query';
 
@@ -102,6 +105,41 @@ describe('catalog-query', () => {
     assert.equal(isCatalogHref('zh-TW', '/zh-TW/events?q=mori&city=TOKYO'), true);
     assert.equal(isCatalogHref('zh-TW', '/zh-TW/events/event_ext_mori_mariko_sansan'), false);
     assert.equal(isCatalogHref('zh-TW', '//evil.example/zh-TW/events'), false);
+  });
+
+  it('restores the remembered catalog query after the locale changes', () => {
+    const memory = new Map<string, string>();
+    const previous = globalThis.sessionStorage;
+    Object.defineProperty(globalThis, 'sessionStorage', {
+      configurable: true,
+      value: {
+        getItem: (key: string) => memory.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          memory.set(key, value);
+        },
+      },
+    });
+    try {
+      rememberCatalogHref(
+        'zh-TW',
+        '/zh-TW/events?city=TOKYO&visitDate=2026-12-29&visitMode=within_run'
+      );
+      assert.equal(
+        memory.get(CATALOG_QUERY_STORAGE_KEY),
+        'city=TOKYO&visitDate=2026-12-29&visitMode=within_run'
+      );
+      assert.equal(
+        readRememberedCatalogHref('en', '/en/events'),
+        '/en/events?city=TOKYO&visitDate=2026-12-29&visitMode=within_run'
+      );
+      rememberCatalogHref('en', '/en/events');
+      assert.equal(readRememberedCatalogHref('zh-TW', '/zh-TW/events'), '/zh-TW/events');
+    } finally {
+      Object.defineProperty(globalThis, 'sessionStorage', {
+        configurable: true,
+        value: previous,
+      });
+    }
   });
 
   it('uses visit-open empty state when open_that_day filters everything', () => {
