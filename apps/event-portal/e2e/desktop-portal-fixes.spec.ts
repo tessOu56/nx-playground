@@ -101,6 +101,7 @@ test.describe('Desktop portal E2E regressions', () => {
       page.getByTestId('catalog-results').locator('li').first()
     ).toBeVisible();
     await page.getByRole('link', { name: /查看詳情/ }).first().click();
+    await expect(page).toHaveURL(/\/zh-TW\/events\/[^/?]+/);
     await page.getByRole('link', { name: 'EN', exact: true }).click();
     await expect(page).toHaveURL(/\/en\/events\/[^/?]+/);
     await page.getByRole('link', { name: 'Back to exhibitions' }).click();
