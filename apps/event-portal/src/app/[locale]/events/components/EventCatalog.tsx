@@ -106,6 +106,9 @@ export function EventCatalog({
   const [error, setError] = useState<CatalogSearchErrorKind | null>(null);
   const [retryAfterSec, setRetryAfterSec] = useState<number | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
+  const advancedFilterActive =
+    filters.dates !== 'all' || filters.category.length > 0;
+  const [advancedOpen, setAdvancedOpen] = useState(advancedFilterActive);
   const filtersRef = useRef(filters);
   const pendingQuery = useRef<CatalogQuery | null>(null);
   const queryEpoch = useRef(0);
@@ -133,6 +136,10 @@ export function EventCatalog({
     setSlow(false);
     setError(null);
   }, [events]);
+
+  useEffect(() => {
+    if (advancedFilterActive) setAdvancedOpen(true);
+  }, [advancedFilterActive]);
 
   useEffect(() => {
     if (skipUrlSync.current) {
@@ -480,54 +487,77 @@ export function EventCatalog({
           ) : null}
         </fieldset>
 
-          <div className='grid gap-3 sm:grid-cols-2 lg:contents'>
-          <div className='lg:min-w-[10.5rem]'>
-            <label
-              htmlFor='event-dates'
-              className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
+          <div className='lg:contents'>
+            <button
+              type='button'
+              className='flex min-h-11 w-full items-center justify-between rounded-md border border-border bg-card px-3 text-sm font-medium text-foreground lg:hidden'
+              aria-expanded={advancedOpen}
+              aria-controls='catalog-advanced-filters'
+              data-testid='catalog-advanced-filters-toggle'
+              onClick={() => setAdvancedOpen(open => !open)}
             >
-              {copy.filterStatus}
-            </label>
-            <select
-              id='event-dates'
-              value={filters.dates}
-              onChange={event =>
-                setFilters({ dates: event.target.value as DateFilter }, 'push')
+              <span>{copy.advancedFilters}</span>
+              <span aria-hidden='true'>{advancedOpen ? '−' : '+'}</span>
+            </button>
+            <div
+              id='catalog-advanced-filters'
+              className={
+                advancedOpen
+                  ? 'mt-3 grid gap-3 sm:grid-cols-2 lg:contents'
+                  : 'hidden lg:contents'
               }
-              className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
             >
-              <option value='all'>{copy.allEvents}</option>
-              <option value='now'>{copy.nowShowing}</option>
-              <option value='upcoming'>{copy.upcoming}</option>
-              <option value='month'>{copy.thisMonth}</option>
-              <option value='past'>{copy.pastEvents}</option>
-            </select>
-          </div>
-          {categories.length > 0 ? (
-            <div className='lg:min-w-[10.5rem]'>
-              <label
-                htmlFor='event-category'
-                className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
-              >
-                {copy.filterCategory}
-              </label>
-              <select
-                id='event-category'
-                value={catalogCategoryKey(filters.category)}
-                onChange={event =>
-                  setFilters({ category: event.target.value }, 'push')
-                }
-                className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
-              >
-                <option value=''>{copy.allCategories}</option>
-                {categories.map(item => (
-                  <option key={item.value} value={item.value}>
-                    {item.label}
-                  </option>
-                ))}
-              </select>
+              <div className='lg:min-w-[10.5rem]'>
+                <label
+                  htmlFor='event-dates'
+                  className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
+                >
+                  {copy.filterStatus}
+                </label>
+                <select
+                  id='event-dates'
+                  value={filters.dates}
+                  onChange={event =>
+                    setFilters(
+                      { dates: event.target.value as DateFilter },
+                      'push'
+                    )
+                  }
+                  className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
+                >
+                  <option value='all'>{copy.allEvents}</option>
+                  <option value='now'>{copy.nowShowing}</option>
+                  <option value='upcoming'>{copy.upcoming}</option>
+                  <option value='month'>{copy.thisMonth}</option>
+                  <option value='past'>{copy.pastEvents}</option>
+                </select>
+              </div>
+              {categories.length > 0 ? (
+                <div className='lg:min-w-[10.5rem]'>
+                  <label
+                    htmlFor='event-category'
+                    className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
+                  >
+                    {copy.filterCategory}
+                  </label>
+                  <select
+                    id='event-category'
+                    value={catalogCategoryKey(filters.category)}
+                    onChange={event =>
+                      setFilters({ category: event.target.value }, 'push')
+                    }
+                    className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
+                  >
+                    <option value=''>{copy.allCategories}</option>
+                    {categories.map(item => (
+                      <option key={item.value} value={item.value}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
             </div>
-          ) : null}
           </div>
         </div>
 

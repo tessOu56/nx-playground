@@ -551,6 +551,7 @@ export function demoCopy(locale: string | undefined) {
     filterStatus: t(locale, '會期', 'Dates', '会期'),
     filterCity: t(locale, '城市', 'City', '都市'),
     filterCategory: t(locale, '類型', 'Category', 'ジャンル'),
+    advancedFilters: t(locale, '進階篩選', 'More filters', '詳細な絞り込み'),
     allEvents: t(locale, '全部', 'All', 'すべて'),
     allCities: t(locale, '全部城市', 'All cities', 'すべての都市'),
     allCategories: t(locale, '全部類型', 'All categories', 'すべてのジャンル'),

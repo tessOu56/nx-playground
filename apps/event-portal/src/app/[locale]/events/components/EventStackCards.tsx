@@ -160,9 +160,9 @@ export function EventStackCards({
             <Link
               href={`/${locale}/events/${event.id}`}
               aria-label={`${event.title} — ${copy.viewDetails}`}
-              className='catalog-card group block flex-1 text-left'
+              className='catalog-card group flex flex-1 flex-col text-left'
             >
-              <div className='relative aspect-[16/9] overflow-hidden bg-muted'>
+              <div className='relative order-2 aspect-[16/9] overflow-hidden bg-muted md:order-1'>
                 <Image
                   src={event.image}
                   alt=''
@@ -181,7 +181,7 @@ export function EventStackCards({
                   </p>
                 ) : null}
               </div>
-              <div className='flex flex-1 flex-col p-4'>
+              <div className='order-1 flex flex-1 flex-col p-4 md:order-2'>
                 <div className='mb-3 flex flex-wrap items-center gap-1.5'>
                   {visitBadge ? (
                     <span
@@ -220,7 +220,7 @@ export function EventStackCards({
                     </span>
                   ) : null}
                 </div>
-                <h2 className='line-clamp-2 min-h-12 shrink-0 text-base font-semibold leading-6 tracking-tight text-foreground'>
+                <h2 className='break-words text-base font-semibold leading-6 tracking-tight text-foreground'>
                   <HighlightedText text={event.title} query={highlightQuery} />
                 </h2>
                 <p

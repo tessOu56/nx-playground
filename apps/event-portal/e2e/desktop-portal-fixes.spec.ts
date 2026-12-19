@@ -223,6 +223,49 @@ test.describe('Desktop portal E2E regressions', () => {
     ).toBeVisible();
   });
 
+  test('narrow catalog shows full titles and keeps date filters advanced', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/zh-TW/events', { waitUntil: 'networkidle' });
+    await expect(page.locator('#event-dates')).toBeHidden();
+    await expect(
+      page.getByTestId('catalog-advanced-filters-toggle')
+    ).toBeVisible();
+    const firstTitle = page
+      .getByTestId('catalog-results')
+      .locator('li')
+      .first()
+      .locator('h2');
+    await expect(firstTitle).toBeVisible();
+    const titleBox = await firstTitle.boundingBox();
+    expect(titleBox && titleBox.y + titleBox.height).toBeLessThanOrEqual(844);
+    const cards = page.getByTestId('catalog-results').locator('li');
+    const sample = Math.min(9, await cards.count());
+    for (let index = 0; index < sample; index += 1) {
+      const metrics = await cards.nth(index).locator('h2').evaluate(node => ({
+        scroll: node.scrollHeight,
+        client: node.clientHeight,
+      }));
+      expect(metrics.scroll).toBeLessThanOrEqual(metrics.client + 1);
+    }
+    await page.setViewportSize({ width: 320, height: 700 });
+    const traveler = page
+      .getByTestId('catalog-results')
+      .locator('h2')
+      .filter({ hasText: '王雅慧：旅行者' })
+      .first();
+    await expect(traveler).toBeVisible();
+    const travelerHeight = await traveler.evaluate(
+      node => node.getBoundingClientRect().height
+    );
+    expect(travelerHeight).toBeGreaterThanOrEqual(24);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByTestId('catalog-advanced-filters-toggle').click();
+    await expect(page.locator('#event-dates')).toBeVisible();
+    await expect(page.locator('#event-category')).toBeVisible();
+  });
+
   test('desktop filter bar leaves first result row above the fold', async ({
     page,
   }) => {
