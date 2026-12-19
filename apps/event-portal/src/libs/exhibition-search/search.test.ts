@@ -207,6 +207,37 @@ describe('searchExhibitions postgres hybrid fallback', () => {
     assert.ok(result.items.length < allDocs.length);
   });
 
+  it('ranks active Taipei/Tokyo catalog rows before ended legacy events', async () => {
+    delete process.env.DATABASE_URL;
+    const result = await searchExhibitions({
+      keyword: '',
+      dateMode: 'all',
+      now: new Date('2027-01-15T00:00:00.000Z'),
+      limit: 48,
+    });
+    assert.equal(result.source, 'sample');
+    assert.ok(result.items.length >= 3);
+    const first = result.items[0]?.id;
+    assert.notEqual(first, 'event_summer');
+    const summerIndex = result.items.findIndex(
+      item => item.id === 'event_summer'
+    );
+    if (summerIndex >= 0) {
+      const firstFeatured = result.items.findIndex(
+        item =>
+          item.endDate >= new Date('2027-01-15T00:00:00.000Z') &&
+          (item.region === 'TAIPEI' || item.region === 'TOKYO')
+      );
+      assert.ok(firstFeatured >= 0);
+      assert.ok(summerIndex > firstFeatured);
+    }
+    assert.ok(
+      result.items
+        .slice(0, 5)
+        .some(item => item.region === 'TAIPEI' || item.region === 'TOKYO')
+    );
+  });
+
   it('retries FTS-only when hybrid SQL fails', async () => {
     process.env.DATABASE_URL = 'postgresql://example/event_stack';
     const calls: Array<unknown> = [];

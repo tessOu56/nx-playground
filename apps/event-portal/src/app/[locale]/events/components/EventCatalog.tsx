@@ -45,7 +45,7 @@ import type { Event } from '@/types';
 
 function chipClass(active: boolean): string {
   return [
-    'min-h-11 rounded-full px-3 py-1.5 text-sm font-medium transition-colors motion-reduce:transition-none sm:min-h-9',
+    'min-h-11 rounded-full px-3 py-1.5 text-sm font-medium transition-colors motion-reduce:transition-none sm:min-h-9 lg:min-h-8 lg:px-2.5 lg:py-1 lg:text-xs',
     active
       ? 'bg-foreground text-background'
       : 'bg-card text-foreground ring-1 ring-inset ring-border hover:bg-muted',
@@ -279,18 +279,19 @@ export function EventCatalog({
   return (
     <div className='space-y-6'>
       <form
-        className='space-y-4'
+        className='space-y-3 lg:space-y-2'
         role='search'
         aria-label={copy.searchEvents}
+        data-testid='catalog-filter-bar'
         onSubmit={event => {
           event.preventDefault();
           flushSearch();
         }}
       >
-        <div>
+        <div className='lg:max-w-xl'>
           <label
             htmlFor='event-search'
-            className='mb-1.5 block text-sm font-medium text-foreground'
+            className='mb-1 block text-sm font-medium text-foreground lg:sr-only'
           >
             {copy.searchEvents}
           </label>
@@ -338,7 +339,7 @@ export function EventCatalog({
               </button>
             ) : null}
           </div>
-          <div className='mt-1.5 flex items-start justify-between gap-3'>
+          <div className='mt-1 flex items-start justify-between gap-3 lg:hidden'>
             <p
               id='event-search-hint'
               className='text-xs leading-5 text-muted-foreground'
@@ -356,11 +357,12 @@ export function EventCatalog({
           </div>
         </div>
 
-        <fieldset className='space-y-2'>
-          <legend className='text-sm font-medium text-foreground'>
+        <div className='lg:flex lg:flex-wrap lg:items-end lg:gap-3'>
+        <fieldset className='space-y-1.5 lg:min-w-0 lg:flex-1 lg:space-y-1'>
+          <legend className='text-sm font-medium text-foreground lg:text-xs'>
             {copy.filterCity}
           </legend>
-          <div className='flex flex-wrap gap-2'>
+          <div className='flex flex-wrap gap-1.5 lg:gap-1'>
             {(
               [
                 ['all', copy.allCities],
@@ -381,8 +383,8 @@ export function EventCatalog({
           </div>
         </fieldset>
 
-        <fieldset className='space-y-2'>
-          <legend className='text-sm font-medium text-foreground'>
+        <fieldset className='space-y-1.5 lg:min-w-[11rem] lg:space-y-1'>
+          <legend className='text-sm font-medium text-foreground lg:text-xs'>
             {copy.filterVisitDate}
           </legend>
           <DatePicker
@@ -403,7 +405,7 @@ export function EventCatalog({
             }}
           />
           {filters.visitDate ? (
-            <div className='flex min-w-0 flex-wrap gap-2 pt-1'>
+            <div className='flex min-w-0 flex-wrap gap-1.5 pt-1 lg:gap-1'>
               {(
                 [
                   ['within_run', copy.visitModeWithinRun],
@@ -435,20 +437,11 @@ export function EventCatalog({
           ) : null}
         </fieldset>
 
-        {filters.visitDate ? (
-          <p
-            className='rounded-md border border-border bg-muted px-3 py-2 text-sm font-medium text-foreground'
-            data-testid='catalog-visit-filter-active'
-          >
-            {copy.activeVisitFilter(filters.visitDate, visitModeLabel)}
-          </p>
-        ) : null}
-
-        <div className='grid gap-4 sm:grid-cols-2'>
-          <div>
+          <div className='grid gap-3 sm:grid-cols-2 lg:contents'>
+          <div className='lg:min-w-[10.5rem]'>
             <label
               htmlFor='event-dates'
-              className='mb-1.5 block text-sm font-medium text-foreground'
+              className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
             >
               {copy.filterStatus}
             </label>
@@ -458,7 +451,7 @@ export function EventCatalog({
               onChange={event =>
                 setFilters({ dates: event.target.value as DateFilter }, 'push')
               }
-              className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm'
+              className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
             >
               <option value='all'>{copy.allEvents}</option>
               <option value='now'>{copy.nowShowing}</option>
@@ -468,10 +461,10 @@ export function EventCatalog({
             </select>
           </div>
           {categories.length > 0 ? (
-            <div>
+            <div className='lg:min-w-[10.5rem]'>
               <label
                 htmlFor='event-category'
-                className='mb-1.5 block text-sm font-medium text-foreground'
+                className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
               >
                 {copy.filterCategory}
               </label>
@@ -481,7 +474,7 @@ export function EventCatalog({
                 onChange={event =>
                   setFilters({ category: event.target.value }, 'push')
                 }
-                className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm'
+                className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
               >
                 <option value=''>{copy.allCategories}</option>
                 {categories.map(item => (
@@ -492,7 +485,17 @@ export function EventCatalog({
               </select>
             </div>
           ) : null}
+          </div>
         </div>
+
+        {filters.visitDate ? (
+          <p
+            className='rounded-md border border-border bg-muted px-3 py-2 text-sm font-medium text-foreground lg:py-1.5 lg:text-xs'
+            data-testid='catalog-visit-filter-active'
+          >
+            {copy.activeVisitFilter(filters.visitDate, visitModeLabel)}
+          </p>
+        ) : null}
       </form>
 
       <div className='flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground'>

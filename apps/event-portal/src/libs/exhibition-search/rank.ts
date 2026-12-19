@@ -5,6 +5,7 @@ import {
   resolveCatalogVisitSchedule,
 } from '@nx-playground/api-fixtures';
 
+import { compareDefaultCatalogHits } from './portal-discovery-sort';
 import { diceCoefficient, exhibitionSearchTokens } from './tokenize';
 import type {
   ExhibitionDocument,
@@ -200,9 +201,13 @@ export function rankDocuments(
     scored.push({ ...doc, rank });
   }
 
+  const now = input.now ?? new Date();
   scored.sort((a, b) => {
-    if (b.rank !== a.rank) return b.rank - a.rank;
-    return a.startDate.getTime() - b.startDate.getTime();
+    if (keyword) {
+      if (b.rank !== a.rank) return b.rank - a.rank;
+      return a.startDate.getTime() - b.startDate.getTime();
+    }
+    return compareDefaultCatalogHits(a, b, now);
   });
   return scored.slice(0, limit);
 }

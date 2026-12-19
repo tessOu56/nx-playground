@@ -179,10 +179,23 @@ export function demoCopy(locale: string | undefined) {
     checkoutRegisterCtaLabel: t(locale, '參加', 'Register', '参加する'),
     checkoutRegisterSelectionHint: t(
       locale,
-      '請先在上方選取場次與票數，即可繼續報名',
-      'Select a session and ticket quantity above to continue.',
-      '上で日時と枚数を選ぶと申し込みできます。'
+      '請先在上方選取場次與票數，並選擇付款方式，即可繼續報名',
+      'Select a session, ticket quantity, and payment method above to continue.',
+      '上で日時・枚数・支払い方法を選ぶと申し込みできます。'
     ),
+    checkoutRegisterSelectionHintFree: t(
+      locale,
+      '請先在上方選取場次與票數，即可繼續免費報名',
+      'Select a session and ticket quantity above to complete free registration.',
+      '上で日時と枚数を選ぶと無料申込を続けられます。'
+    ),
+    checkoutFreeRegistrationNote: t(
+      locale,
+      '免費報名：確認後會發電子票，無需現場付費或選擇付款方式。',
+      'Free registration: you’ll receive an e-ticket after confirming—no pay-on-site step.',
+      '無料申込：確定後に電子チケットを発行します。現地払いや支払い方法の選択は不要です。'
+    ),
+    checkoutOrderTotalFree: t(locale, '免費', 'Free', '無料'),
     ticketsPendingDetail: t(
       locale,
       '票種上架後開放報名',

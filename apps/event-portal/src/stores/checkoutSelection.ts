@@ -140,7 +140,18 @@ export function shouldShowOrderSummary(
 
 export function shouldShowPaymentSection(
   event: Event,
-  selectedSession: string | null
+  selectedSession: string | null,
+  selectedTickets: Record<string, number> = {}
 ): boolean {
-  return shouldShowOrderSummary(event, selectedSession);
+  if (!shouldShowOrderSummary(event, selectedSession)) return false;
+  return getScopedTotalAmount(event, selectedSession, selectedTickets) > 0;
+}
+
+export function checkoutRequiresPaymentMethod(
+  event: Event,
+  selectedSession: string | null,
+  selectedTickets: Record<string, number>
+): boolean {
+  if (!shouldShowOrderSummary(event, selectedSession)) return false;
+  return getScopedTotalAmount(event, selectedSession, selectedTickets) > 0;
 }

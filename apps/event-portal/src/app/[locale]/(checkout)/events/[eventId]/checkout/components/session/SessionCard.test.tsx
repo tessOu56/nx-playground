@@ -35,6 +35,7 @@ const mockSession = {
 
 const baseProps = {
   groupName: 'test-sessions',
+  displayName: mockSession.name,
   statusLabel: '剩餘 50 張',
 };
 

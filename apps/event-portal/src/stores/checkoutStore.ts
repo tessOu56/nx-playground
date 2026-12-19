@@ -158,10 +158,15 @@ const createCheckoutStore = () => {
           },
 
           canProceed: (event: Event) => {
-            const { selectedSession, selectedPaymentMethod } = get();
+            const { selectedSession, selectedPaymentMethod, selectedTickets } =
+              get();
             const totalTickets = get().getTotalTickets(event);
+            const totalAmount = get().getTotalAmount(event);
+            const needsPayment = totalAmount > 0;
             return Boolean(
-              selectedSession && totalTickets > 0 && selectedPaymentMethod
+              selectedSession &&
+                totalTickets > 0 &&
+                (!needsPayment || selectedPaymentMethod)
             );
           },
 
