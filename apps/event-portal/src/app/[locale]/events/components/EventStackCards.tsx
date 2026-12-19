@@ -1,9 +1,10 @@
 import Link from 'next/link';
 
 import { CatalogEmpty } from './CatalogEmpty';
-import { aiSearchCatalogProvenanceUrlForListingSource } from '@nx-playground/constants';
-
-import { ExhibitionDataProvenanceLink } from '@/components/catalog/ExhibitionDataProvenanceLink';
+import {
+  ExhibitionDataProvenanceLink,
+  exhibitionAiSearchProvenanceHref,
+} from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
 import { highlightSegments } from '@/libs/api/catalog-highlight';
 import type { CatalogEmptyKind, CatalogQuery } from '@/libs/api/catalog-query';
@@ -209,11 +210,13 @@ export function EventStackCards({
                 </p>
               </div>
             </Link>
-            {aiSearchCatalogProvenanceUrlForListingSource(event.listingSource) ? (
+            {exhibitionAiSearchProvenanceHref(event.listingSource, locale, event) ? (
               <div className='border-t border-border px-4 py-2'>
                 <ExhibitionDataProvenanceLink
                   listingSource={event.listingSource}
                   locale={locale}
+                  eventId={event.id}
+                  officialUrl={event.sourceUrl}
                   dataTestId='catalog-card-data-provenance-link'
                 />
               </div>

@@ -98,6 +98,8 @@ export function ExhibitionActions({
         <ExhibitionDataProvenanceLink
           listingSource={event.listingSource}
           locale={locale}
+          eventId={event.id}
+          officialUrl={event.sourceUrl}
           dataTestId={
             e2eAnchor ? 'exhibition-data-provenance-link' : undefined
           }

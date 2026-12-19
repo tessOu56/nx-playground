@@ -41,12 +41,12 @@ test.describe('A — catalog visit date filter', () => {
       { waitUntil: 'domcontentloaded' }
     );
     await expect(
-      page.getByTestId('events-visit-open-that-day-empty')
+      page.getByTestId('events-visit-open-that-day-empty').first()
     ).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: '沒有確認當天開館的展覽' })
+      page.getByRole('heading', { name: '沒有確認當天開館的展覽' }).first()
     ).toBeVisible();
-    const switchCta = page.getByTestId('catalog-visit-switch-within-run');
+    const switchCta = page.getByTestId('catalog-visit-switch-within-run').first();
     await expect(switchCta).toBeVisible();
     await switchCta.click();
     await expect(page).toHaveURL(/visitMode=within_run/);

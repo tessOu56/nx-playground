@@ -277,7 +277,7 @@ pnpm audit --audit-level high
 | --- | --- |
 | **範圍** | 參觀日、票價、報名／結帳 CTA **只在** `event-portal` 完成；不得把訪客導向 AI Search Portal 查日期、票價或報名。 |
 | **唯一對外連結** | 僅當展覽 `listingSource` 落在 typed 登錄 `VERIFIED_PUBLIC_COLLECTOR_SOURCES`（`@nx-playground/constants` · `verified-public-collector-sources.ts`：`tfam-official`、`huashan1914`、`songshanculturalpark`、`nact-tokyo`、`mori-art-museum`、`teien-art-museum`、`mot-tokyo`、`2121-design-sight`）時，詳情側欄與目錄卡片顯示 **「查看資料來源與更新時間」** / **"View data source & freshness"**。 |
-| **URL 契約** | `buildAiSearchCatalogProvenanceUrl` → `{resolveAiSearchBaseUrl()}/catalog-search?source=nx-playground&eventSource=<source>&scope=public`（`ai-search-portal-catalog.ts`）。 |
+| **URL 契約** | `buildAiSearchCatalogProvenanceUrl` → `{resolveAiSearchBaseUrl()}/catalog-search?source=nx-playground&eventSource=<source>&scope=public`；verified 展覽另帶 `eventId`、可選 `eventLocale`（`zh-TW` \| `en`）、與 `officialUrl`（僅 `https:` 展頁，取自 `event.sourceUrl`）（`ai-search-portal-catalog.ts`）。 |
 | **隱藏條件** | 內部 seed、`metalcraft`、`sample` 或未登錄 collector source：**不**渲染任何 AI Search Portal 連結（避免空搜尋結果頁）。 |
 | **UI** | `ExhibitionDataProvenanceLink`（`apps/event-portal/src/components/catalog/`）；官方展頁仍用 `event.sourceUrl`（博物館官網），與 ASP 來源頁分離。 |
 
