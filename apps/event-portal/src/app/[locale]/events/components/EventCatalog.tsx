@@ -81,6 +81,7 @@ export function EventCatalog({
   const [retryNonce, setRetryNonce] = useState(0);
   const filtersRef = useRef(filters);
   const pendingQuery = useRef<CatalogQuery | null>(null);
+  const queryEpoch = useRef(0);
   const skipUrlSync = useRef(false);
   const composing = useRef(false);
   const lastOkQs = useRef<string | null>(null);
@@ -143,8 +144,9 @@ export function EventCatalog({
   useEffect(() => {
     const committed = commitSearchText(draftQ);
     if (committed === filtersRef.current.q) return;
+    const epoch = queryEpoch.current;
     const timer = window.setTimeout(() => {
-      if (composing.current) return;
+      if (composing.current || epoch !== queryEpoch.current) return;
       applyQuery({ ...filtersRef.current, q: committed }, 'replace');
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);
@@ -254,8 +256,9 @@ export function EventCatalog({
       : copy.visitModeWithinRun;
 
   const clearFilters = () => {
+    queryEpoch.current += 1;
     setDraftQ('');
-    setFilters(
+    applyQuery(
       {
         q: '',
         city: 'all',

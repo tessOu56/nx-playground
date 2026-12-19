@@ -1,33 +1,46 @@
 import { demoCopy } from '@/libs/i18n/demo-copy';
+import type { CheckoutPresentationMode } from '@/libs/catalog/checkout-presentation';
 
 interface TicketErrorProps {
   type: 'no-session-selected' | 'no-tickets' | 'loading-error';
   locale?: string;
-  mode?: 'purchase' | 'notify';
+  mode?: CheckoutPresentationMode;
 }
 
 export function TicketError({
   type,
   locale = 'zh-TW',
-  mode = 'purchase',
+  mode = 'register',
 }: TicketErrorProps) {
   const copy = demoCopy(locale);
-  const notify = mode === 'notify';
-  const heading = notify ? copy.notifyOnSaleTitle : copy.checkoutSelectTicketsTitle;
+  const heading =
+    mode === 'waitlist'
+      ? copy.notifyWaitlistTitle
+      : mode === 'notify'
+        ? copy.notifyOnSaleTitle
+        : copy.checkoutSelectTicketsTitle;
   const getErrorContent = () => {
     switch (type) {
       case 'no-session-selected':
         return {
           title: copy.checkoutNotifySelectSession,
-          message: notify
-            ? copy.checkoutNotifySelectSessionHint
-            : copy.checkoutSelectTicketsHint,
+          message:
+            mode === 'waitlist'
+              ? copy.checkoutWaitlistSelectSessionHint
+              : mode === 'notify'
+                ? copy.checkoutNotifySelectSessionHint
+                : copy.checkoutSelectTicketsHint,
           color: 'text-gray-400',
         };
       case 'no-tickets':
         return {
-          title: notify ? copy.notifyOnSaleTitle : '暫無票種資料',
-          message: notify ? copy.notifyOnSaleBody : copy.checkoutNoTicketsHint,
+          title: heading,
+          message:
+            mode === 'waitlist'
+              ? copy.notifyWaitlistBody
+              : mode === 'notify'
+                ? copy.notifyOnSaleBody
+                : copy.checkoutNoTicketsHint,
           color: 'text-orange-500',
         };
       case 'loading-error':

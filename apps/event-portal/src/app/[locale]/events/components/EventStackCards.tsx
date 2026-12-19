@@ -127,12 +127,20 @@ export function EventStackCards({
         const dateLine = closureLabeled
           ? `${dateRange} · ${closureLabeled}`
           : dateRange;
-        const venueLine = [event.location, event.venueHint]
-          .filter(Boolean)
-          .join(' · ');
+        const venueLine = event.organizerName || event.venueHint || '';
         const visitAvailability = visitDate
           ? catalogVisitAvailability(event, visitDate)
           : null;
+        const visitBadge =
+          visitAvailability === 'open'
+            ? copy.visitBadgeOpen
+            : visitAvailability === 'closed'
+              ? copy.visitBadgeClosed
+              : visitAvailability === 'unknown'
+                ? copy.visitBadgeUnknown
+                : visitAvailability === 'outside'
+                  ? copy.visitBadgeOutside
+                  : null;
         const visitLine =
           visitAvailability === 'open'
             ? copy.visitDayOpen(visitDate)
@@ -174,27 +182,15 @@ export function EventStackCards({
                 ) : null}
               </div>
               <div className='flex flex-1 flex-col p-4'>
-                <h2 className='line-clamp-2 shrink-0 text-base font-semibold tracking-tight text-foreground'>
-                  <HighlightedText text={event.title} query={highlightQuery} />
-                </h2>
-                <p
-                  className='mt-2 shrink-0 text-sm font-medium text-foreground'
-                  data-testid='catalog-card-visit-status'
-                >
-                  {visitLine}
-                </p>
-                {venueLine ? (
-                  <p
-                    className='mt-1 line-clamp-2 shrink-0 text-sm text-muted-foreground'
-                    data-testid='catalog-card-venue'
-                  >
-                    <HighlightedText text={venueLine} query={highlightQuery} />
-                  </p>
-                ) : null}
-                {visitDate ? (
-                  <p className='mt-1 text-xs text-muted-foreground'>{dateLine}</p>
-                ) : null}
-                <div className='mt-3 flex flex-wrap items-center gap-1.5'>
+                <div className='mb-3 flex flex-wrap items-center gap-1.5'>
+                  {visitBadge ? (
+                    <span
+                      className='rounded-full bg-foreground px-2 py-0.5 text-xs font-medium text-background'
+                      data-testid='catalog-card-visit-badge'
+                    >
+                      {visitBadge}
+                    </span>
+                  ) : null}
                   {event.region ? (
                     <span className='rounded-full bg-foreground px-2 py-0.5 text-xs font-medium text-background'>
                       {copy.region[event.region]}
@@ -203,9 +199,11 @@ export function EventStackCards({
                   <span className='rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground'>
                     {copy.domain[domain]}
                   </span>
-                  <span className='rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'>
-                    {copy.status[kind]}
-                  </span>
+                  {visitBadge ? null : (
+                    <span className='rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'>
+                      {copy.status[kind]}
+                    </span>
+                  )}
                   {event.sample ? (
                     <span className='rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900'>
                       {copy.sampleBadge}
@@ -222,17 +220,31 @@ export function EventStackCards({
                     </span>
                   ) : null}
                 </div>
+                <h2 className='line-clamp-2 min-h-12 shrink-0 text-base font-semibold leading-6 tracking-tight text-foreground'>
+                  <HighlightedText text={event.title} query={highlightQuery} />
+                </h2>
+                <p
+                  className='mt-2 shrink-0 text-sm font-medium leading-5 text-foreground'
+                  data-testid='catalog-card-visit-status'
+                >
+                  {visitLine}
+                </p>
+                {venueLine ? (
+                  <p
+                    className='mt-1 line-clamp-1 shrink-0 text-sm leading-5 text-muted-foreground'
+                    data-testid='catalog-card-venue'
+                  >
+                    <HighlightedText text={venueLine} query={highlightQuery} />
+                  </p>
+                ) : null}
+                {visitDate ? (
+                  <p className='mt-1 text-xs leading-5 text-muted-foreground'>
+                    {dateLine}
+                  </p>
+                ) : null}
                 <p className='mt-2 text-sm text-foreground'>
                   {catalogPriceLabel(event, locale)}
                 </p>
-                {event.organizerName ? (
-                  <p className='mt-1 line-clamp-1 text-xs text-muted-foreground'>
-                    <HighlightedText
-                      text={event.organizerName}
-                      query={highlightQuery}
-                    />
-                  </p>
-                ) : null}
                 <p className='mt-auto pt-3 text-sm font-medium text-foreground group-hover:underline'>
                   {copy.viewDetails}
                 </p>

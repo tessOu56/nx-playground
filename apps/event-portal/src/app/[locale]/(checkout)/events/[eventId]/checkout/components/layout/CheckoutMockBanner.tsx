@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  eventRegistrationIsNotifyOnly,
-  eventSessionSaleState,
-  sessionAllowsNotifySignup,
-} from '@/libs/catalog/session-sale';
+import { checkoutPresentationMode } from '@/libs/catalog/checkout-presentation';
 import { isExternalExhibitionEventId } from '@/libs/catalog/event-origin';
 import { useEvent } from '@/libs/api/hooks';
 import { demoCopy } from '@/libs/i18n/demo-copy';
@@ -24,27 +20,25 @@ export function CheckoutMockBanner({
   const externalMode = Boolean(
     event && isExternalExhibitionEventId(event.id)
   );
-
-  const notifyMode = (() => {
-    if (!event || externalMode) return false;
-    if (eventRegistrationIsNotifyOnly(event)) return true;
-    const selected = event.sessions?.find(
-      session => session.id === selectedSession
-    );
-    if (!selected) return false;
-    return sessionAllowsNotifySignup(eventSessionSaleState(event, selected));
-  })();
+  const mode =
+    event && !externalMode
+      ? checkoutPresentationMode(event, selectedSession)
+      : 'register';
 
   const title = externalMode
     ? copy.checkoutExternalTitle
-    : notifyMode
-      ? copy.notifyOnSaleTitle
-      : copy.checkoutBannerTitle;
+    : mode === 'waitlist'
+      ? copy.notifyWaitlistTitle
+      : mode === 'notify'
+        ? copy.notifyOnSaleTitle
+        : copy.checkoutBannerTitle;
   const body = externalMode
     ? copy.checkoutExternalLead
-    : notifyMode
-      ? copy.notifyOnSaleBody
-      : copy.checkoutBannerBody;
+    : mode === 'waitlist'
+      ? copy.notifyWaitlistBody
+      : mode === 'notify'
+        ? copy.notifyOnSaleBody
+        : copy.checkoutBannerBody;
 
   return (
     <>

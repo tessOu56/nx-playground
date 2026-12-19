@@ -51,19 +51,19 @@ test.describe('Desktop portal E2E regressions', () => {
       waitUntil: 'domcontentloaded',
     });
     await expect(page.getByTestId('checkout-intro-title')).toHaveText(
-      '登記開賣通知'
+      '尚未開賣'
     );
     await expect(page.getByTestId('checkout-intro-lead')).toContainText(
       '不會發票或 QR'
     );
     await expect(page.getByTestId('checkout-mock-payment-banner')).toContainText(
-      '登記開賣通知'
+      '尚未開賣'
     );
     await expect(page.getByTestId('checkout-mock-payment-banner')).not.toContainText(
-      '模擬報名'
+      '可報名'
     );
     await expect(page.getByTestId('checkout-ticket-heading')).toHaveText(
-      '登記開賣通知'
+      '尚未開賣'
     );
     await expect(page.locator('[data-ticket-selector]')).not.toContainText(
       '查看可購買的票券'
@@ -94,6 +94,30 @@ test.describe('Desktop portal E2E regressions', () => {
     );
   });
 
+  test('clear filters after a dated Hammer search resets city and date', async ({
+    page,
+  }) => {
+    await page.goto(
+      '/zh-TW/events?city=TOKYO&visitDate=2026-12-29&visitMode=within_run',
+      { waitUntil: 'domcontentloaded' }
+    );
+    await page.getByRole('link', { name: /少女漫畫/ }).first().click();
+    await page.getByRole('link', { name: '回到展覽目錄' }).click();
+    await expect(page).toHaveURL(/city=TOKYO/);
+    await page.locator('#event-search').fill('Hammer');
+    await expect(page).toHaveURL(/q=Hammer/);
+    await expect(page.getByTestId('events-search-empty')).toBeVisible();
+    await page
+      .getByTestId('catalog-results')
+      .getByRole('button', { name: '清除篩選' })
+      .click();
+    await expect(page).toHaveURL(/\/zh-TW\/events\/?$/);
+    await expect(page.locator('#event-search')).toHaveValue('');
+    await expect(
+      page.getByRole('button', { name: '東京', pressed: true })
+    ).toHaveCount(0);
+  });
+
   test('silver ring checkout explains optional LINE login and payment next step', async ({
     page,
   }) => {
@@ -101,7 +125,7 @@ test.describe('Desktop portal E2E regressions', () => {
       waitUntil: 'domcontentloaded',
     });
     await expect(page.getByTestId('checkout-ticket-heading')).toHaveText(
-      '選擇票種'
+      '可報名'
     );
     await expect(page.locator('[data-ticket-selector]')).not.toContainText(
       '查看可購買的票券'
@@ -122,15 +146,53 @@ test.describe('Desktop portal E2E regressions', () => {
     await summary.scrollIntoViewIfNeeded();
     await expect(summary).toContainText('共 2 張票券');
     await expect(page.getByTestId('checkout-order-total')).toContainText('6,400');
-    await expect(page.getByTestId('checkout-register-selection-hint')).toContainText(
-      '付款方式'
-    );
     await expect(page.getByTestId('attendee-demo-identity')).toContainText(
       '不必先登入'
     );
-    await expect(page.getByRole('button', { name: '參加' })).toBeDisabled();
-    await page.getByText('現場付費', { exact: true }).click();
+    await expect(page.getByTestId('checkout-payment-applied')).toContainText(
+      '已直接帶入'
+    );
+    await expect(page.getByRole('button', { name: '現場付費' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
     await expect(page.getByRole('button', { name: '參加' })).toBeEnabled();
+  });
+
+  test('paid Anvil checkout applies on-site payment and waitlist copy stays distinct', async ({
+    page,
+  }) => {
+    await page.goto('/zh-TW/events/event_mc_anvil_open/checkout', {
+      waitUntil: 'domcontentloaded',
+    });
+    await expect(page.getByTestId('checkout-intro-title')).toHaveText('可報名');
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .filter({ hasText: '上午場' })
+      .click();
+    await page.getByTestId('ticket-increment-event_mc_anvil_open-ticket').click();
+    await expect(page.getByTestId('checkout-order-total')).toContainText('1,200');
+    await expect(page.getByTestId('checkout-payment-applied')).toBeVisible();
+    await expect(page.getByRole('button', { name: '參加' })).toBeEnabled();
+
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .filter({ hasText: '下午場' })
+      .click();
+    await expect(page.getByTestId('checkout-intro-title')).toHaveText(
+      '已額滿可候補'
+    );
+    await expect(page.getByTestId('checkout-intro-lead')).not.toContainText(
+      '尚未開賣'
+    );
+    await expect(page.getByTestId('checkout-ticket-heading')).toHaveText(
+      '已額滿可候補'
+    );
+    await expect(page.getByTestId('ticket-waitlist-signup')).toHaveText(
+      '登記候補'
+    );
   });
 
   test('catalog default list surfaces Taipei/Tokyo before ended Taichung row', async ({
@@ -192,6 +254,42 @@ test.describe('Desktop portal E2E regressions', () => {
     expect(titleBox && visitBox && titleBox.y < visitBox.y).toBeTruthy();
     expect(visitBox && venueBox && visitBox.y < venueBox.y).toBeTruthy();
     await expect(page.getByText(/資料來源：/)).toHaveCount(0);
+  });
+
+  test('dated desktop cards show two title lines, venue, and visit badge', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1363, height: 900 });
+    await page.goto(
+      '/zh-TW/events?city=TOKYO&visitDate=2026-12-29&visitMode=within_run',
+      { waitUntil: 'networkidle' }
+    );
+    const card = page
+      .getByTestId('catalog-results')
+      .locator('li')
+      .filter({ hasText: '少女漫畫' })
+      .first();
+    await expect(card.getByTestId('catalog-card-visit-badge')).toHaveText(
+      '當日休館'
+    );
+    await expect(card.getByText('展出中')).toHaveCount(0);
+    await expect(card.getByText(/東京都港区/)).toHaveCount(0);
+    await expect(card.getByText(/資料來源：/)).toHaveCount(0);
+    const title = card.locator('h2');
+    const venue = card.getByTestId('catalog-card-venue');
+    await expect(venue).toContainText('國立新美術館');
+    const titleMetrics = await title.evaluate(node => ({
+      height: node.getBoundingClientRect().height,
+      lineHeight: Number.parseFloat(getComputedStyle(node).lineHeight),
+    }));
+    expect(titleMetrics.height).toBeGreaterThanOrEqual(
+      titleMetrics.lineHeight * 2 - 1
+    );
+    const venueMetrics = await venue.evaluate(node => ({
+      height: node.getBoundingClientRect().height,
+      lineHeight: Number.parseFloat(getComputedStyle(node).lineHeight),
+    }));
+    expect(venueMetrics.height).toBeLessThanOrEqual(venueMetrics.lineHeight + 1);
   });
 });
 

@@ -49,10 +49,17 @@ export function CheckoutClient({
   const { addToast } = useToast();
 
   // 使用 checkout store
-  const { reconcileEventContext, setSelectedSession, setSelectedTickets } =
-    useCheckoutStore();
+  const {
+    reconcileEventContext,
+    setSelectedSession,
+    setSelectedTickets,
+    setSelectedPaymentMethod,
+  } = useCheckoutStore();
   const selectedSession = useCheckoutStore(state => state.selectedSession);
   const selectedTickets = useCheckoutStore(state => state.selectedTickets);
+  const selectedPaymentMethod = useCheckoutStore(
+    state => state.selectedPaymentMethod
+  );
 
   // 從快取讀取事件資料
   const { data: event, isLoading, error } = useEvent(eventId);
@@ -109,6 +116,26 @@ export function CheckoutClient({
     setSelectedTickets,
   ]);
 
+  const showPayment = Boolean(
+    event &&
+      shouldShowPaymentSection(event, selectedSession, selectedTickets)
+  );
+  const solePaymentMethod =
+    paymentMethods.filter(method => !method.disabled).length === 1
+      ? paymentMethods.find(method => !method.disabled)?.value
+      : undefined;
+
+  useEffect(() => {
+    if (!showPayment || !solePaymentMethod) return;
+    if (selectedPaymentMethod === solePaymentMethod) return;
+    setSelectedPaymentMethod(solePaymentMethod);
+  }, [
+    showPayment,
+    solePaymentMethod,
+    selectedPaymentMethod,
+    setSelectedPaymentMethod,
+  ]);
+
   // 載入中狀態 - 顯示各個組件的 skeleton
   if (isLoading) {
     return (
@@ -142,11 +169,6 @@ export function CheckoutClient({
   const isExternal = isExternalExhibitionEventId(event.id);
 
   const showOrderSummary = shouldShowOrderSummary(event, selectedSession);
-  const showPayment = shouldShowPaymentSection(
-    event,
-    selectedSession,
-    selectedTickets
-  );
 
   if (!canRegister) {
     return (

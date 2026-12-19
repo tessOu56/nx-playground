@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  eventRegistrationIsNotifyOnly,
-  eventSessionSaleState,
-  sessionAllowsNotifySignup,
-} from '@/libs/catalog/session-sale';
+import { checkoutPresentationMode } from '@/libs/catalog/checkout-presentation';
 import { isExternalExhibitionEventId } from '@/libs/catalog/event-origin';
 import { useEvent } from '@/libs/api/hooks';
 import { demoCopy } from '@/libs/i18n/demo-copy';
@@ -48,29 +44,19 @@ export function CheckoutPageIntro({
     );
   }
 
-  const notifyOnlyEvent = eventRegistrationIsNotifyOnly(event);
-  const selected = event.sessions?.find(session => session.id === selectedSession);
-  const selectedNotify =
-    selected != null &&
-    sessionAllowsNotifySignup(eventSessionSaleState(event, selected));
-
-  const notifyMode = notifyOnlyEvent || selectedNotify;
-
-  if (notifyMode) {
-    return (
-      <>
-        <h1
-          className='text-3xl font-bold text-gray-900 mb-2'
-          data-testid='checkout-intro-title'
-        >
-          {copy.notifyOnSaleTitle}
-        </h1>
-        <p className='text-gray-600' data-testid='checkout-intro-lead'>
-          {copy.notifyOnSaleBody}
-        </p>
-      </>
-    );
-  }
+  const mode = checkoutPresentationMode(event, selectedSession);
+  const title =
+    mode === 'waitlist'
+      ? copy.notifyWaitlistTitle
+      : mode === 'notify'
+        ? copy.notifyOnSaleTitle
+        : copy.checkoutTitle;
+  const lead =
+    mode === 'waitlist'
+      ? copy.notifyWaitlistBody
+      : mode === 'notify'
+        ? copy.notifyOnSaleBody
+        : copy.checkoutLead;
 
   return (
     <>
@@ -78,10 +64,10 @@ export function CheckoutPageIntro({
         className='text-3xl font-bold text-gray-900 mb-2'
         data-testid='checkout-intro-title'
       >
-        {copy.checkoutTitle}
+        {title}
       </h1>
       <p className='text-gray-600' data-testid='checkout-intro-lead'>
-        {copy.checkoutLead}
+        {lead}
       </p>
     </>
   );
