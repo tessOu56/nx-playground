@@ -1,5 +1,8 @@
 'use client';
 
+import { aiSearchCatalogProvenanceUrlForListingSource } from '@nx-playground/constants';
+
+import { ExhibitionDataProvenanceLink } from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
 import { PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
 import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
@@ -288,6 +291,16 @@ export function EventInfoHeader({
                 {copy.officialSource}
                 <span className='sr-only'>（{copy.externalLink}）</span>
               </a>
+            </p>
+          ) : null}
+          {aiSearchCatalogProvenanceUrlForListingSource(event.listingSource) ? (
+            <p className='mt-2'>
+              <ExhibitionDataProvenanceLink
+                listingSource={event.listingSource}
+                locale={locale}
+                dataTestId='exhibition-data-provenance-link-header'
+                className='text-sm font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground'
+              />
             </p>
           ) : null}
           {event.plinthLotUrl ? (

@@ -1,6 +1,9 @@
 import Link from 'next/link';
 
 import { CatalogEmpty } from './CatalogEmpty';
+import { aiSearchCatalogProvenanceUrlForListingSource } from '@nx-playground/constants';
+
+import { ExhibitionDataProvenanceLink } from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
 import { highlightSegments } from '@/libs/api/catalog-highlight';
 import type { CatalogEmptyKind, CatalogQuery } from '@/libs/api/catalog-query';
@@ -127,11 +130,14 @@ export function EventStackCards({
           .filter(Boolean)
           .join(' · ');
         return (
-          <li key={event.id}>
+          <li
+            key={event.id}
+            className='flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-[box-shadow,transform] duration-[var(--motion-duration-fast,150ms)] motion-reduce:transition-none hover:shadow-md focus-within:shadow-md'
+          >
             <Link
               href={`/${locale}/events/${event.id}`}
               aria-label={`${event.title} — ${copy.viewDetails}`}
-              className='catalog-card group block h-full overflow-hidden rounded-xl border border-border bg-card text-left shadow-sm transition-[box-shadow,transform] duration-[var(--motion-duration-fast,150ms)] motion-reduce:transition-none hover:shadow-md focus-visible:shadow-md'
+              className='catalog-card group block flex-1 text-left'
             >
               <div className='aspect-[16/9] overflow-hidden bg-muted'>
                 <Image
@@ -203,6 +209,15 @@ export function EventStackCards({
                 </p>
               </div>
             </Link>
+            {aiSearchCatalogProvenanceUrlForListingSource(event.listingSource) ? (
+              <div className='border-t border-border px-4 py-2'>
+                <ExhibitionDataProvenanceLink
+                  listingSource={event.listingSource}
+                  locale={locale}
+                  dataTestId='catalog-card-data-provenance-link'
+                />
+              </div>
+            ) : null}
           </li>
         );
       })}
