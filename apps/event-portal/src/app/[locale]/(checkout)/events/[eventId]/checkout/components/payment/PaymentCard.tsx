@@ -21,8 +21,11 @@ export function PaymentCard({
   onSelect,
 }: PaymentCardProps) {
   return (
-    <div
-      className={`border rounded-lg p-4 transition-colors ${
+    <button
+      type='button'
+      aria-pressed={isSelected}
+      disabled={method.disabled}
+      className={`w-full border rounded-lg p-4 text-left transition-colors ${
         method.disabled
           ? 'border-gray-200 bg-gray-50 cursor-not-allowed opacity-50'
           : isSelected
@@ -51,6 +54,6 @@ export function PaymentCard({
           />
         </div>
       </div>
-    </div>
+    </button>
   );
 }

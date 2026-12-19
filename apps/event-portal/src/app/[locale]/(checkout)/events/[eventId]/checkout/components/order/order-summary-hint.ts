@@ -16,9 +16,9 @@ type CheckoutCopy = ReturnType<
 
 export function checkoutSelectionHintCopy(
   copy: CheckoutCopy,
-  totalAmount: number
+  isFreeCheckout: boolean
 ): string {
-  return totalAmount === 0
+  return isFreeCheckout
     ? copy.checkoutRegisterSelectionHintFree
     : copy.checkoutRegisterSelectionHint;
 }

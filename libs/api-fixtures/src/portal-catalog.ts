@@ -27,6 +27,8 @@ function exhibitionLikeKind(event: EventRecord): boolean {
 /** Published rows on attendee portal list/search: `event_mc_*` demos and `event_ext_*` exhibitions. */
 export function isAttendeePortalCatalogEvent(event: EventRecord): boolean {
   if (event.status === 'draft') return false;
+  // Published legacy seed rows stay reachable in the demo-events section.
+  if (event.source === 'legacy-seed') return event.status === 'published';
   if (!exhibitionLikeKind(event)) return false;
   if (event.id.startsWith('event_mc_')) {
     return event.source === 'metalcraft';

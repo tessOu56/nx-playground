@@ -151,9 +151,9 @@ export function demoCopy(locale: string | undefined) {
     ),
     checkoutBannerTitle: t(
       locale,
-      '模擬報名',
-      'Registration (simulated)',
-      '模擬申込'
+      '可報名',
+      'Open for registration',
+      '申込受付中'
     ),
     checkoutBannerBody: t(
       locale,
@@ -161,12 +161,90 @@ export function demoCopy(locale: string | undefined) {
       'Registration is simulated here—no charge; admission is paid on site.',
       'ここでは申込みを模擬します。課金はなく、料金は現地払いです。'
     ),
-    checkoutTitle: t(locale, '模擬報名', 'Registration (simulated)', '模擬申込'),
+    checkoutTitle: t(locale, '可報名', 'Open for registration', '申込受付中'),
     checkoutLead: t(
       locale,
-      '選擇票種並確認。無線上金流。',
-      'Choose a ticket type and confirm. No online payment.',
-      '券種を選んで確定。オンライン決済はありません。'
+      '選好場次與票種後即可報名。此處模擬報名，不會扣款。',
+      'Choose a session and ticket type to register. Registration here is simulated—no charge.',
+      '回と券種を選ぶと申し込めます。ここでの申込みは模擬で、課金はありません。'
+    ),
+    checkoutExternalTitle: t(
+      locale,
+      '外部展覽',
+      'External exhibition',
+      '外部展覧会'
+    ),
+    checkoutExternalLead: t(
+      locale,
+      '這檔展覽不在本站報名或購票。請到官方頁面確認開放時間與入場。',
+      'This exhibition is not registered or ticketed here. Confirm hours and admission on the official page.',
+      'この展覧会は当サイトでは申込・販売しません。開館と入場は公式ページで確認してください。'
+    ),
+    checkoutNotifySelectSession: t(
+      locale,
+      '請先選擇場次',
+      'Choose a session first',
+      '先に回を選んでください'
+    ),
+    checkoutNotifySelectSessionHint: t(
+      locale,
+      '選好場次後即可登記開賣通知。此階段不會發票或 QR。',
+      'After choosing a session you can register for an on-sale notice. No ticket or QR is issued yet.',
+      '回を選ぶと発売通知を登録できます。この段階ではチケットや QR は発行されません。'
+    ),
+    checkoutWaitlistSelectSessionHint: t(
+      locale,
+      '選好場次後即可登記候補。候補只登記通知，不會先發票或 QR。',
+      'After choosing a session you can join the waitlist. Waitlist signup is notice-only—no ticket or QR yet.',
+      '回を選ぶとキャンセル待ちを登録できます。通知のみで、チケットや QR はまだ発行されません。'
+    ),
+    checkoutSelectTicketsTitle: t(
+      locale,
+      '可報名',
+      'Open for registration',
+      '申込受付中'
+    ),
+    checkoutSelectTicketsHint: t(
+      locale,
+      '選擇場次後即可查看可報名的票種',
+      'Choose a session to see ticket types you can register for',
+      '回を選ぶと申し込める券種が表示されます'
+    ),
+    checkoutPaymentApplied: t(
+      locale,
+      '現場付費是唯一付款方式，已直接帶入。入場時再付款，這裡不會扣款。',
+      'Pay on site is the only payment method, and it is already selected. You pay at the door—nothing is charged here.',
+      '現地払いが唯一の支払い方法で、すでに選択済みです。入場時に支払い、ここでは課金されません。'
+    ),
+    checkoutNoTicketsHint: t(
+      locale,
+      '此場次目前沒有可報名的票種，請聯繫主辦方確認',
+      'This session has no ticket types open for registration. Ask the organizer.',
+      'この回に申し込める券種がありません。主催者に確認してください。'
+    ),
+    checkoutIdentityOptional: t(
+      locale,
+      '模擬報名不必先登入。',
+      'Demo registration does not require sign-in.',
+      '模擬申込にログインは不要です。'
+    ),
+    checkoutIdentityOptionalBind: t(
+      locale,
+      '若要把訂單綁到帳號，可在此用 LINE 登入。',
+      'Sign in with LINE here if you want the order tied to your account.',
+      '注文をアカウントに紐づける場合は、ここで LINE ログインできます。'
+    ),
+    checkoutIdentityLoading: t(
+      locale,
+      '正在確認參加者身分',
+      'Checking attendee identity',
+      '参加者情報を確認しています'
+    ),
+    checkoutCtaLoadingIdentity: t(
+      locale,
+      '載入身分中…',
+      'Loading identity…',
+      '本人確認中…'
     ),
     registerCtaTitle: t(locale, '報名參加', 'Register', '申し込む'),
     registerCtaHint: t(
@@ -204,9 +282,9 @@ export function demoCopy(locale: string | undefined) {
     ),
     notifyOnSaleTitle: t(
       locale,
-      '登記開賣通知',
-      'Notify me when tickets go on sale',
-      '発売通知を登録'
+      '尚未開賣',
+      'Not on sale yet',
+      'まだ発売前'
     ),
     notifyOnSaleBody: t(
       locale,
@@ -216,9 +294,9 @@ export function demoCopy(locale: string | undefined) {
     ),
     notifyWaitlistTitle: t(
       locale,
-      '登記候補通知',
-      'Join the waitlist',
-      'キャンセル待ち登録'
+      '已額滿可候補',
+      'Sold out — waitlist open',
+      '満席・キャンセル待ち可'
     ),
     notifyWaitlistBody: t(
       locale,
@@ -233,18 +311,74 @@ export function demoCopy(locale: string | undefined) {
       '発売通知を登録'
     ),
     notifyWaitlistButton: t(locale, '登記候補', 'Join waitlist', 'キャンセル待ち登録'),
+    notifySimulatedOnly: t(
+      locale,
+      '模擬登記，不會發送通知。',
+      'Simulated signup — no notification will be sent.',
+      '模擬登録です。通知は送信されません。'
+    ),
     notifyOnSaleConfirmed: t(
       locale,
-      '已登記開賣通知；票種上架前不會發票或 QR。',
-      'You’re on the on-sale list—no ticket or QR until sales open.',
-      '発売通知を登録しました。発売まではチケットや QR は発行されません。'
+      '模擬登記，不會發送通知。票種上架前不會發票或 QR。',
+      'Simulated signup — no notification will be sent. No ticket or QR until sales open.',
+      '模擬登録です。通知は送信されません。発売まではチケットや QR は発行されません。'
     ),
     notifyWaitlistConfirmed: t(
       locale,
-      '等待通知，尚未取得席次',
-      'You’re waitlisted—no seat yet; we’ll notify you if one opens.',
-      '通知を待っています。席はまだ確保されていません。'
+      '模擬登記，不會發送通知。尚未取得席次。',
+      'Simulated signup — no notification will be sent. No seat yet.',
+      '模擬登録です。通知は送信されません。席はまだ確保されていません。'
     ),
+    demoEventsTitle: t(locale, '示範活動', 'Demo events', 'デモイベント'),
+    demoEventsHint: t(
+      locale,
+      '這些是功能示範，不列入台北、東京展覽目錄。',
+      'These rows demonstrate features and are listed apart from the Taipei and Tokyo exhibition catalog.',
+      '機能デモ用です。台北・東京の展覧会一覧には含めません。'
+    ),
+    eventStatusEnded: (date: string) =>
+      t(
+        locale,
+        `活動已於 ${date} 結束`,
+        `This event ended on ${date}`,
+        `このイベントは ${date} に終了しました`
+      ),
+    eventStatusSaleEnded: t(
+      locale,
+      '報名已截止，活動尚未舉行',
+      'Registration is closed. The event has not taken place yet.',
+      '受付は終了しています。イベントはまだ開催されていません。'
+    ),
+    eventStatusOngoing: t(
+      locale,
+      '活動進行中',
+      'This event is in progress',
+      'このイベントは開催中です'
+    ),
+    eventStatusUpcoming: (date: string) =>
+      t(
+        locale,
+        `活動尚未舉行，開始日 ${date}`,
+        `This event has not started. It begins on ${date}.`,
+        `このイベントはまだ開催されていません。開始日は ${date} です。`
+      ),
+    category: {
+      exhibition: t(locale, '展覽', 'Exhibition', '展覧会'),
+      workshop: t(locale, '工作坊', 'Workshop', 'ワークショップ'),
+      talk: t(locale, '講座', 'Talk', 'トーク'),
+      market: t(locale, '市集', 'Market', 'マーケット'),
+      jewelry: t(locale, '珠寶金工', 'Jewelry and metalwork', 'ジュエリー・金工'),
+      preview: t(locale, '預展', 'Preview', 'プレビュー'),
+      backend: t(locale, '後端', 'Backend', 'バックエンド'),
+      community: t(locale, '社群', 'Community', 'コミュニティ'),
+      outdoor: t(locale, '戶外', 'Outdoor', '屋外'),
+      engineering: t(locale, '工程', 'Engineering', 'エンジニアリング'),
+      craft: t(locale, '工藝', 'Craft', '工芸'),
+      design: t(locale, '設計', 'Design', 'デザイン'),
+      immersive: t(locale, '沉浸體驗', 'Immersive', '没入体験'),
+      publicArt: t(locale, '公共藝術', 'Public art', 'パブリックアート'),
+      tour: t(locale, '導覽', 'Tour', 'ツアー'),
+    },
     filterVisitDate: t(locale, '參觀日期', 'Visit date', '来場日'),
     visitModeWithinRun: t(locale, '在展期內', 'Within the run', '会期中'),
     visitModeOpenThatDay: t(locale, '當天開館', 'Open that day', '当日開館'),
@@ -283,6 +417,12 @@ export function demoCopy(locale: string | undefined) {
       '此行銷／競品參考資料來自台北／東京展覽開放資料，請至官方來源確認。',
       'Market intel from Taipei/Tokyo open data—confirm details on the official source.',
       '台北・東京のオープンデータによる市場参考。詳細は公式で確認してください。'
+    ),
+    retiredCheckoutTitle: t(
+      locale,
+      '這個報名流程已停用',
+      'This registration flow is retired',
+      'この申込フローは終了しています'
     ),
     retiredOrdersTitle: t(locale, '找不到訂單', 'Order not found', '注文が見つかりません'),
     retiredOrdersLead: t(
@@ -411,6 +551,7 @@ export function demoCopy(locale: string | undefined) {
     filterStatus: t(locale, '會期', 'Dates', '会期'),
     filterCity: t(locale, '城市', 'City', '都市'),
     filterCategory: t(locale, '類型', 'Category', 'ジャンル'),
+    advancedFilters: t(locale, '進階篩選', 'More filters', '詳細な絞り込み'),
     allEvents: t(locale, '全部', 'All', 'すべて'),
     allCities: t(locale, '全部城市', 'All cities', 'すべての都市'),
     allCategories: t(locale, '全部類型', 'All categories', 'すべてのジャンル'),
@@ -536,6 +677,44 @@ export function demoCopy(locale: string | undefined) {
         city === 'TOKYO' ? '東京の展覧会' : '台北の展覧会'
       ),
     clearFilters: t(locale, '清除篩選', 'Clear filters', '絞り込みを解除'),
+    illustrativeCover: t(
+      locale,
+      '示意圖，非展覽現場照片',
+      'Illustration, not a photo of this exhibition',
+      'イメージ画像（展示写真ではありません）'
+    ),
+    visitDayOpen: (visitDate: string) =>
+      t(
+        locale,
+        `${visitDate} 當天可去`,
+        `Can visit on ${visitDate}`,
+        `${visitDate} は来場可`
+      ),
+    visitDayClosed: (visitDate: string) =>
+      t(
+        locale,
+        `${visitDate} 當天休館`,
+        `Closed on ${visitDate}`,
+        `${visitDate} は休館`
+      ),
+    visitDayUnknown: (visitDate: string) =>
+      t(
+        locale,
+        `${visitDate} 開館時段未確認`,
+        `Hours unconfirmed for ${visitDate}`,
+        `${visitDate} の開館時間は未確認`
+      ),
+    visitBadgeOpen: t(locale, '確認開館', 'Open that day', '当日開館'),
+    visitBadgeClosed: t(locale, '當日休館', 'Closed that day', '当日休館'),
+    visitBadgeUnknown: t(locale, '未確認', 'Unconfirmed', '未確認'),
+    visitBadgeOutside: t(locale, '不在展期', 'Outside the run', '会期外'),
+    visitDayOutside: (visitDate: string) =>
+      t(
+        locale,
+        `${visitDate} 不在展期`,
+        `Outside the run on ${visitDate}`,
+        `${visitDate} は会期外`
+      ),
     backToEvents: t(locale, '回到展覽目錄', 'Back to exhibitions', '展覧会一覧へ戻る'),
     sessions: t(locale, '會期', 'Schedule', '会期'),
     noSessions: t(locale, '尚無會期', 'No dates yet', '会期はまだありません'),

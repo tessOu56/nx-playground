@@ -49,7 +49,11 @@ export function TicketCheckInClient({ params }: TicketCheckInClientProps) {
   } = useEvent(order?.eventId ?? '');
 
   const isLoading =
-    orderLoading ?? eventLoading ?? ticketLoading ?? !orderId ?? !ticketId;
+    !orderId ||
+    !ticketId ||
+    orderLoading ||
+    ticketLoading ||
+    Boolean(order?.eventId && eventLoading);
   const hasError = orderError ?? eventError ?? ticketError;
 
   // 載入中狀態

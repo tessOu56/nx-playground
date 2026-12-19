@@ -84,6 +84,38 @@ describe('eventStackRequest credentials', () => {
 });
 
 describe('getEventStackBaseUrl', () => {
+  it('uses the same-origin demo BFF in the browser when the API base is local Nest', () => {
+    const previousWindow = globalThis.window;
+    const previousBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+    const previousFlag = process.env.EVENT_STACK_LABELLED_DEMO_BFF;
+    Object.defineProperty(globalThis, 'window', {
+      value: {},
+      configurable: true,
+    });
+    process.env.NEXT_PUBLIC_API_BASE_URL = 'http://localhost:3001/api';
+    delete process.env.EVENT_STACK_LABELLED_DEMO_BFF;
+    try {
+      expect(getEventStackBaseUrl()).toBe('/api');
+    } finally {
+      if (previousWindow === undefined) {
+        // @ts-expect-error test cleanup for the browser global
+        delete globalThis.window;
+      } else {
+        Object.defineProperty(globalThis, 'window', {
+          value: previousWindow,
+          configurable: true,
+        });
+      }
+      if (previousBase === undefined) delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      else process.env.NEXT_PUBLIC_API_BASE_URL = previousBase;
+      if (previousFlag === undefined) {
+        delete process.env.EVENT_STACK_LABELLED_DEMO_BFF;
+      } else {
+        process.env.EVENT_STACK_LABELLED_DEMO_BFF = previousFlag;
+      }
+    }
+  });
+
   it('defaults to local Nest when no labelled-demo override applies', () => {
     const previous = {
       NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
@@ -95,9 +127,16 @@ describe('getEventStackBaseUrl', () => {
     delete process.env.VITE_API_BASE_URL;
     delete process.env.VERCEL;
     delete process.env.EVENT_STACK_LABELLED_DEMO_BFF;
+    const previousWindow = globalThis.window;
+    // @ts-expect-error server-side lookup has no browser global
+    delete globalThis.window;
     try {
       expect(getEventStackBaseUrl()).toBe('http://localhost:3001/api');
     } finally {
+      Object.defineProperty(globalThis, 'window', {
+        value: previousWindow,
+        configurable: true,
+      });
       for (const [key, value] of Object.entries(previous)) {
         if (value === undefined) delete process.env[key];
         else process.env[key] = value;

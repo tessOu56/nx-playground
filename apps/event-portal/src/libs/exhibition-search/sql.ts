@@ -7,6 +7,7 @@ import {
   toVectorLiteral,
   type EmbeddingResult,
 } from '@nx-playground/exhibition-embeddings';
+import { catalogCategoryAliases } from '../catalog/category-label';
 import { publicHttpsUrl } from './https-url';
 import type {
   ExhibitionDocument,
@@ -259,7 +260,7 @@ async function queryWindow(
         AND events.start_date <= ${args.to}
         AND (
           ${args.category} = ''
-          OR COALESCE(events.data->>'category', '') = ${args.category}
+          OR COALESCE(events.data->>'category', '') = ANY(${catalogCategoryAliases(args.category)})
           OR ${args.category} = ANY(events.tags)
         )
         AND (
@@ -319,7 +320,7 @@ async function queryWindow(
       AND start_date <= ${args.to}
       AND (
         ${args.category} = ''
-        OR COALESCE(data->>'category', '') = ${args.category}
+        OR COALESCE(data->>'category', '') = ANY(${catalogCategoryAliases(args.category)})
         OR ${args.category} = ANY(tags)
       )
       AND (
@@ -400,7 +401,7 @@ async function queryDateMode(
         )
         AND (
           ${args.category} = ''
-          OR COALESCE(events.data->>'category', '') = ${args.category}
+          OR COALESCE(events.data->>'category', '') = ANY(${catalogCategoryAliases(args.category)})
           OR ${args.category} = ANY(events.tags)
         )
         AND (
@@ -464,7 +465,7 @@ async function queryDateMode(
       )
       AND (
         ${args.category} = ''
-        OR COALESCE(data->>'category', '') = ${args.category}
+        OR COALESCE(data->>'category', '') = ANY(${catalogCategoryAliases(args.category)})
         OR ${args.category} = ANY(tags)
       )
       AND (

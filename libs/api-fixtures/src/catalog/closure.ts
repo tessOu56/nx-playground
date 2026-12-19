@@ -108,7 +108,7 @@ export function stripRedundantClosureLabelPrefix(
   const trimmed = text.trim();
   if (!trimmed) return trimmed;
   if (locale === 'en') {
-    return trimmed.replace(/^\s*Closed\s*[:：]\s*/i, '');
+    return trimmed.replace(/^\s*Closed\s*[:：]?\s*/i, '');
   }
   return trimmed.replace(/^\s*休館\s*[:：]\s*/, '');
 }

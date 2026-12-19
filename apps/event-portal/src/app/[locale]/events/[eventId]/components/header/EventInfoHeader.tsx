@@ -5,10 +5,17 @@ import {
   exhibitionAiSearchProvenanceHref,
 } from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
-import { PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
+import {
+  PLACEHOLDER_EVENT_IMAGE,
+  isIllustrativeCatalogImage,
+} from '@/libs/api/catalog-image';
 import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
 
 import { eventListKind, regionTimeZone } from '@/libs/api/event-stack-map';
+import {
+  displayExhibitionDescription,
+  exhibitionStatusSentence,
+} from '@/libs/catalog/exhibition-status-copy';
 import { catalogPriceLabel, demoCopy } from '@/libs/i18n/demo-copy';
 import type { EventDetail, EventSpeaker, EventVenue } from '@/types';
 
@@ -196,6 +203,8 @@ export function EventInfoHeader({
   const domain = event.domainKind ?? 'exhibition';
   const timeZone = regionTimeZone(event.region, event.timezone);
   const ended = kind === 'completed' || kind === 'sale_ended';
+  const statusSentence = exhibitionStatusSentence(event, locale);
+  const description = displayExhibitionDescription(event, locale);
   const dateLabel = formatDateRange(
     event.startsAt,
     event.endsAt,
@@ -223,6 +232,14 @@ export function EventInfoHeader({
             className='h-full w-full object-cover'
             fallback={PLACEHOLDER_EVENT_IMAGE}
           />
+          {isIllustrativeCatalogImage(event.image) ? (
+            <p
+              className='absolute inset-x-0 bottom-0 bg-black/55 px-3 py-1.5 text-xs font-medium text-white'
+              data-testid='exhibition-illustrative-cover'
+            >
+              {copy.illustrativeCover}
+            </p>
+          ) : null}
         </div>
 
         <div className='p-5 sm:p-6'>
@@ -276,9 +293,15 @@ export function EventInfoHeader({
               </p>
             </div>
           ) : null}
-          {event.description ? (
+          <p
+            className='mt-4 text-sm font-medium leading-6 text-foreground'
+            data-testid='exhibition-status-sentence'
+          >
+            {statusSentence}
+          </p>
+          {description ? (
             <p className='mt-5 text-base leading-7 text-foreground'>
-              {event.description}
+              {description}
             </p>
           ) : null}
           {event.sourceUrl ? (

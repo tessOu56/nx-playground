@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import {
   PLACEHOLDER_EVENT_IMAGE,
   catalogImageSrc,
+  isIllustrativeCatalogImage,
   shouldOptimizeCatalogImage,
 } from './catalog-image';
 
@@ -44,5 +45,23 @@ describe('shouldOptimizeCatalogImage', () => {
       false
     );
     assert.equal(shouldOptimizeCatalogImage(PLACEHOLDER_EVENT_IMAGE), false);
+  });
+});
+
+describe('isIllustrativeCatalogImage', () => {
+  it('flags stock and placeholder covers', () => {
+    assert.equal(
+      isIllustrativeCatalogImage('https://picsum.photos/seed/a/800/600'),
+      true
+    );
+    assert.equal(isIllustrativeCatalogImage(PLACEHOLDER_EVENT_IMAGE), true);
+    assert.equal(isIllustrativeCatalogImage(''), true);
+  });
+
+  it('does not flag a venue-hosted listing image', () => {
+    assert.equal(
+      isIllustrativeCatalogImage('https://www.tfam.museum/cover.jpg'),
+      false
+    );
   });
 });

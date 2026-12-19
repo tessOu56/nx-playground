@@ -8,6 +8,7 @@ import {
   verifyTicket,
 } from '@nx-playground/api-client/event-stack';
 
+import { readDemoOrderSnapshot, readDemoTicket } from '../demo-order-store';
 import { toPortalTicket } from '../map-event-stack-ticket';
 
 import type { TicketVerificationDetails } from '@/types';
@@ -15,7 +16,15 @@ import type { TicketVerificationDetails } from '@/types';
 export function useTicket(ticketId: string) {
   return useQuery({
     queryKey: ['event-stack', 'ticket', ticketId],
-    queryFn: async () => toPortalTicket(await getTicket(ticketId)),
+    queryFn: async () => {
+      try {
+        return toPortalTicket(await getTicket(ticketId));
+      } catch (error) {
+        const local = readDemoTicket(ticketId);
+        if (local) return toPortalTicket(local);
+        throw error;
+      }
+    },
     staleTime: 5 * 60 * 1000,
     enabled: !!ticketId,
   });
@@ -25,8 +34,18 @@ export function useOrderTickets(orderId: string) {
   return useQuery({
     queryKey: ['event-stack', 'tickets', 'order', orderId],
     queryFn: async () => {
-      const listed = await listOrderTickets(orderId);
-      return listed.items.map(toPortalTicket);
+      try {
+        const listed = await listOrderTickets(orderId);
+        if (listed.items.length > 0) return listed.items.map(toPortalTicket);
+      } catch (error) {
+        const snapshot = readDemoOrderSnapshot(orderId);
+        if (snapshot?.tickets.length) {
+          return snapshot.tickets.map(toPortalTicket);
+        }
+        throw error;
+      }
+      const snapshot = readDemoOrderSnapshot(orderId);
+      return (snapshot?.tickets ?? []).map(toPortalTicket);
     },
     staleTime: 5 * 60 * 1000,
     enabled: !!orderId,

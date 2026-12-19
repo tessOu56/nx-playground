@@ -48,8 +48,13 @@ describe('labelled-demo BFF', () => {
     );
     assert.equal(created.status, 201);
     assert.equal(created.headers.get('cache-control'), 'no-store');
-    const order = (await created.json()) as { id: string; status: string };
+    const order = (await created.json()) as {
+      id: string;
+      status: string;
+      tickets?: unknown[];
+    };
     assert.equal(order.status, 'confirmed');
+    assert.ok((order.tickets?.length ?? 0) >= 1);
     const tickets = await handleLabelledDemoRequest(
       new Request(
         `https://nx-event-portal.vercel.app/api/orders/${order.id}/tickets`

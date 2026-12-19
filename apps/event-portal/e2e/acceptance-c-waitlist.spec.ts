@@ -20,7 +20,11 @@ test.describe('C — waitlist notify flow', () => {
 
     await page.getByTestId('ticket-waitlist-signup').click();
     await expect(page.getByTestId('ticket-notify-confirmed')).toContainText(
-      '等待通知，尚未取得席次'
+      '模擬登記，不會發送通知'
+    );
+    await page.reload();
+    await expect(page.getByTestId('ticket-notify-confirmed')).toContainText(
+      '模擬登記，不會發送通知'
     );
 
     await page.screenshot({ path: SCREENSHOT, fullPage: true });

@@ -12,7 +12,7 @@ export function RetiredFlow({
 }) {
   const copy = demoCopy(locale);
   const title =
-    variant === 'orders' ? copy.retiredOrdersTitle : copy.checkoutTitle;
+    variant === 'orders' ? copy.retiredOrdersTitle : copy.retiredCheckoutTitle;
   const lead =
     variant === 'orders' ? copy.retiredOrdersLead : copy.checkoutLead;
 

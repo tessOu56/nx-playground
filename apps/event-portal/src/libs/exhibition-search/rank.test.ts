@@ -104,6 +104,26 @@ describe('scoreDocument / rankDocuments', () => {
     assert.ok(ranked[0].rank >= (ranked[1]?.rank ?? 0));
   });
 
+  it('matches exhibition category aliases across zh and ja labels', () => {
+    const zh = listing({ id: 'zh', title: '台北展', category: '展覽' });
+    const ja = listing({
+      id: 'ja',
+      title: '東京展',
+      category: '展覧会',
+      region: 'TOKYO',
+    });
+    const ranked = rankDocuments([zh, ja], {
+      keyword: '',
+      category: 'exhibition',
+      now: NOW,
+      limit: 10,
+    });
+    assert.deepEqual(
+      ranked.map(item => item.id).sort(),
+      ['ja', 'zh']
+    );
+  });
+
   it('does not keep unrelated listings for a nonsense keyword', () => {
     const ranked = rankDocuments(sampleDocuments(), {
       keyword: 'zzzznotfoundxyz',

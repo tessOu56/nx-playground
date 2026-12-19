@@ -40,6 +40,11 @@ import {
   parseRetryAfterSec,
   type CatalogSearchErrorKind,
 } from '@/libs/api/catalog-search-ui';
+import {
+  catalogCategoryKey,
+  catalogCategoryLabel,
+} from '@/libs/catalog/category-label';
+import { splitDemoCatalogEvents } from '@/libs/catalog/demo-catalog';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import type { Event } from '@/types';
 
@@ -71,20 +76,55 @@ export function EventCatalog({
     [searchParams]
   );
   const source = catalog ?? events;
-  const categories = useMemo(() => uniqueCategories(source), [source]);
+  const exhibitionSource = useMemo(
+    () => splitDemoCatalogEvents(source).exhibitions,
+    [source]
+  );
+  const categories = useMemo(() => {
+    const seen = new Set<string>();
+    const options: { value: string; label: string }[] = [];
+    for (const raw of uniqueCategories(exhibitionSource)) {
+      const value = catalogCategoryKey(raw);
+      if (seen.has(value)) continue;
+      seen.add(value);
+      options.push({ value, label: catalogCategoryLabel(raw, locale) });
+    }
+    return options.sort((a, b) => a.label.localeCompare(b.label, locale));
+  }, [exhibitionSource, locale]);
   const [results, setResults] = useState(events);
+  const exhibitionResults = useMemo(
+    () => splitDemoCatalogEvents(results).exhibitions,
+    [results]
+  );
+  const demoResults = useMemo(
+    () => splitDemoCatalogEvents(results).demos,
+    [results]
+  );
   const [draftQ, setDraftQ] = useState(filters.q);
   const [pending, setPending] = useState(false);
   const [slow, setSlow] = useState(false);
   const [error, setError] = useState<CatalogSearchErrorKind | null>(null);
   const [retryAfterSec, setRetryAfterSec] = useState<number | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
+  const advancedFilterActive =
+    filters.dates !== 'all' || filters.category.length > 0;
+  const [advancedOpen, setAdvancedOpen] = useState(advancedFilterActive);
   const filtersRef = useRef(filters);
+  const pendingQuery = useRef<CatalogQuery | null>(null);
+  const queryEpoch = useRef(0);
   const skipUrlSync = useRef(false);
   const composing = useRef(false);
   const lastOkQs = useRef<string | null>(null);
 
-  filtersRef.current = filters;
+  if (
+    pendingQuery.current &&
+    sameCatalogQuery(filters, pendingQuery.current)
+  ) {
+    pendingQuery.current = null;
+  }
+  // Keep debounce from reading a stale URL query while router.replace/push
+  // has not yet updated searchParams (e.g. 「清除篩選」 after a dated list).
+  filtersRef.current = pendingQuery.current ?? filters;
   if (lastOkQs.current === null) {
     lastOkQs.current = catalogQueryString(filters);
   }
@@ -96,6 +136,10 @@ export function EventCatalog({
     setSlow(false);
     setError(null);
   }, [events]);
+
+  useEffect(() => {
+    if (advancedFilterActive) setAdvancedOpen(true);
+  }, [advancedFilterActive]);
 
   useEffect(() => {
     if (skipUrlSync.current) {
@@ -116,6 +160,8 @@ export function EventCatalog({
         category: commitSearchText(query.category),
       };
       if (sameCatalogQuery(next, filtersRef.current)) return;
+      pendingQuery.current = next;
+      filtersRef.current = next;
       skipUrlSync.current = true;
       const qs = catalogQueryString(next);
       const href = qs ? `${pathname}?${qs}` : pathname;
@@ -132,8 +178,9 @@ export function EventCatalog({
   useEffect(() => {
     const committed = commitSearchText(draftQ);
     if (committed === filtersRef.current.q) return;
+    const epoch = queryEpoch.current;
     const timer = window.setTimeout(() => {
-      if (composing.current) return;
+      if (composing.current || epoch !== queryEpoch.current) return;
       applyQuery({ ...filtersRef.current, q: committed }, 'replace');
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);
@@ -216,7 +263,7 @@ export function EventCatalog({
   ) => {
     applyQuery(
       {
-        ...filters,
+        ...filtersRef.current,
         q: commitSearchText(draftQ),
         ...next,
       },
@@ -225,8 +272,8 @@ export function EventCatalog({
   };
 
   const emptyKind = catalogEmptyKind({
-    total: source.length,
-    filtered: results.length,
+    total: exhibitionSource.length,
+    filtered: exhibitionResults.length,
     query: filters,
   });
 
@@ -243,8 +290,9 @@ export function EventCatalog({
       : copy.visitModeWithinRun;
 
   const clearFilters = () => {
+    queryEpoch.current += 1;
     setDraftQ('');
-    setFilters(
+    applyQuery(
       {
         q: '',
         city: 'all',
@@ -265,16 +313,18 @@ export function EventCatalog({
   };
 
   const flushSearch = () => {
-    applyQuery({ ...filters, q: draftQ }, 'replace');
+    applyQuery({ ...filtersRef.current, q: draftQ }, 'replace');
   };
 
   const clearSearch = () => {
     setDraftQ('');
-    applyQuery({ ...filters, q: '' }, 'replace');
+    applyQuery({ ...filtersRef.current, q: '' }, 'replace');
   };
 
-  const showSkeleton = pending && results.length === 0 && !error;
-  const showEmpty = !pending && !error && results.length === 0;
+  const showSkeleton =
+    pending && exhibitionResults.length === 0 && demoResults.length === 0 && !error;
+  const showEmpty =
+    !pending && !error && exhibitionResults.length === 0 && demoResults.length === 0;
 
   return (
     <div className='space-y-6'>
@@ -437,54 +487,77 @@ export function EventCatalog({
           ) : null}
         </fieldset>
 
-          <div className='grid gap-3 sm:grid-cols-2 lg:contents'>
-          <div className='lg:min-w-[10.5rem]'>
-            <label
-              htmlFor='event-dates'
-              className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
+          <div className='lg:contents'>
+            <button
+              type='button'
+              className='flex min-h-11 w-full items-center justify-between rounded-md border border-border bg-card px-3 text-sm font-medium text-foreground lg:hidden'
+              aria-expanded={advancedOpen}
+              aria-controls='catalog-advanced-filters'
+              data-testid='catalog-advanced-filters-toggle'
+              onClick={() => setAdvancedOpen(open => !open)}
             >
-              {copy.filterStatus}
-            </label>
-            <select
-              id='event-dates'
-              value={filters.dates}
-              onChange={event =>
-                setFilters({ dates: event.target.value as DateFilter }, 'push')
+              <span>{copy.advancedFilters}</span>
+              <span aria-hidden='true'>{advancedOpen ? '−' : '+'}</span>
+            </button>
+            <div
+              id='catalog-advanced-filters'
+              className={
+                advancedOpen
+                  ? 'mt-3 grid gap-3 sm:grid-cols-2 lg:contents'
+                  : 'hidden lg:contents'
               }
-              className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
             >
-              <option value='all'>{copy.allEvents}</option>
-              <option value='now'>{copy.nowShowing}</option>
-              <option value='upcoming'>{copy.upcoming}</option>
-              <option value='month'>{copy.thisMonth}</option>
-              <option value='past'>{copy.pastEvents}</option>
-            </select>
-          </div>
-          {categories.length > 0 ? (
-            <div className='lg:min-w-[10.5rem]'>
-              <label
-                htmlFor='event-category'
-                className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
-              >
-                {copy.filterCategory}
-              </label>
-              <select
-                id='event-category'
-                value={filters.category}
-                onChange={event =>
-                  setFilters({ category: event.target.value }, 'push')
-                }
-                className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
-              >
-                <option value=''>{copy.allCategories}</option>
-                {categories.map(item => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+              <div className='lg:min-w-[10.5rem]'>
+                <label
+                  htmlFor='event-dates'
+                  className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
+                >
+                  {copy.filterStatus}
+                </label>
+                <select
+                  id='event-dates'
+                  value={filters.dates}
+                  onChange={event =>
+                    setFilters(
+                      { dates: event.target.value as DateFilter },
+                      'push'
+                    )
+                  }
+                  className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
+                >
+                  <option value='all'>{copy.allEvents}</option>
+                  <option value='now'>{copy.nowShowing}</option>
+                  <option value='upcoming'>{copy.upcoming}</option>
+                  <option value='month'>{copy.thisMonth}</option>
+                  <option value='past'>{copy.pastEvents}</option>
+                </select>
+              </div>
+              {categories.length > 0 ? (
+                <div className='lg:min-w-[10.5rem]'>
+                  <label
+                    htmlFor='event-category'
+                    className='mb-1 block text-sm font-medium text-foreground lg:text-xs'
+                  >
+                    {copy.filterCategory}
+                  </label>
+                  <select
+                    id='event-category'
+                    value={catalogCategoryKey(filters.category)}
+                    onChange={event =>
+                      setFilters({ category: event.target.value }, 'push')
+                    }
+                    className='flex h-11 w-full rounded-md border border-border bg-card px-3 text-base text-foreground sm:h-10 sm:text-sm lg:h-9 lg:text-xs'
+                  >
+                    <option value=''>{copy.allCategories}</option>
+                    {categories.map(item => (
+                      <option key={item.value} value={item.value}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
             </div>
-          ) : null}
           </div>
         </div>
 
@@ -499,7 +572,7 @@ export function EventCatalog({
       </form>
 
       <div className='flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground'>
-        <p aria-live='polite'>{copy.eventCount(results.length)}</p>
+        <p aria-live='polite'>{copy.eventCount(exhibitionResults.length)}</p>
         {hasActiveFilters ? (
           <button
             type='button'
@@ -526,20 +599,21 @@ export function EventCatalog({
         aria-busy={pending}
         aria-label={copy.resultsLabel}
         className={
-          pending && results.length > 0
+          pending && exhibitionResults.length > 0
             ? 'opacity-70 transition-opacity motion-reduce:transition-none'
             : undefined
         }
       >
         {showSkeleton ? (
           <EventCatalogSkeleton showFilters={false} />
-        ) : showEmpty || results.length > 0 ? (
+        ) : showEmpty || exhibitionResults.length > 0 ? (
           <EventStackCards
-            events={showEmpty ? [] : results}
+            events={showEmpty ? [] : exhibitionResults}
             locale={locale}
             empty={emptyKind ?? 'catalog'}
             emptyQuery={filters}
             highlightQuery={filters.q}
+            visitDate={filters.visitDate}
             onClearFilters={hasActiveFilters ? clearFilters : undefined}
             onViewWithinRun={
               emptyKind === 'visitOpenThatDay' && filters.visitDate
@@ -550,6 +624,25 @@ export function EventCatalog({
           />
         ) : null}
       </div>
+
+      {demoResults.length > 0 ? (
+        <section className='mt-10' data-testid='catalog-demo-events'>
+          <h2 className='font-display text-xl font-semibold text-foreground'>
+            {copy.demoEventsTitle}
+          </h2>
+          <p className='mt-1 text-sm leading-6 text-muted-foreground'>
+            {copy.demoEventsHint}
+          </p>
+          <div className='mt-4'>
+            <EventStackCards
+              events={demoResults}
+              locale={locale}
+              highlightQuery={filters.q}
+              visitDate={filters.visitDate}
+            />
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

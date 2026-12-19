@@ -30,6 +30,25 @@ export function catalogImageSrc(value: unknown): string {
   }
 }
 
+const ILLUSTRATIVE_IMAGE_HOSTS = new Set([
+  'picsum.photos',
+  'i.picsum.photos',
+  'fastly.picsum.photos',
+  'images.unsplash.com',
+]);
+
+/** Stock / placeholder covers — not photographs of the listed exhibition. */
+export function isIllustrativeCatalogImage(src: string | undefined | null): boolean {
+  const resolved = catalogImageSrc(src);
+  if (resolved === PLACEHOLDER_EVENT_IMAGE) return true;
+  try {
+    const url = new URL(resolved);
+    return ILLUSTRATIVE_IMAGE_HOSTS.has(url.hostname.toLowerCase());
+  } catch {
+    return resolved.startsWith('/');
+  }
+}
+
 export function shouldOptimizeCatalogImage(src: string): boolean {
   if (src.startsWith('/') && !src.startsWith('//')) {
     return !src.toLowerCase().endsWith('.svg');
