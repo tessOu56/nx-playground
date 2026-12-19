@@ -57,6 +57,29 @@ describe('catalog-filters', () => {
     }),
   ];
 
+  it('keeps only published free admission when asked', () => {
+    const priced = [
+      listing({ id: 'free', title: 'Free show', priceText: 'Free' }),
+      listing({
+        id: 'mixed',
+        title: 'Mixed',
+        priceText: 'Free（開幕座談 ¥3,000 現地）',
+      }),
+      listing({ id: 'paid', title: 'Paid', priceText: 'NT$200 現場' }),
+    ];
+    assert.deepEqual(
+      filterCatalog(priced, {
+        query: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        admission: 'free',
+        now,
+      }).map(event => event.id),
+      ['free']
+    );
+  });
+
   it('filters by city, category, and keyword', () => {
     assert.equal(
       filterCatalog(listings, {

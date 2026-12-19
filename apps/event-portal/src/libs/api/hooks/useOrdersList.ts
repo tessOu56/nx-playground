@@ -1,14 +1,31 @@
 import { useQuery } from '@tanstack/react-query';
-import { listEvents, listOrders } from '@nx-playground/api-client/event-stack';
+import {
+  listEvents,
+  listOrders,
+  type EventStackOrder,
+} from '@nx-playground/api-client/event-stack';
 
+import { listDemoOrders } from '../demo-order-store';
 import { toPortalEvent } from '../event-stack-map';
 import { toPortalOrderListItem } from '../map-event-stack-order';
+import { mergeDemoOrders } from '../merge-demo-orders';
 import { mockBills } from '../../mock/bills';
 import { mockOrders } from '../../mock/orders';
 import { mockPayments } from '../../mock/payments';
 
 import type { OrderListItem, OrdersStats } from '@/types/orderList';
 import { DEMO_ATTENDEE_USER_ID } from '@/libs/line/attendee-user-id';
+
+async function ordersForWallet(userId: string): Promise<EventStackOrder[]> {
+  const local = listDemoOrders(userId);
+  try {
+    const remote = await listOrders({ userId, limit: 50 });
+    return mergeDemoOrders(remote.items, local);
+  } catch (error) {
+    if (local.length > 0) return mergeDemoOrders([], local);
+    throw error;
+  }
+}
 
 export function useOrdersListByUser(
   userId: string = DEMO_ATTENDEE_USER_ID,
@@ -17,14 +34,18 @@ export function useOrdersListByUser(
   return useQuery({
     queryKey: ['event-stack', 'ordersList', 'user', userId],
     queryFn: async (): Promise<OrderListItem[]> => {
-      const [orders, events] = await Promise.all([
-        listOrders({ userId, limit: 50 }),
-        listEvents({ limit: 50 }),
-      ]);
-      const eventsById = new Map(events.items.map(event => [event.id, event]));
-      return orders.items.map(order => {
-        const rawEvent = eventsById.get(order.eventId);
-        const portalEvent = rawEvent ? toPortalEvent(rawEvent) : undefined;
+      const orders = await ordersForWallet(userId);
+      let eventsById = new Map<string, ReturnType<typeof toPortalEvent>>();
+      try {
+        const events = await listEvents({ limit: 50 });
+        eventsById = new Map(
+          events.items.map(event => [event.id, toPortalEvent(event)])
+        );
+      } catch {
+        eventsById = new Map();
+      }
+      return orders.map(order => {
+        const portalEvent = eventsById.get(order.eventId);
         return toPortalOrderListItem(order, portalEvent);
       });
     },

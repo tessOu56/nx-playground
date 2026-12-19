@@ -30,6 +30,7 @@ export function demoCopy(locale: string | undefined) {
       'Metalcraft 活動 · Plinth'
     ),
     navEvents: t(locale, '展覽', 'Exhibitions', '展覧会'),
+    navTickets: t(locale, '我的票券', 'My tickets', 'マイチケット'),
     navLine: t(locale, 'LINE', 'LINE', 'LINE'),
     logout: t(locale, '登出', 'Log out', 'ログアウト'),
     navAccount: t(locale, '帳號', 'Account', 'アカウント'),
@@ -600,6 +601,56 @@ export function demoCopy(locale: string | undefined) {
     filterCity: t(locale, '城市', 'City', '都市'),
     filterCategory: t(locale, '類型', 'Category', 'ジャンル'),
     advancedFilters: t(locale, '進階篩選', 'More filters', '詳細な絞り込み'),
+    filterAdmission: t(locale, '票價', 'Admission', '入場料'),
+    admissionFree: t(locale, '免費', 'Free', '無料'),
+    addToCalendar: t(locale, '加入行事曆', 'Add to calendar', 'カレンダーに追加'),
+    ticketsTitle: t(locale, '我的票券', 'My tickets', 'マイチケット'),
+    ticketsLead: t(
+      locale,
+      '這個瀏覽器裡已保存的示範訂單。重新整理後仍可從這裡打開入場券。',
+      'Demo orders saved in this browser. Reload the page and open the ticket from here.',
+      'このブラウザに保存したデモ注文です。再読み込み後もここから入場券を開けます。'
+    ),
+    ticketsGuestNote: t(
+      locale,
+      '尚未 LINE 登入。票券保存在這個瀏覽器；換裝置或清除資料後不會帶走。',
+      'You are not signed in with LINE. Tickets stay in this browser and do not follow you to another device.',
+      'LINE にログインしていません。チケットはこのブラウザに残り、別の端末には引き継がれません。'
+    ),
+    ticketsEmpty: t(locale, '還沒有票券', 'No tickets yet', 'チケットはまだありません'),
+    ticketsEmptyHint: t(
+      locale,
+      '完成示範報名後，訂單會出現在這裡。',
+      'After a demo registration, the order shows up here.',
+      'デモ申込が完了すると、注文がここに表示されます。'
+    ),
+    ticketsLoading: t(locale, '正在載入票券', 'Loading tickets', 'チケットを読み込み中'),
+    ticketsLoadFailed: t(
+      locale,
+      '無法載入票券，請稍後再試',
+      'Tickets could not be loaded. Try again shortly.',
+      'チケットを読み込めません。しばらくしてから再試行してください。'
+    ),
+    ticketsSearch: t(locale, '搜尋票券', 'Search tickets', 'チケットを検索'),
+    ticketsSearchPlaceholder: t(
+      locale,
+      '搜尋訂單編號或展覽名稱',
+      'Search by order id or exhibition',
+      '注文番号または展覧会名で検索'
+    ),
+    ticketsStatus: t(locale, '狀態', 'Status', '状態'),
+    ticketsAllStatuses: t(locale, '全部狀態', 'All statuses', 'すべての状態'),
+    ticketsCount: (count: number) =>
+      t(locale, `${count} 筆`, `${count} orders`, `${count} 件`),
+    ticketOrder: (id: string) => t(locale, `訂單 ${id}`, `Order ${id}`, `注文 ${id}`),
+    ticketView: t(locale, '查看票券', 'View ticket', 'チケットを見る'),
+    ticketEvent: t(locale, '展覽', 'Exhibition', '展覧会'),
+    ticketAmount: t(locale, '金額', 'Amount', '金額'),
+    ticketCreated: t(locale, '建立時間', 'Created', '作成日時'),
+    statusPending: t(locale, '待確認', 'Pending', '確認待ち'),
+    statusConfirmed: t(locale, '已確認', 'Confirmed', '確認済み'),
+    statusCompleted: t(locale, '已完成', 'Completed', '完了'),
+    statusCancelled: t(locale, '已取消', 'Cancelled', 'キャンセル'),
     allEvents: t(locale, '全部', 'All', 'すべて'),
     allCities: t(locale, '全部城市', 'All cities', 'すべての都市'),
     allCategories: t(locale, '全部類型', 'All categories', 'すべてのジャンル'),

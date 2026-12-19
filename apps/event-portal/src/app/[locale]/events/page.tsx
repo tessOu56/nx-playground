@@ -60,7 +60,8 @@ export default async function EventsIndexPage({
       filters.city !== 'all' ||
       filters.dates !== 'all' ||
       filters.category.length > 0 ||
-      filters.visitDate.length > 0;
+      filters.visitDate.length > 0 ||
+      filters.admission === 'free';
     catalog = await loadPortalCatalog();
     events = hasFilters ? await loadPortalCatalog(filters) : catalog;
   } catch {

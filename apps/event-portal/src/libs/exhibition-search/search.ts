@@ -50,7 +50,9 @@ async function queryEmbeddingFor(
 function sqlSearchInput(input: ExhibitionSearchInput): ExhibitionSearchInput {
   const visitDate = input.visitDate?.trim() ?? '';
   const visitMode = input.visitMode ?? '';
-  if (!visitDate || !visitMode) return input;
+  const needsWiderRecall =
+    (Boolean(visitDate) && Boolean(visitMode)) || input.admission === 'free';
+  if (!needsWiderRecall) return input;
   const limit = input.limit ?? 48;
   if (limit >= 160) return input;
   return { ...input, limit: 160 };
