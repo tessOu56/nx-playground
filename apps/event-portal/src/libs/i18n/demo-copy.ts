@@ -624,6 +624,12 @@ export function demoCopy(locale: string | undefined) {
       'Confirm hours and admission on the source site.',
       '開館時間と入場は出典サイトで確認してください。'
     ),
+    viewDataSourceFreshness: t(
+      locale,
+      '查看資料來源與更新時間',
+      'View data source & freshness',
+      'データ出典と更新日時を見る'
+    ),
     externalLink: t(locale, '另開視窗', 'Opens in a new tab', '新しいタブで開きます'),
     sampleBadge: t(locale, '樣本資料', 'Sample data', 'サンプルデータ'),
     sampleHint: t(

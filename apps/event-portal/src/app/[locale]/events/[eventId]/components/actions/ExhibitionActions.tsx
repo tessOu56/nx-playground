@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { ExhibitionDataProvenanceLink } from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { ExhibitionShareButton } from '@/components/line/ExhibitionShareButton';
 import { LineOfficialCta } from '@/components/line/LineOfficialCta';
 import {
@@ -94,6 +95,14 @@ export function ExhibitionActions({
           title={event.title}
         />
         <LineOfficialCta locale={locale} variant='panel' />
+        <ExhibitionDataProvenanceLink
+          listingSource={event.listingSource}
+          locale={locale}
+          dataTestId={
+            e2eAnchor ? 'exhibition-data-provenance-link' : undefined
+          }
+          className='block text-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground'
+        />
       </div>
       {event.sample ? (
         <p className='mt-4 text-xs leading-5 text-amber-900'>{copy.sampleHint}</p>

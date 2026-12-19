@@ -31,3 +31,7 @@ export * from './lib/app';
 
 // Deployment / cross-app origins
 export * from './lib/deployment-urls';
+
+// AI Search Portal cross-site provenance (P1 boundary)
+export * from './lib/verified-public-collector-sources';
+export * from './lib/ai-search-portal-catalog';

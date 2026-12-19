@@ -21,7 +21,7 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --import tsx --test libs/constants/src/lib/deployment-urls.test.ts"
+        "command": "node --import tsx --test libs/constants/src/lib/deployment-urls.test.ts libs/constants/src/lib/ai-search-portal-catalog.test.ts"
       }
     },
     "nx-release-publish": {

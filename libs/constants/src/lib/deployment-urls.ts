@@ -97,7 +97,10 @@ export function resolveAiSearchBaseUrl(
     ? process.env
     : undefined
 ): string {
-  const fromEnv = readEnv(env, 'NEXT_PUBLIC_AI_SEARCH_BASE_URL');
+  const fromEnv =
+    readEnv(env, 'AI_SEARCH_PORTAL_URL') ||
+    readEnv(env, 'NEXT_PUBLIC_AI_SEARCH_PORTAL_URL') ||
+    readEnv(env, 'NEXT_PUBLIC_AI_SEARCH_BASE_URL');
   return fromEnv
     ? normalizeDeploymentOrigin(fromEnv)
     : DEPLOYMENT_URL_DEFAULTS.aiSearch;

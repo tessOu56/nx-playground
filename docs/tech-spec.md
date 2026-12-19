@@ -267,9 +267,21 @@ pnpm audit --audit-level high
 | `NEXT_PUBLIC_API_BASE_URL` | Nest / mock API base（含 `/api`） | `http://localhost:3001/api` |
 | `NEXT_PUBLIC_STOREFRONT_BASE_URL` | Metalcraft storefront（Plinth lot 深連結範例） | `https://metalcraft-storefront-eta.vercel.app` |
 | `NEXT_PUBLIC_PLINTH_BASE_URL` | Plinth Workers 服務 | `https://plinth.tess-portfolio.workers.dev` |
-| `NEXT_PUBLIC_AI_SEARCH_BASE_URL` | AI search Workers 服務 | `https://ai.tess-portfolio.workers.dev` |
+| `AI_SEARCH_PORTAL_URL` / `NEXT_PUBLIC_AI_SEARCH_PORTAL_URL` / `NEXT_PUBLIC_AI_SEARCH_BASE_URL` | AI Search Portal origin（僅跨站資料來源連結） | `https://ai.tess-portfolio.workers.dev` |
 
 `resolveEventPortalBaseUrl` 等 resolver 會 trim 尾隨 `/`；Nest / api-mock 預設 CORS 清單取自 `defaultEventStackCorsOrigins()`。
+
+### P1 — event-portal ↔ AI Search Portal 邊界（日期／票價／報名留在 Portal）
+
+| 規則 | 說明 |
+| --- | --- |
+| **範圍** | 參觀日、票價、報名／結帳 CTA **只在** `event-portal` 完成；不得把訪客導向 AI Search Portal 查日期、票價或報名。 |
+| **唯一對外連結** | 僅當展覽 `listingSource` 落在 typed 登錄 `VERIFIED_PUBLIC_COLLECTOR_SOURCES`（`@nx-playground/constants` · `verified-public-collector-sources.ts`：`tfam-official`、`huashan1914`、`songshanculturalpark`、`nact-tokyo`、`mori-art-museum`、`teien-art-museum`、`mot-tokyo`、`2121-design-sight`）時，詳情側欄與目錄卡片顯示 **「查看資料來源與更新時間」** / **"View data source & freshness"**。 |
+| **URL 契約** | `buildAiSearchCatalogProvenanceUrl` → `{resolveAiSearchBaseUrl()}/catalog-search?source=nx-playground&eventSource=<source>&scope=public`（`ai-search-portal-catalog.ts`）。 |
+| **隱藏條件** | 內部 seed、`metalcraft`、`sample` 或未登錄 collector source：**不**渲染任何 AI Search Portal 連結（避免空搜尋結果頁）。 |
+| **UI** | `ExhibitionDataProvenanceLink`（`apps/event-portal/src/components/catalog/`）；官方展頁仍用 `event.sourceUrl`（博物館官網），與 ASP 來源頁分離。 |
+
+回歸：`libs/constants/src/lib/ai-search-portal-catalog.test.ts`、`apps/event-portal/src/libs/catalog/exhibition-data-provenance.test.ts`、`e2e/acceptance-p1-data-provenance.spec.ts`。
 
 ### 展覽休館與報名 CTA
 
