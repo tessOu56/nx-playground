@@ -29,6 +29,16 @@ test.describe('A — catalog visit date filter', () => {
     await expect(
       page.getByRole('link', { name: /少女漫画・インフィニティ/ })
     ).toBeVisible({ timeout: 15_000 });
+    const shojoCard = page
+      .locator('li')
+      .filter({ hasText: '少女漫画・インフィニティ' })
+      .first();
+    await expect(shojoCard.getByTestId('catalog-card-visit-status')).toContainText(
+      '當天休館'
+    );
+    await expect(shojoCard.locator('h2')).toContainText('少女漫画');
+    const titleBox = await shojoCard.locator('h2').boundingBox();
+    expect(titleBox && titleBox.height >= 28).toBeTruthy();
 
     await page.screenshot({ path: SCREENSHOT, fullPage: true });
   });

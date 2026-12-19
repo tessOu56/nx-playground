@@ -52,6 +52,7 @@ export function TicketCard({
           <Button
             variant='secondary'
             size='sm'
+            debounceMs={0}
             onClick={() => onQuantityChange(ticket.id, -1)}
             disabled={quantity === 0}
             className='w-10 h-10 rounded-full p-0 flex items-center justify-center'
@@ -64,6 +65,7 @@ export function TicketCard({
           <Button
             variant='secondary'
             size='sm'
+            debounceMs={0}
             onClick={() => onQuantityChange(ticket.id, 1)}
             disabled={!canSell || quantity >= ticket.availableQuantity}
             className='w-10 h-10 rounded-full p-0 flex items-center justify-center'

@@ -8,10 +8,12 @@ import { useParams } from 'next/navigation';
 
 import { useToast } from '@/components';
 import {
+  eventRegistrationIsNotifyOnly,
   eventSessionSaleState,
   sessionAllowsNotifySignup,
   sessionAllowsPurchase,
 } from '@/libs/catalog/session-sale';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import type { Event, Session, SessionTicket } from '@/types';
 
@@ -21,6 +23,7 @@ interface TicketSelectorProps {
 
 export function TicketSelector({ event }: TicketSelectorProps) {
   const locale = String(useParams()?.locale ?? 'zh-TW');
+  const copy = demoCopy(locale);
   const { addToast } = useToast();
   const { selectedSession, selectedTickets, updateTicketQuantity } =
     useCheckoutStore();
@@ -29,12 +32,19 @@ export function TicketSelector({ event }: TicketSelectorProps) {
   );
 
   if (!selectedSession || !selectedSessionData) {
-    return <TicketError type='no-session-selected' />;
+    return (
+      <TicketError
+        type='no-session-selected'
+        locale={locale}
+        mode={eventRegistrationIsNotifyOnly(event) ? 'notify' : 'purchase'}
+      />
+    );
   }
 
   // 處理票券數量變更
   const handleTicketQuantityChange = (ticketId: string, change: number) => {
-    const currentQuantity = selectedTickets[ticketId] ?? 0;
+    const currentQuantity =
+      useCheckoutStore.getState().selectedTickets[ticketId] ?? 0;
     const newQuantity = Math.max(0, currentQuantity + change);
 
     // 找到對應的票券資訊
@@ -66,7 +76,11 @@ export function TicketSelector({ event }: TicketSelectorProps) {
   if (sessionAllowsNotifySignup(saleState)) {
     return (
       <div className='bg-white rounded-lg shadow-md p-6' data-ticket-selector>
-        <h2 className='text-xl font-semibold text-gray-900 mb-4'>報名狀態</h2>
+        <h2 className='text-xl font-semibold text-gray-900 mb-4'>
+          {saleState === 'sold_out_waitlist'
+            ? copy.notifyWaitlistTitle
+            : copy.notifyOnSaleTitle}
+        </h2>
         <TicketNotifySignup locale={locale} saleState={saleState} />
       </div>
     );
@@ -79,12 +93,23 @@ export function TicketSelector({ event }: TicketSelectorProps) {
     ) ?? [];
 
   if (!sessionAllowsPurchase(saleState) || purchasableTickets.length === 0) {
-    return <TicketError type='no-tickets' />;
+    return (
+      <TicketError
+        type='no-tickets'
+        locale={locale}
+        mode={sessionAllowsNotifySignup(saleState) ? 'notify' : 'purchase'}
+      />
+    );
   }
 
   return (
     <div className='bg-white rounded-lg shadow-md p-6' data-ticket-selector>
-      <h2 className='text-xl font-semibold text-gray-900 mb-4'>選擇票券</h2>
+      <h2
+        className='text-xl font-semibold text-gray-900 mb-4'
+        data-testid='checkout-ticket-heading'
+      >
+        {copy.checkoutSelectTicketsTitle}
+      </h2>
 
       <div className='space-y-4'>
         {purchasableTickets.map(ticket => {
