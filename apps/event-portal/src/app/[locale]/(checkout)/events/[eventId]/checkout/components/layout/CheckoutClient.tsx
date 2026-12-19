@@ -22,6 +22,8 @@ import { useToast } from '@/components';
 import { useEvent } from '@/libs/api/hooks';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import { eventSupportsRegistrationFlow } from '@/libs/catalog/session-sale';
+import { isExternalExhibitionEventId } from '@/libs/catalog/event-origin';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import {
   shouldShowOrderSummary,
   shouldShowPaymentSection,
@@ -47,10 +49,17 @@ export function CheckoutClient({
   const { addToast } = useToast();
 
   // 使用 checkout store
-  const { reconcileEventContext, setSelectedSession, setSelectedTickets } =
-    useCheckoutStore();
+  const {
+    reconcileEventContext,
+    setSelectedSession,
+    setSelectedTickets,
+    setSelectedPaymentMethod,
+  } = useCheckoutStore();
   const selectedSession = useCheckoutStore(state => state.selectedSession);
   const selectedTickets = useCheckoutStore(state => state.selectedTickets);
+  const selectedPaymentMethod = useCheckoutStore(
+    state => state.selectedPaymentMethod
+  );
 
   // 從快取讀取事件資料
   const { data: event, isLoading, error } = useEvent(eventId);
@@ -107,6 +116,26 @@ export function CheckoutClient({
     setSelectedTickets,
   ]);
 
+  const showPayment = Boolean(
+    event &&
+      shouldShowPaymentSection(event, selectedSession, selectedTickets)
+  );
+  const solePaymentMethod =
+    paymentMethods.filter(method => !method.disabled).length === 1
+      ? paymentMethods.find(method => !method.disabled)?.value
+      : undefined;
+
+  useEffect(() => {
+    if (!showPayment || !solePaymentMethod) return;
+    if (selectedPaymentMethod === solePaymentMethod) return;
+    setSelectedPaymentMethod(solePaymentMethod);
+  }, [
+    showPayment,
+    solePaymentMethod,
+    selectedPaymentMethod,
+    setSelectedPaymentMethod,
+  ]);
+
   // 載入中狀態 - 顯示各個組件的 skeleton
   if (isLoading) {
     return (
@@ -135,28 +164,42 @@ export function CheckoutClient({
     );
   }
 
+  const copy = demoCopy(locale);
   const canRegister = eventSupportsRegistrationFlow(event);
+  const isExternal = isExternalExhibitionEventId(event.id);
 
   const showOrderSummary = shouldShowOrderSummary(event, selectedSession);
-  const showPayment = shouldShowPaymentSection(
-    event,
-    selectedSession,
-    selectedTickets
-  );
 
   if (!canRegister) {
     return (
-      <div className='rounded-lg bg-white p-6 text-center shadow-md'>
-        <h2 className='text-lg font-semibold text-gray-900'>目前無法報名</h2>
+      <div
+        className='rounded-lg bg-white p-6 text-center shadow-md'
+        data-testid='checkout-unavailable'
+      >
+        <h2 className='text-lg font-semibold text-gray-900'>
+          {isExternal ? copy.checkoutExternalTitle : '目前無法報名'}
+        </h2>
         <p className='mt-2 text-sm text-gray-600'>
-          這場活動已舉辦、已下架，或售票已截止。請回到列表選其他場次。
+          {isExternal
+            ? copy.checkoutExternalLead
+            : '這場活動已舉辦、已下架，或售票已截止。請回到列表選其他場次。'}
         </p>
+        {isExternal && event.sourceUrl ? (
+          <a
+            href={event.sourceUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='mt-4 inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-90'
+          >
+            {copy.goToOfficial}
+          </a>
+        ) : null}
       </div>
     );
   }
 
   return (
-    <div className='space-y-6 pb-24'>
+    <div className='space-y-6'>
       {/* 場次選擇 */}
       <SessionSelector event={event} />
 

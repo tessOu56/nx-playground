@@ -80,11 +80,21 @@ export function EventCatalog({
   const [retryAfterSec, setRetryAfterSec] = useState<number | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
   const filtersRef = useRef(filters);
+  const pendingQuery = useRef<CatalogQuery | null>(null);
+  const queryEpoch = useRef(0);
   const skipUrlSync = useRef(false);
   const composing = useRef(false);
   const lastOkQs = useRef<string | null>(null);
 
-  filtersRef.current = filters;
+  if (
+    pendingQuery.current &&
+    sameCatalogQuery(filters, pendingQuery.current)
+  ) {
+    pendingQuery.current = null;
+  }
+  // Keep debounce from reading a stale URL query while router.replace/push
+  // has not yet updated searchParams (e.g. 「清除篩選」 after a dated list).
+  filtersRef.current = pendingQuery.current ?? filters;
   if (lastOkQs.current === null) {
     lastOkQs.current = catalogQueryString(filters);
   }
@@ -116,6 +126,8 @@ export function EventCatalog({
         category: commitSearchText(query.category),
       };
       if (sameCatalogQuery(next, filtersRef.current)) return;
+      pendingQuery.current = next;
+      filtersRef.current = next;
       skipUrlSync.current = true;
       const qs = catalogQueryString(next);
       const href = qs ? `${pathname}?${qs}` : pathname;
@@ -132,8 +144,9 @@ export function EventCatalog({
   useEffect(() => {
     const committed = commitSearchText(draftQ);
     if (committed === filtersRef.current.q) return;
+    const epoch = queryEpoch.current;
     const timer = window.setTimeout(() => {
-      if (composing.current) return;
+      if (composing.current || epoch !== queryEpoch.current) return;
       applyQuery({ ...filtersRef.current, q: committed }, 'replace');
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);
@@ -216,7 +229,7 @@ export function EventCatalog({
   ) => {
     applyQuery(
       {
-        ...filters,
+        ...filtersRef.current,
         q: commitSearchText(draftQ),
         ...next,
       },
@@ -243,8 +256,9 @@ export function EventCatalog({
       : copy.visitModeWithinRun;
 
   const clearFilters = () => {
+    queryEpoch.current += 1;
     setDraftQ('');
-    setFilters(
+    applyQuery(
       {
         q: '',
         city: 'all',
@@ -265,12 +279,12 @@ export function EventCatalog({
   };
 
   const flushSearch = () => {
-    applyQuery({ ...filters, q: draftQ }, 'replace');
+    applyQuery({ ...filtersRef.current, q: draftQ }, 'replace');
   };
 
   const clearSearch = () => {
     setDraftQ('');
-    applyQuery({ ...filters, q: '' }, 'replace');
+    applyQuery({ ...filtersRef.current, q: '' }, 'replace');
   };
 
   const showSkeleton = pending && results.length === 0 && !error;
@@ -540,6 +554,7 @@ export function EventCatalog({
             empty={emptyKind ?? 'catalog'}
             emptyQuery={filters}
             highlightQuery={filters.q}
+            visitDate={filters.visitDate}
             onClearFilters={hasActiveFilters ? clearFilters : undefined}
             onViewWithinRun={
               emptyKind === 'visitOpenThatDay' && filters.visitDate

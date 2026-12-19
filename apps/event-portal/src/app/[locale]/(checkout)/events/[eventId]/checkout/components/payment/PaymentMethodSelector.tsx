@@ -1,8 +1,11 @@
 'use client';
 
+import { useParams } from 'next/navigation';
+
 import { PaymentCard } from './PaymentCard';
 import { PaymentError } from './PaymentError';
 
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import type { PaymentMethod } from '@/types';
 
@@ -20,6 +23,8 @@ interface PaymentMethodSelectorProps {
 export function PaymentMethodSelector({
   paymentMethods,
 }: PaymentMethodSelectorProps) {
+  const locale = String(useParams()?.locale ?? 'zh-TW');
+  const copy = demoCopy(locale);
   const { selectedPaymentMethod, setSelectedPaymentMethod } =
     useCheckoutStore();
 
@@ -37,6 +42,14 @@ export function PaymentMethodSelector({
   return (
     <div className='bg-white rounded-lg shadow-md p-6'>
       <h2 className='text-xl font-semibold text-gray-900 mb-4'>選擇付款方式</h2>
+      {availableMethods.length === 1 ? (
+        <p
+          className='mb-4 text-sm text-gray-600'
+          data-testid='checkout-payment-applied'
+        >
+          {copy.checkoutPaymentApplied}
+        </p>
+      ) : null}
 
       <div className='space-y-4'>
         {paymentMethods.map(method => (
