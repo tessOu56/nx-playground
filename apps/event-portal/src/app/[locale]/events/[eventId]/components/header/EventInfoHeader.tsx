@@ -1,8 +1,9 @@
 'use client';
 
-import { aiSearchCatalogProvenanceUrlForListingSource } from '@nx-playground/constants';
-
-import { ExhibitionDataProvenanceLink } from '@/components/catalog/ExhibitionDataProvenanceLink';
+import {
+  ExhibitionDataProvenanceLink,
+  exhibitionAiSearchProvenanceHref,
+} from '@/components/catalog/ExhibitionDataProvenanceLink';
 import { Image } from '@/components';
 import { PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
 import { formatEventClosureLabeledInline } from '@nx-playground/api-fixtures';
@@ -293,11 +294,13 @@ export function EventInfoHeader({
               </a>
             </p>
           ) : null}
-          {aiSearchCatalogProvenanceUrlForListingSource(event.listingSource) ? (
+          {exhibitionAiSearchProvenanceHref(event.listingSource, locale, event) ? (
             <p className='mt-2'>
               <ExhibitionDataProvenanceLink
                 listingSource={event.listingSource}
                 locale={locale}
+                eventId={event.id}
+                officialUrl={event.sourceUrl}
                 dataTestId='exhibition-data-provenance-link-header'
                 className='text-sm font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground'
               />

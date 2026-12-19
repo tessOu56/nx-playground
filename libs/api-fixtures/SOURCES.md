@@ -19,7 +19,7 @@ Official event pages used for `libs/api-fixtures/src/events.json`. Dates are UTC
 | event_ext_huashan_jimmy_heads | 《與幾米頭碰頭》全境式沉浸互動展 | https://www.huashan1914.com/exhibition/%E3%80%8A%E8%88%87%E5%B9%BE%E7%B1%B3%E9%A0%AD%E7%A2%B0%E9%A0%AD%E3%80%8B%E5%85%A8%E5%A2%83%E5%BC%8F%E6%B2%89%E6%B5%B8%E4%BA%92%E5%8B%95%E5%B1%95 | 2026-12-24 … 2027-02-14 |
 | event_ext_songshan_gakuensai2027 | 2027 松山文創學園祭 | https://www.songshanculturalpark.org/gallery/1786935902_5b255b9f558ebe1d644e.pdf | 2027-05-05 … 2027-06-15 |
 | event_ext_huashan_finding_vincent | 尋找梵谷：SVR 實境探索之旅 | https://www.huashan1914.com/exhibition/%E5%B0%8B%E6%89%BE%E6%A2%B5%E8%B0%B7%EF%BC%9ASVR%E5%AF%A6%E5%A2%83%E6%8E%A2%E7%B4%A2%E4%B9%8B%E6%97%85%20%20Finding%20Vincent%20SVR | 2026-12-24 … 2027-04-06 |
-| event_ext_nact_shojo_manga | 少女漫画・インフィニティ 萩尾望都×山岸凉子×大和和紀 三人展（少女漫畫無限：三人聯展） | https://nact.jp/exhibition_special/2026/shojomanga/ | 2026-10-28 … 2027-02-08 |
+| event_ext_nact_shojo_manga | 少女漫画・インフィニティ 萩尾望都×山岸凉子×大和和紀 三人展（少女漫畫無限：三人聯展） | https://www.nact.jp/exhibition_special/2026/shojomanga/ | 2026-10-28 … 2027-02-08 |
 | event_ext_mori_mariko_sansan | 森万里子：燦燦（さんさん）（森萬里子：燦燦） | https://www.mori.art.museum/jp/exhibitions/marikomori/ | 2026-10-31 … 2027-03-28 |
 | event_ext_teien_lithuania_craft | 愛を紡ぎ、祈りを刻む―リトアニアの手仕事―（編織愛、刻畫祈願—立陶宛手作） | https://www.teien-art-museum.ne.jp/exhibition/270116-0328_lithuania/ | 2027-01-16 … 2027-03-28 |
 | event_ext_nact_diva | ディーヴァ展（Diva 展） | https://nact.jp/exhibition_special/2027/diva2027/ | 2027-03-24 … 2027-07-19 |

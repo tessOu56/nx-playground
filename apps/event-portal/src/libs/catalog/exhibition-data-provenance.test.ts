@@ -30,4 +30,29 @@ describe('exhibition data provenance (P1)', () => {
       null
     );
   });
+
+  it('encodes exhibition context for ASP deep links', () => {
+    const url = aiSearchCatalogProvenanceUrlForListingSource('nact-tokyo', env, {
+      eventId: 'event_ext_nact_shojo_manga',
+      locale: 'zh-TW',
+      officialUrl: 'https://www.nact.jp/exhibition_special/2026/shojomanga/',
+    });
+    assert.ok(url);
+    const parsed = new URL(url!);
+    assert.equal(
+      parsed.searchParams.get('eventId'),
+      'event_ext_nact_shojo_manga'
+    );
+    assert.equal(parsed.searchParams.get('eventLocale'), 'zh-TW');
+    assert.equal(
+      parsed.searchParams.get('officialUrl'),
+      'https://www.nact.jp/exhibition_special/2026/shojomanga/'
+    );
+    const withoutOfficial = aiSearchCatalogProvenanceUrlForListingSource(
+      'nact-tokyo',
+      env,
+      { eventId: 'event_x', officialUrl: 'ftp://files.example/x' }
+    );
+    assert.equal(new URL(withoutOfficial!).searchParams.get('officialUrl'), null);
+  });
 });
