@@ -1,5 +1,6 @@
 import { Card } from '@/components';
 import { regionTimeZone } from '@/libs/api/event-stack-map';
+import { sessionDisplayNameForEvent } from '@/libs/catalog/session-label';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import type { EventDetail } from '@/types';
 
@@ -41,7 +42,14 @@ export function EventSchedule({
             key={session.id}
             className='rounded-lg border border-border px-4 py-3'
           >
-            <p className='font-medium text-foreground'>{session.name}</p>
+            <p className='font-medium text-foreground'>
+              {sessionDisplayNameForEvent(
+                session,
+                locale,
+                event.region,
+                event.timezone
+              )}
+            </p>
             <p className='mt-1 text-sm text-muted-foreground'>
               {formatSessionDate(session.date, locale, timeZone)}
               {session.time ? ` · ${session.time}` : ''}

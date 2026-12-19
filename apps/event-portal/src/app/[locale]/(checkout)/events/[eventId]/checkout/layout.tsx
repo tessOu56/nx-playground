@@ -4,9 +4,11 @@ import {
   HydrationBoundary,
 } from '@tanstack/react-query';
 
+import { CheckoutMockBanner } from './components/layout/CheckoutMockBanner';
+import { CheckoutPageIntro } from './components/layout/CheckoutPageIntro';
+
 import { BackLink } from '@/components/nav/BackLink';
 import { PageConfigs, prefetchEventPage } from '@/libs';
-import { demoCopy } from '@/libs/i18n/demo-copy';
 
 // 使用結帳頁面配置，需要即時處理付款
 export const { dynamic, revalidate, fetchCache, ssr } = PageConfigs.checkout;
@@ -19,7 +21,6 @@ export default async function CheckoutLayout({
   params: Promise<{ locale: string; eventId: string }>;
 }) {
   const { locale, eventId } = await params;
-  const copy = demoCopy(locale);
 
   // 1. 創建 QueryClient 實例
   const queryClient = new QueryClient();
@@ -42,15 +43,10 @@ export default async function CheckoutLayout({
               role='note'
               data-testid='checkout-mock-payment-banner'
             >
-              <strong className='font-semibold'>{copy.checkoutBannerTitle}</strong>
-              <span className='mx-1'>—</span>
-              {copy.checkoutBannerBody}
+              <CheckoutMockBanner eventId={eventId} locale={locale} />
             </div>
             <div className='text-center'>
-              <h1 className='text-3xl font-bold text-gray-900 mb-2'>
-                {copy.checkoutTitle}
-              </h1>
-              <p className='text-gray-600'>{copy.checkoutLead}</p>
+              <CheckoutPageIntro eventId={eventId} locale={locale} />
             </div>
           </div>
 

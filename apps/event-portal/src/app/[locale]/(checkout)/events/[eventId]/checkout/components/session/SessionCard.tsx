@@ -4,6 +4,7 @@ import type { Session, SessionTicketSaleState } from '@/types';
 
 interface SessionCardProps {
   session: Session;
+  displayName: string;
   groupName: string;
   isSelected: boolean;
   isAvailable: boolean;
@@ -15,6 +16,7 @@ interface SessionCardProps {
 
 export function SessionCard({
   session,
+  displayName,
   groupName,
   isSelected,
   isAvailable,
@@ -46,8 +48,11 @@ export function SessionCard({
       />
       <div className='space-y-2'>
         <div className='flex items-center justify-between'>
-          <span className='font-medium text-gray-900 text-sm truncate'>
-            {session.name}
+          <span
+            className='font-medium text-gray-900 text-sm truncate'
+            data-testid={`session-display-name-${session.id}`}
+          >
+            {displayName}
           </span>
           {isAvailable ? (
             <span

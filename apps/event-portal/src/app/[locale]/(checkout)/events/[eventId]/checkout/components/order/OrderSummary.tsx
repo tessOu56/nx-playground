@@ -16,6 +16,7 @@ import type { Event, PaymentMethod } from '@/types';
 
 import {
   CHECKOUT_REGISTER_HINT_ID,
+  checkoutSelectionHintCopy,
   shouldShowCheckoutSelectionHint,
 } from './order-summary-hint';
 
@@ -55,12 +56,14 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const totalAmount = getTotalAmount(event);
   const totalTickets = getTotalTickets(event);
   const canProceedToNext = canProceed(event);
+  const isFreeCheckout = totalAmount === 0 && totalTickets > 0;
   const hasError = !event?.sessions || event.sessions.length === 0;
   const showSelectionHint = shouldShowCheckoutSelectionHint({
     hasError,
     isReady,
     canProceedToNext,
   });
+  const selectionHint = checkoutSelectionHintCopy(copy, totalAmount);
 
   // 處理下一步導航
   const handleNextStep = async () => {
@@ -69,6 +72,8 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
     // 從 store 獲取當前狀態
     const { selectedSession, selectedTickets, selectedPaymentMethod } =
       useCheckoutStore.getState();
+    const settlementPaymentMethod =
+      totalAmount === 0 ? ('cash' as PaymentMethod) : selectedPaymentMethod;
 
     submissionIdempotencyKey.current ??= createSubmissionIdempotencyKey(
       `checkout:${event.id}`
@@ -79,7 +84,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
       eventId: event.id,
       sessionId: selectedSession ?? '',
       tickets: selectedTickets,
-      paymentMethod: selectedPaymentMethod as PaymentMethod,
+      paymentMethod: settlementPaymentMethod as PaymentMethod,
       totalAmount,
       totalTickets,
       currency: summaryCurrency,
@@ -162,10 +167,23 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
             <div className='text-sm text-gray-600'>
               {totalTickets > 0 ? `共 ${totalTickets} 張票券` : '尚未選擇票券'}
             </div>
-            <div className='text-xl font-bold text-blue-600'>
-              {formatMoney(totalAmount, summaryCurrency, locale)}
+            <div
+              className='text-xl font-bold text-blue-600'
+              data-testid='checkout-order-total'
+            >
+              {totalAmount === 0 && totalTickets > 0
+                ? copy.checkoutOrderTotalFree
+                : formatMoney(totalAmount, summaryCurrency, locale)}
             </div>
           </div>
+          {isFreeCheckout ? (
+            <p
+              className='mt-2 text-xs text-gray-600'
+              data-testid='checkout-free-registration-note'
+            >
+              {copy.checkoutFreeRegistrationNote}
+            </p>
+          ) : null}
         </div>
 
         {/* 按鈕 */}
@@ -220,7 +238,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
             className='text-xs text-gray-600 mt-2 text-center'
             data-testid='checkout-register-selection-hint'
           >
-            {copy.checkoutRegisterSelectionHint}
+            {selectionHint}
           </p>
         ) : null}
       </div>

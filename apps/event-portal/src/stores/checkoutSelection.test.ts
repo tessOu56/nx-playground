@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  checkoutRequiresPaymentMethod,
   getScopedTotalAmount,
   getScopedTotalTickets,
   reconcileCheckoutScope,
   shouldShowOrderSummary,
+  shouldShowPaymentSection,
 } from './checkoutSelection';
 
 import type { Event, Session } from '@/types';
@@ -159,5 +161,48 @@ describe('checkoutSelection', () => {
     );
     assert.equal(shouldShowOrderSummary(anvilEvent, null), true);
     assert.equal(shouldShowOrderSummary(noTicketEvent, null), false);
+  });
+
+  it('hides payment section for free ticket selections', () => {
+    const freeEvent: Event = {
+      ...anvilEvent,
+      id: 'event_mc_riverside_fair',
+      sessions: [
+        {
+          id: 'event_mc_riverside_fair-session',
+          name: '市集日',
+          date: '2027-03-07',
+          time: '11:00',
+          capacity: 500,
+          tickets: [
+            {
+              id: 'event_mc_riverside_fair-ticket',
+              name: '免費入場',
+              description: '',
+              price: 0,
+              totalQuantity: 500,
+              availableQuantity: 500,
+              status: 'selling',
+              saleStartTime: '2027-01-01T00:00:00.000Z',
+              saleEndTime: '2027-03-07T01:00:00.000Z',
+            },
+          ],
+        },
+      ],
+    };
+    const sessionId = 'event_mc_riverside_fair-session';
+    const tickets = { 'event_mc_riverside_fair-ticket': 1 };
+    assert.equal(shouldShowOrderSummary(freeEvent, sessionId), true);
+    assert.equal(shouldShowPaymentSection(freeEvent, sessionId, tickets), false);
+    assert.equal(
+      checkoutRequiresPaymentMethod(freeEvent, sessionId, tickets),
+      false
+    );
+    assert.equal(
+      shouldShowPaymentSection(anvilEvent, 'event_mc_anvil_open-session', {
+        'event_mc_anvil_open-ticket': 1,
+      }),
+      true
+    );
   });
 });

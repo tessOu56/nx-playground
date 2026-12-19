@@ -10,6 +10,7 @@ import {
   eventSessionSaleState,
   sessionAllowsPurchase,
 } from '@/libs/catalog/session-sale';
+import { sessionDisplayNameForEvent } from '@/libs/catalog/session-label';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import { useCheckoutStore } from '@/stores/checkoutStore';
 import type { Event, Session } from '@/types';
@@ -118,10 +119,18 @@ export function SessionSelector({ event }: SessionSelectorProps) {
                 const isAvailable = saleState !== 'closed';
                 const isSelected = selectedSession === session.id;
 
+                const displayName = sessionDisplayNameForEvent(
+                  session,
+                  locale,
+                  event.region,
+                  event.timezone
+                );
+
                 return (
                   <SessionCard
                     key={session.id}
                     session={session}
+                    displayName={displayName}
                     groupName={groupName}
                     isSelected={isSelected}
                     isAvailable={isAvailable}

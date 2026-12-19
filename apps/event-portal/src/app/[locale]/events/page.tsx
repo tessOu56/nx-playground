@@ -70,7 +70,7 @@ export default async function EventsIndexPage({
   return (
     <div className='mx-auto max-w-6xl px-4 py-8 sm:py-10'>
       <LabelledDemoBanner locale={locale} />
-      <header className='mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+      <header className='mb-6 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between lg:mb-4 lg:gap-2'>
         <div className='max-w-2xl'>
           <h1 className='font-display text-3xl font-semibold tracking-tight text-foreground eds-enter'>
             {copy.navEvents}

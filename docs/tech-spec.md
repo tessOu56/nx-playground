@@ -286,7 +286,11 @@ pnpm audit --audit-level high
 ### 展覽休館與報名 CTA
 
 - **休館**：`formatEventClosureLabeledInline`（`libs/api-fixtures`）組出單一標籤行（例：`休館：12/28–1/5 年末年始`），卡片與詳情標題不再重複「休館」。
-- **票種未開賣**：Metalcraft demo 活動若所有 session 皆為 `not_on_sale` / waitlist notify-only（如 Hammer & Fire II），詳情側欄 CTA 與 checkout session 一致顯示「登記開賣通知」，而非「前往報名」。
+- **票種未開賣**：Metalcraft demo 活動若所有 session 皆為 `not_on_sale` / waitlist notify-only（如 Hammer & Fire II），詳情側欄 CTA 與 checkout session 一致顯示「登記開賣通知」，而非「前往報名」；checkout 頁頂標題／琥珀色 banner 亦在初次載入時使用同一套 notify 文案（`CheckoutPageIntro` / `CheckoutMockBanner`），避免仍顯示「模擬報名」。
+- **工作坊週末班**：fixture `event_mc_taipei_silver_ring` 場次 ISO 日期對齊實際週六／週日；UI 以 `sessionDisplayNameForEvent`（`libs/catalog/session-label.ts`）依活動時區從日期推導「週X班」，避免標籤與日曆漂移。
+- **免費票 checkout**：總計 NT$0 時隱藏「現場付費／選擇付款方式」、`canProceed` 不要求 `selectedPaymentMethod`，訂單 `settlement: free`（`checkoutSelection` + `OrderSummary`）。
+- **目錄預設排序**：無關鍵字時 `rankDocuments` 使用 `compareDefaultCatalogHits`（進行中台北／東京優先、已結束列於後）；首頁 `FeaturedCities` 共用 `sortPortalDiscoveryEvents`。
+- **桌機篩選列**：`EventCatalog` 在 `lg:` 將城市／參觀日／狀態／分類收斂為單列緊湊工具列（`data-testid="catalog-filter-bar"`），讓 1280×800 視窗內可見第一列活動卡片。
 
 ---
 

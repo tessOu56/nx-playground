@@ -9,3 +9,16 @@ export function shouldShowCheckoutSelectionHint(input: {
     !input.hasError && input.isReady && !input.canProceedToNext
   );
 }
+
+type CheckoutCopy = ReturnType<
+  typeof import('@/libs/i18n/demo-copy').demoCopy
+>;
+
+export function checkoutSelectionHintCopy(
+  copy: CheckoutCopy,
+  totalAmount: number
+): string {
+  return totalAmount === 0
+    ? copy.checkoutRegisterSelectionHintFree
+    : copy.checkoutRegisterSelectionHint;
+}

@@ -50,6 +50,7 @@ export function CheckoutClient({
   const { reconcileEventContext, setSelectedSession, setSelectedTickets } =
     useCheckoutStore();
   const selectedSession = useCheckoutStore(state => state.selectedSession);
+  const selectedTickets = useCheckoutStore(state => state.selectedTickets);
 
   // 從快取讀取事件資料
   const { data: event, isLoading, error } = useEvent(eventId);
@@ -137,7 +138,11 @@ export function CheckoutClient({
   const canRegister = eventSupportsRegistrationFlow(event);
 
   const showOrderSummary = shouldShowOrderSummary(event, selectedSession);
-  const showPayment = shouldShowPaymentSection(event, selectedSession);
+  const showPayment = shouldShowPaymentSection(
+    event,
+    selectedSession,
+    selectedTickets
+  );
 
   if (!canRegister) {
     return (
