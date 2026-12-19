@@ -21,11 +21,16 @@ describe('labelled-demo catalog fallback', () => {
         true
       );
       assert.equal(events.some(event => event.id.startsWith('event_mc_')), true);
+      assert.equal(events.some(event => event.id === 'event_nestjs'), true);
+      assert.equal(events.some(event => event.id === 'event_summer'), true);
+      assert.equal(events.some(event => event.id === 'event_archived'), false);
       assert.equal(
-        events.every(
-          event =>
-            event.domainKind === 'exhibition' || event.domainKind === 'talk'
-        ),
+        events
+          .filter(event => event.listingSource !== 'legacy-seed')
+          .every(
+            event =>
+              event.domainKind === 'exhibition' || event.domainKind === 'talk'
+          ),
         true
       );
     } finally {

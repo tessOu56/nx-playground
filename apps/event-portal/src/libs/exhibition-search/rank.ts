@@ -5,6 +5,7 @@ import {
   resolveCatalogVisitSchedule,
 } from '@nx-playground/api-fixtures';
 
+import { catalogCategoryAliases } from '../catalog/category-label';
 import { compareDefaultCatalogHits } from './portal-discovery-sort';
 import { diceCoefficient, exhibitionSearchTokens } from './tokenize';
 import type {
@@ -114,7 +115,11 @@ export function hasKeywordMatch(
 
 function matchesCategory(doc: ExhibitionDocument, category: string): boolean {
   if (!category) return true;
-  return doc.category === category || doc.tags.includes(category);
+  const aliases = catalogCategoryAliases(category);
+  return (
+    aliases.includes(doc.category ?? '') ||
+    doc.tags.some(tag => aliases.includes(tag))
+  );
 }
 
 function matchesRegion(

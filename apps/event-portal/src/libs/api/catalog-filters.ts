@@ -6,6 +6,7 @@ import {
 
 import type { Event } from '../../types';
 
+import { catalogCategoryAliases } from '../catalog/category-label';
 import { eventListKind, regionTimeZone } from './event-stack-map';
 
 export type VisitDateMode = CatalogVisitDateMode;
@@ -155,7 +156,9 @@ export function filterCatalog(
     if (!matchesQuery(event, normalized)) return false;
     if (!matchesCity(event, city)) return false;
     if (!matchesDate(event, dates, now)) return false;
-    if (category && event.category !== category) return false;
+    if (category && !catalogCategoryAliases(category).includes(event.category)) {
+      return false;
+    }
     if (!matchesVisitDateFilter(event, visitDate ?? '', visitMode ?? '')) {
       return false;
     }

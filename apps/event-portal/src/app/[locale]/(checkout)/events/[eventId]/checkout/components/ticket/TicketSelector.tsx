@@ -86,7 +86,12 @@ export function TicketSelector({ event }: TicketSelectorProps) {
             ? copy.notifyWaitlistTitle
             : copy.notifyOnSaleTitle}
         </h2>
-        <TicketNotifySignup locale={locale} saleState={saleState} />
+        <TicketNotifySignup
+          locale={locale}
+          saleState={saleState}
+          eventId={event.id}
+          sessionId={selectedSession}
+        />
       </div>
     );
   }

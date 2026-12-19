@@ -42,6 +42,19 @@ test.describe('Desktop portal E2E regressions', () => {
     await summary.scrollIntoViewIfNeeded();
     await expect(summary).toContainText('共 1 張票券');
     await expect(page.getByRole('button', { name: '參加' })).toBeEnabled();
+    await page.getByRole('button', { name: '參加' }).click();
+    await expect(page).toHaveURL(/\/orders\//);
+    await expect(page.getByRole('heading', { name: '電子票券' })).toBeVisible();
+    const ticketLink = page.getByRole('link', { name: '開啟 QR 入場券' });
+    await expect(ticketLink).toBeVisible();
+    const orderUrl = page.url();
+    await page.reload();
+    await expect(page).toHaveURL(orderUrl);
+    await expect(ticketLink).toBeVisible();
+    await ticketLink.click();
+    await expect(page).toHaveURL(/\/check-in/);
+    await expect(page.getByText('可報到')).toBeVisible();
+    await expect(page.getByText('票券不存在')).toHaveCount(0);
   });
 
   test('on-sale alert checkout shows notify copy on initial load', async ({
@@ -204,14 +217,10 @@ test.describe('Desktop portal E2E regressions', () => {
     await expect(cards.first()).toBeVisible();
     const firstTitle = await cards.first().locator('h2').innerText();
     expect(firstTitle).not.toMatch(/夏日開源小聚/);
-    const summerIndex = await cards.evaluateAll((nodes, title) => {
-      return nodes.findIndex(node =>
-        (node.textContent ?? '').includes(title)
-      );
-    }, '夏日開源小聚');
-    if (summerIndex >= 0) {
-      expect(summerIndex).toBeGreaterThan(0);
-    }
+    await expect(cards.filter({ hasText: '夏日開源小聚' })).toHaveCount(0);
+    await expect(
+      page.getByTestId('catalog-demo-events').getByText('夏日開源小聚')
+    ).toBeVisible();
   });
 
   test('desktop filter bar leaves first result row above the fold', async ({

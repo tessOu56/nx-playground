@@ -19,6 +19,12 @@ import { createSubmissionIdempotencyKey } from '../idempotency-key';
 
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
 
+import { saveDemoOrderSnapshot } from '../demo-order-store';
+import type {
+  EventStackOrder,
+  EventStackTicket,
+} from '@nx-playground/api-client/event-stack';
+
 import type {
   Order,
   Bill,
@@ -62,7 +68,7 @@ export function useCreateOrder() {
       }
       const settlement =
         orderData.totalAmount === 0 ? 'free' : 'pay_on_site';
-      const apiOrder = await createOrder(
+      const apiOrder = (await createOrder(
         {
           eventId: orderData.eventId,
           userId,
@@ -81,10 +87,22 @@ export function useCreateOrder() {
           idempotencyKey: orderData.idempotencyKey,
           requestId: orderData.requestId,
         }
-      );
+      )) as EventStackOrder & { tickets?: EventStackTicket[] };
 
       const confirmed = apiOrder;
-      const listed = await listOrderTickets(confirmed.id);
+      let listedItems = Array.isArray(apiOrder.tickets) ? apiOrder.tickets : [];
+      if (listedItems.length === 0) {
+        try {
+          listedItems = (await listOrderTickets(confirmed.id)).items;
+        } catch {
+          listedItems = [];
+        }
+      }
+      if (orderData.totalTickets > 0 && listedItems.length === 0) {
+        throw new Error('Order was created but tickets were not issued');
+      }
+      const listed = { items: listedItems };
+      saveDemoOrderSnapshot({ order: confirmed, tickets: listedItems });
 
       const orderId = confirmed.id;
       const billId = `bill-${confirmed.id}`;

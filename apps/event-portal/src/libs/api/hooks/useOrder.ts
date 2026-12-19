@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { getOrder } from '@nx-playground/api-client/event-stack';
 
+import { readDemoOrderSnapshot } from '../demo-order-store';
 import { toPortalOrder } from '../map-event-stack-order';
 import { mockOrders } from '../../mock/orders';
 
@@ -27,7 +28,15 @@ export function useOrdersByUser(userId: string) {
 export function useOrder(orderId: string) {
   return useQuery({
     queryKey: ['event-stack', 'order', orderId],
-    queryFn: async () => toPortalOrder(await getOrder(orderId)),
+    queryFn: async () => {
+      try {
+        return toPortalOrder(await getOrder(orderId));
+      } catch (error) {
+        const snapshot = readDemoOrderSnapshot(orderId);
+        if (snapshot) return toPortalOrder(snapshot.order);
+        throw error;
+      }
+    },
     staleTime: 5 * 60 * 1000,
     enabled: !!orderId,
   });

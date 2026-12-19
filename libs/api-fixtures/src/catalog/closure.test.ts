@@ -98,5 +98,12 @@ describe('event closure schedule', () => {
     );
     assert.equal(labeled, '休館：12/28–1/5 年末年始');
     assert.equal((labeled?.match(/休館/g) ?? []).length, 1);
+    const labeledEn = formatEventClosureLabeledInline(
+      schedule,
+      'en',
+      'Asia/Tokyo'
+    );
+    assert.equal(labeledEn, 'Closed：Dec 28–Jan 5 (year-end)');
+    assert.equal((labeledEn?.match(/Closed/gi) ?? []).length, 1);
   });
 });

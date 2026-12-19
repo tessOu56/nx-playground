@@ -1044,7 +1044,7 @@
     {
       "id": "event_nestjs",
       "title": "NestJS 實戰工作坊",
-      "description": "一天把 OpenAPI、Prisma 與模組邊界走完。報名已截止，活動尚未舉行。",
+      "description": "一天把 OpenAPI、Prisma 與模組邊界走完。這是示範用的技術工作坊。",
       "location": "台北市大安區復興南路一段 390 號",
       "startDate": "2026-12-01T09:00:00.000Z",
       "endDate": "2026-12-01T16:00:00.000Z",
@@ -1076,7 +1076,7 @@
         "content": [
           {
             "type": "text",
-            "text_data": "名額已額滿並關閉售票。活動當日仍會舉行，現場不接受加購。"
+            "text_data": "名額已額滿並關閉售票。現場不接受加購。"
           }
         ],
         "faq": [

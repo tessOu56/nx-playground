@@ -58,8 +58,25 @@ export function labelledDemoBffBaseUrl(
 
 export function getEventStackBaseUrl(): string {
   const env = typeof process !== 'undefined' ? process.env : undefined;
+  const inBrowser = typeof window !== 'undefined';
+  // The portal browser bundle cannot read the server-only labelled-demo flag.
+  // Same-origin /api is the labelled demo BFF; localhost:3001 is not reachable
+  // from a hosted page and is not running for the public demo.
+  if (inBrowser) {
+    const fromEnv = envApiBase(env);
+    const localNest =
+      /^https?:\/\/(localhost|127\.0\.0\.1):3001(?:\/|$)/i.test(fromEnv);
+    if (
+      shouldUseLabelledDemoBff(env) ||
+      fromEnv.length === 0 ||
+      localNest ||
+      BROKEN_HOBBY_MOCK.test(fromEnv)
+    ) {
+      return '/api';
+    }
+  }
   if (shouldUseLabelledDemoBff(env)) {
-    return labelledDemoBffBaseUrl(env);
+    return labelledDemoBffBaseUrl(env, inBrowser);
   }
   const trimmed = envApiBase(env);
   return trimmed || 'http://localhost:3001/api';

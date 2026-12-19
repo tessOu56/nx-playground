@@ -40,6 +40,11 @@ import {
   parseRetryAfterSec,
   type CatalogSearchErrorKind,
 } from '@/libs/api/catalog-search-ui';
+import {
+  catalogCategoryKey,
+  catalogCategoryLabel,
+} from '@/libs/catalog/category-label';
+import { splitDemoCatalogEvents } from '@/libs/catalog/demo-catalog';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import type { Event } from '@/types';
 
@@ -71,8 +76,30 @@ export function EventCatalog({
     [searchParams]
   );
   const source = catalog ?? events;
-  const categories = useMemo(() => uniqueCategories(source), [source]);
+  const exhibitionSource = useMemo(
+    () => splitDemoCatalogEvents(source).exhibitions,
+    [source]
+  );
+  const categories = useMemo(() => {
+    const seen = new Set<string>();
+    const options: { value: string; label: string }[] = [];
+    for (const raw of uniqueCategories(exhibitionSource)) {
+      const value = catalogCategoryKey(raw);
+      if (seen.has(value)) continue;
+      seen.add(value);
+      options.push({ value, label: catalogCategoryLabel(raw, locale) });
+    }
+    return options.sort((a, b) => a.label.localeCompare(b.label, locale));
+  }, [exhibitionSource, locale]);
   const [results, setResults] = useState(events);
+  const exhibitionResults = useMemo(
+    () => splitDemoCatalogEvents(results).exhibitions,
+    [results]
+  );
+  const demoResults = useMemo(
+    () => splitDemoCatalogEvents(results).demos,
+    [results]
+  );
   const [draftQ, setDraftQ] = useState(filters.q);
   const [pending, setPending] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -238,8 +265,8 @@ export function EventCatalog({
   };
 
   const emptyKind = catalogEmptyKind({
-    total: source.length,
-    filtered: results.length,
+    total: exhibitionSource.length,
+    filtered: exhibitionResults.length,
     query: filters,
   });
 
@@ -287,8 +314,10 @@ export function EventCatalog({
     applyQuery({ ...filtersRef.current, q: '' }, 'replace');
   };
 
-  const showSkeleton = pending && results.length === 0 && !error;
-  const showEmpty = !pending && !error && results.length === 0;
+  const showSkeleton =
+    pending && exhibitionResults.length === 0 && demoResults.length === 0 && !error;
+  const showEmpty =
+    !pending && !error && exhibitionResults.length === 0 && demoResults.length === 0;
 
   return (
     <div className='space-y-6'>
@@ -484,7 +513,7 @@ export function EventCatalog({
               </label>
               <select
                 id='event-category'
-                value={filters.category}
+                value={catalogCategoryKey(filters.category)}
                 onChange={event =>
                   setFilters({ category: event.target.value }, 'push')
                 }
@@ -492,8 +521,8 @@ export function EventCatalog({
               >
                 <option value=''>{copy.allCategories}</option>
                 {categories.map(item => (
-                  <option key={item} value={item}>
-                    {item}
+                  <option key={item.value} value={item.value}>
+                    {item.label}
                   </option>
                 ))}
               </select>
@@ -513,7 +542,7 @@ export function EventCatalog({
       </form>
 
       <div className='flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground'>
-        <p aria-live='polite'>{copy.eventCount(results.length)}</p>
+        <p aria-live='polite'>{copy.eventCount(exhibitionResults.length)}</p>
         {hasActiveFilters ? (
           <button
             type='button'
@@ -540,16 +569,16 @@ export function EventCatalog({
         aria-busy={pending}
         aria-label={copy.resultsLabel}
         className={
-          pending && results.length > 0
+          pending && exhibitionResults.length > 0
             ? 'opacity-70 transition-opacity motion-reduce:transition-none'
             : undefined
         }
       >
         {showSkeleton ? (
           <EventCatalogSkeleton showFilters={false} />
-        ) : showEmpty || results.length > 0 ? (
+        ) : showEmpty || exhibitionResults.length > 0 ? (
           <EventStackCards
-            events={showEmpty ? [] : results}
+            events={showEmpty ? [] : exhibitionResults}
             locale={locale}
             empty={emptyKind ?? 'catalog'}
             emptyQuery={filters}
@@ -565,6 +594,25 @@ export function EventCatalog({
           />
         ) : null}
       </div>
+
+      {demoResults.length > 0 ? (
+        <section className='mt-10' data-testid='catalog-demo-events'>
+          <h2 className='font-display text-xl font-semibold text-foreground'>
+            {copy.demoEventsTitle}
+          </h2>
+          <p className='mt-1 text-sm leading-6 text-muted-foreground'>
+            {copy.demoEventsHint}
+          </p>
+          <div className='mt-4'>
+            <EventStackCards
+              events={demoResults}
+              locale={locale}
+              highlightQuery={filters.q}
+              visitDate={filters.visitDate}
+            />
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

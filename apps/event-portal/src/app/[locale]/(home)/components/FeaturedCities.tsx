@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { EventStackCards } from '@/app/[locale]/events/components/EventStackCards';
 import { catalogHref } from '@/libs/api/catalog-query';
+import { isDemoCatalogEvent } from '@/libs/catalog/demo-catalog';
 import { sortPortalDiscoveryEvents } from '@/libs/exhibition-search/portal-discovery-sort';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import type { Event } from '@/types';
@@ -14,7 +15,9 @@ export function FeaturedCities({
   locale: string;
 }) {
   const copy = demoCopy(locale);
-  const ranked = sortPortalDiscoveryEvents(events);
+  const ranked = sortPortalDiscoveryEvents(
+    events.filter(event => !isDemoCatalogEvent(event))
+  );
   const taipei = ranked.filter(event => event.region === 'TAIPEI').slice(0, 2);
   const tokyo = ranked.filter(event => event.region === 'TOKYO').slice(0, 2);
   const cities = [

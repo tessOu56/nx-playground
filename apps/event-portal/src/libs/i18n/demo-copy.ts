@@ -311,18 +311,74 @@ export function demoCopy(locale: string | undefined) {
       '発売通知を登録'
     ),
     notifyWaitlistButton: t(locale, '登記候補', 'Join waitlist', 'キャンセル待ち登録'),
+    notifySimulatedOnly: t(
+      locale,
+      '模擬登記，不會發送通知。',
+      'Simulated signup — no notification will be sent.',
+      '模擬登録です。通知は送信されません。'
+    ),
     notifyOnSaleConfirmed: t(
       locale,
-      '已登記開賣通知；票種上架前不會發票或 QR。',
-      'You’re on the on-sale list—no ticket or QR until sales open.',
-      '発売通知を登録しました。発売まではチケットや QR は発行されません。'
+      '模擬登記，不會發送通知。票種上架前不會發票或 QR。',
+      'Simulated signup — no notification will be sent. No ticket or QR until sales open.',
+      '模擬登録です。通知は送信されません。発売まではチケットや QR は発行されません。'
     ),
     notifyWaitlistConfirmed: t(
       locale,
-      '等待通知，尚未取得席次',
-      'You’re waitlisted—no seat yet; we’ll notify you if one opens.',
-      '通知を待っています。席はまだ確保されていません。'
+      '模擬登記，不會發送通知。尚未取得席次。',
+      'Simulated signup — no notification will be sent. No seat yet.',
+      '模擬登録です。通知は送信されません。席はまだ確保されていません。'
     ),
+    demoEventsTitle: t(locale, '示範活動', 'Demo events', 'デモイベント'),
+    demoEventsHint: t(
+      locale,
+      '這些是功能示範，不列入台北、東京展覽目錄。',
+      'These rows demonstrate features and are listed apart from the Taipei and Tokyo exhibition catalog.',
+      '機能デモ用です。台北・東京の展覧会一覧には含めません。'
+    ),
+    eventStatusEnded: (date: string) =>
+      t(
+        locale,
+        `活動已於 ${date} 結束`,
+        `This event ended on ${date}`,
+        `このイベントは ${date} に終了しました`
+      ),
+    eventStatusSaleEnded: t(
+      locale,
+      '報名已截止，活動尚未舉行',
+      'Registration is closed. The event has not taken place yet.',
+      '受付は終了しています。イベントはまだ開催されていません。'
+    ),
+    eventStatusOngoing: t(
+      locale,
+      '活動進行中',
+      'This event is in progress',
+      'このイベントは開催中です'
+    ),
+    eventStatusUpcoming: (date: string) =>
+      t(
+        locale,
+        `活動尚未舉行，開始日 ${date}`,
+        `This event has not started. It begins on ${date}.`,
+        `このイベントはまだ開催されていません。開始日は ${date} です。`
+      ),
+    category: {
+      exhibition: t(locale, '展覽', 'Exhibition', '展覧会'),
+      workshop: t(locale, '工作坊', 'Workshop', 'ワークショップ'),
+      talk: t(locale, '講座', 'Talk', 'トーク'),
+      market: t(locale, '市集', 'Market', 'マーケット'),
+      jewelry: t(locale, '珠寶金工', 'Jewelry and metalwork', 'ジュエリー・金工'),
+      preview: t(locale, '預展', 'Preview', 'プレビュー'),
+      backend: t(locale, '後端', 'Backend', 'バックエンド'),
+      community: t(locale, '社群', 'Community', 'コミュニティ'),
+      outdoor: t(locale, '戶外', 'Outdoor', '屋外'),
+      engineering: t(locale, '工程', 'Engineering', 'エンジニアリング'),
+      craft: t(locale, '工藝', 'Craft', '工芸'),
+      design: t(locale, '設計', 'Design', 'デザイン'),
+      immersive: t(locale, '沉浸體驗', 'Immersive', '没入体験'),
+      publicArt: t(locale, '公共藝術', 'Public art', 'パブリックアート'),
+      tour: t(locale, '導覽', 'Tour', 'ツアー'),
+    },
     filterVisitDate: t(locale, '參觀日期', 'Visit date', '来場日'),
     visitModeWithinRun: t(locale, '在展期內', 'Within the run', '会期中'),
     visitModeOpenThatDay: t(locale, '當天開館', 'Open that day', '当日開館'),

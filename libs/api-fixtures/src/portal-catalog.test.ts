@@ -23,5 +23,8 @@ describe('portal catalog fixture filter', () => {
     assert.ok(portal.some(event => event.id === 'event_ext_tfam_ispy_love'));
     assert.ok(portal.some(event => event.id === 'event_ext_nact_shojo_manga'));
     assert.ok(portal.some(event => event.id.startsWith('event_mc_')));
+    assert.ok(portal.some(event => event.id === 'event_nestjs'));
+    assert.ok(portal.some(event => event.id === 'event_summer'));
+    assert.equal(portal.some(event => event.id === 'event_archived'), false);
   });
 });

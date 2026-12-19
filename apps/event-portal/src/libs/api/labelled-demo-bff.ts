@@ -323,7 +323,10 @@ async function handleCreateOrder(
     return response;
   }
 
-  const successBody = JSON.stringify(created);
+  const successBody = JSON.stringify({
+    ...created,
+    tickets: demoStore.listTicketsByOrder(created.id),
+  });
   orderIdempotency.remember(idempotencyKey, fingerprint, {
     status: 201,
     body: successBody,
