@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { OrderCancelAction, OrderInfoHeader } from '../order';
 
 import { useOrder, useOrderItems, useOrderTickets, useBillByOrder } from '@/libs';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { withLocale } from '@/libs/i18n/localeRoutes';
 import { getOrderScenario } from '@/libs/utils/orderUtils';
 
@@ -16,6 +17,7 @@ interface OrderDetailProps {
 export function OrderDetail({ orderId }: OrderDetailProps) {
   const params = useParams();
   const locale = String(params?.locale ?? 'zh-TW');
+  const copy = demoCopy(locale);
 
   const {
     data: order,
@@ -75,7 +77,9 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
       <section className='rounded-xl border border-border bg-card p-5 shadow-sm'>
         <h2 className='text-base font-semibold text-foreground'>電子票券</h2>
         <p className='mt-1 text-sm text-muted-foreground'>
-          無線上收款。免費或現場付費活動報名成功後即發票；入場請出示 QR。
+          {order.totalAmount === 0
+            ? copy.orderReceiptNextFree
+            : '無線上收款。現場付費活動報名成功後即發票；入場時付款並出示 QR。'}
         </p>
         {tickets && tickets.length > 0 ? (
           <ul className='mt-4 space-y-3'>
@@ -85,7 +89,11 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
                 className='flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border px-3 py-2'
               >
                 <span className='text-sm font-medium text-foreground'>
-                  {ticket.type} · {ticket.status}
+                  <span data-testid='order-ticket-number'>
+                    {copy.ticketNumber} {ticket.id}
+                  </span>
+                  {' · '}
+                  {ticket.status === 'issued' ? copy.ticketIssued : ticket.status}
                 </span>
                 <Link
                   href={withLocale(

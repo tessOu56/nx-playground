@@ -274,6 +274,29 @@ export function demoCopy(locale: string | undefined) {
       '無料申込：確定後に電子チケットを発行します。現地払いや支払い方法の選択は不要です。'
     ),
     checkoutOrderTotalFree: t(locale, '免費', 'Free', '無料'),
+    orderReceiptTitle: t(locale, '報名確認', 'Registration confirmed', '申込確認'),
+    orderReceiptLead: t(
+      locale,
+      '這是示範報名回執。重新整理後仍可在此查看票號。',
+      'This is a demo registration receipt. Reload this page to find the ticket number again.',
+      'これはデモ申込の控えです。再読み込みしても券番号を確認できます。'
+    ),
+    orderReceiptFree: t(
+      locale,
+      '免費報名已完成，電子票已發放。無需付款。',
+      'Free registration is complete and the e-ticket is issued. No payment is due.',
+      '無料申込が完了し、電子チケットを発行しました。支払いは不要です。'
+    ),
+    orderReceiptNextFree: t(
+      locale,
+      '入場時出示 QR。這張票保存在這個瀏覽器，重新整理後仍可打開。',
+      'Show the QR code at entry. This ticket stays in this browser and can be opened again after reload.',
+      '入場時に QR を提示してください。このチケットはこのブラウザに残り、再読み込み後も開けます。'
+    ),
+    orderSettlementFree: t(locale, '免費報名', 'Free registration', '無料申込'),
+    orderNoPayment: t(locale, '無需付款', 'No payment due', '支払い不要'),
+    ticketNumber: t(locale, '票號', 'Ticket number', '券番号'),
+    ticketIssued: t(locale, '已發放', 'Issued', '発行済み'),
     ticketsPendingDetail: t(
       locale,
       '票種上架後開放報名',

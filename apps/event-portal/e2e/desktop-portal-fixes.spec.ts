@@ -38,6 +38,8 @@ test.describe('Desktop portal E2E regressions', () => {
     ).toHaveCount(0);
     await expect(page.getByTestId('checkout-free-registration-note')).toBeVisible();
     await expect(page.getByTestId('checkout-order-total')).toHaveText('免費');
+    await expect(page.getByTestId('checkout-order-summary')).toContainText('免費入場 × 1');
+    await expect(page.getByTestId('checkout-order-summary')).not.toContainText('$0');
     const summary = page.getByTestId('checkout-order-summary');
     await summary.scrollIntoViewIfNeeded();
     await expect(summary).toContainText('共 1 張票券');
@@ -54,10 +56,83 @@ test.describe('Desktop portal E2E regressions', () => {
     await expect(page.getByText('票項明細仍是殼')).toHaveCount(0);
     await expect(page.getByText('付款仍是示範殼')).toHaveCount(0);
     await expect(page.getByText('免費入場')).toBeVisible();
+    await expect(page.getByTestId('order-receipt-status')).toContainText('無需付款');
+    const fresh = await page.context().browser()?.newContext();
+    if (!fresh) throw new Error('browser context unavailable');
+    const lookup = await fresh.newPage();
+    await lookup.goto(orderUrl, { waitUntil: 'domcontentloaded' });
+    await expect(lookup.getByText('免費入場')).toBeVisible();
+    await expect(lookup.getByTestId('order-ticket-number')).toContainText('票號');
+    await expect(lookup.getByText('票項明細仍是殼')).toHaveCount(0);
+    await fresh.close();
+    await expect(page.getByTestId('order-settlement')).toHaveText('無需付款');
+    await expect(page.getByTestId('order-ticket-number')).toContainText('票號');
+    await expect(page.getByText('付款已確認')).toHaveCount(0);
+    await expect(page.getByText('現金付款')).toHaveCount(0);
     await ticketLink.click();
     await expect(page).toHaveURL(/\/check-in/);
     await expect(page.getByText('可報到')).toBeVisible();
     await expect(page.getByText('票券不存在')).toHaveCount(0);
+  });
+
+  test('free registration issues one ticket and a failed retry keeps the session', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    let posts = 0;
+    await page.route('**/api/orders', async route => {
+      if (route.request().method() !== 'POST') {
+        await route.continue();
+        return;
+      }
+      posts += 1;
+      if (posts === 1) {
+        await route.fulfill({
+          status: 500,
+          contentType: 'application/json',
+          headers: { 'x-request-id': 'nx01-retry' },
+          body: JSON.stringify({
+            code: 'INTERNAL',
+            message: 'temporary failure',
+            requestId: 'nx01-retry',
+          }),
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/zh-TW/events/event_mc_riverside_fair/checkout', {
+      waitUntil: 'domcontentloaded',
+    });
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .filter({ hasText: '市集日' })
+      .click();
+    await page
+      .getByTestId('ticket-increment-event_mc_riverside_fair-ticket')
+      .click();
+    await expect(page.getByTestId('attendee-demo-identity')).toContainText(
+      '模擬報名不必先登入'
+    );
+    const register = page.getByRole('button', { name: '參加' });
+    await register.click();
+    await expect(page.getByTestId('checkout-error-request-id')).toContainText(
+      'nx01-retry'
+    );
+    await expect(page.getByTestId('checkout-order-total')).toHaveText('免費');
+    await expect(
+      page.getByTestId('checkout-order-summary').getByText('市集日')
+    ).toBeVisible();
+    await register.click();
+    await register.click({ timeout: 500 }).catch(() => undefined);
+    await expect(page).toHaveURL(/\/orders\//);
+    await expect(page.getByTestId('order-ticket-number')).toHaveCount(1);
+    expect(posts).toBeGreaterThanOrEqual(2);
+    await page.reload();
+    await expect(page.getByTestId('order-ticket-number')).toBeVisible();
+    await expect(page.getByRole('link', { name: '開啟 QR 入場券' })).toBeVisible();
   });
 
   test('on-sale alert checkout shows notify copy on initial load', async ({

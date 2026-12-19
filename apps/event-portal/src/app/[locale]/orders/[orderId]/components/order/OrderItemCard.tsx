@@ -2,6 +2,7 @@
 
 import { Button } from '@nx-playground/ui-components';
 
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { formatMoney } from '@/libs/money/currency';
 
 import { useOrderTickets, shareQRCodeToVendor } from '@/libs';
@@ -20,6 +21,7 @@ export function OrderItemCard({
   currency = 'TWD',
   locale = 'zh-TW',
 }: OrderItemCardProps) {
+  const copy = demoCopy(locale);
   const router = useLocalizedRouter();
 
   // 獲取訂單的所有票券
@@ -126,7 +128,9 @@ export function OrderItemCard({
         <div className='text-right'>
           <p className='text-sm text-gray-600'>
             數量: {item?.quantity ?? 0} 張 • 單價:{' '}
-            {formatMoney(item?.unitPrice ?? 0, currency, locale)}
+            {(item?.unitPrice ?? 0) === 0
+              ? copy.checkoutOrderTotalFree
+              : formatMoney(item?.unitPrice ?? 0, currency, locale)}
           </p>
           <p className={`text-sm ${getOrderItemStatusColor(item.status)}`}>
             {ticket

@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { OrderItemCard } from './OrderItemCard';
 
 import { useUser } from '@/libs';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { formatMoney } from '@/libs/money/currency';
 import { getBillStatusLabel } from '@/libs/utils';
 import type { Order, OrderItem, Bill } from '@/types';
@@ -23,8 +24,10 @@ export function OrderInfoHeader({
   bill,
 }: OrderInfoHeaderProps) {
   const locale = String(useParams()?.locale ?? 'zh-TW');
+  const copy = demoCopy(locale);
   const { data: user } = useUser(order.userId);
   const displayCurrency = order.currency ?? 'TWD';
+  const freeRegistration = order.totalAmount === 0;
   const getPaymentMethodText = (paymentMethod: string) => {
     switch (paymentMethod) {
       case 'cash':
@@ -96,6 +99,9 @@ export function OrderInfoHeader({
     if (bill?.status === 'pending' || bill?.status === 'verifying') {
       return '請依帳單指示完成 mock 付款；核帳後票券會出現在訂單明細。';
     }
+    if (freeRegistration && order.status === 'confirmed') {
+      return copy.orderReceiptNextFree;
+    }
     if (order.status === 'confirmed' || bill?.status === 'paid') {
       return '付款已確認。若尚未填寫報名表，請從票券明細進入；活動前會收到提醒（示範）。';
     }
@@ -112,13 +118,26 @@ export function OrderInfoHeader({
         <p className='text-xs font-semibold uppercase tracking-wide text-blue-800'>
           接下來
         </p>
-        <p className='mt-1 text-sm text-blue-900'>{nextStepMessage}</p>
+        <p className='mt-1 text-sm text-blue-900' data-testid='order-receipt-status'>
+          {freeRegistration && order.status === 'confirmed'
+            ? copy.orderReceiptFree
+            : nextStepMessage}
+        </p>
+        {freeRegistration && order.status === 'confirmed' ? (
+          <p className='mt-1 text-sm text-blue-900' data-testid='order-receipt-next'>
+            {copy.orderReceiptNextFree}
+          </p>
+        ) : null}
       </div>
       <div className='flex items-center justify-between mb-4'>
         <h2 className='text-xl font-semibold text-gray-900'>
           訂單編號: {order.id}
         </h2>
-        {scenario !== 'unknown' ? (
+        {freeRegistration ? (
+          <span className='px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
+            {copy.orderSettlementFree}
+          </span>
+        ) : scenario !== 'unknown' ? (
           <span className='px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
             {scenario}
           </span>
@@ -144,44 +163,55 @@ export function OrderInfoHeader({
             </span>
           </p>
         </div>
-        <div>
-          <p className='text-sm text-gray-600'>付款方式</p>
-          <p className='font-medium text-gray-900'>
-            {getPaymentMethodText(order.paymentMethod)}
-          </p>
-        </div>
+        {freeRegistration ? (
+          <div>
+            <p className='text-sm text-gray-600'>結算</p>
+            <p className='font-medium text-gray-900' data-testid='order-settlement'>
+              {copy.orderNoPayment}
+            </p>
+          </div>
+        ) : (
+          <>
+            <div>
+              <p className='text-sm text-gray-600'>付款方式</p>
+              <p className='font-medium text-gray-900'>
+                {getPaymentMethodText(order.paymentMethod)}
+              </p>
+            </div>
 
-        <div>
-          <p className='text-sm text-gray-600'>轉帳帳號</p>
-          <p className='font-medium text-gray-900'>
-            {order.paymentMethod === 'atm' ? bill?.transferAccount ?? '—' : '-'}
-          </p>
-        </div>
+            <div>
+              <p className='text-sm text-gray-600'>轉帳帳號</p>
+              <p className='font-medium text-gray-900'>
+                {order.paymentMethod === 'atm' ? bill?.transferAccount ?? '—' : '-'}
+              </p>
+            </div>
 
-        <div>
-          <p className='text-sm text-gray-600'>繳款期限</p>
-          <p className='font-medium text-gray-900'>
-            {bill?.dueDate
-              ? new Date(bill.dueDate).toLocaleDateString('zh-TW')
-              : '—'}
-          </p>
-        </div>
+            <div>
+              <p className='text-sm text-gray-600'>繳款期限</p>
+              <p className='font-medium text-gray-900'>
+                {bill?.dueDate
+                  ? new Date(bill.dueDate).toLocaleDateString('zh-TW')
+                  : '—'}
+              </p>
+            </div>
 
-        <div>
-          <p className='text-sm text-gray-600'>繳款狀況</p>
-          <p className='font-medium text-gray-900'>
-            {bill?.id
-              ? `${bill.id} -${getBillStatusLabel(bill.status)}`
-              : '付款仍是示範殼'}
-          </p>
-        </div>
+            <div>
+              <p className='text-sm text-gray-600'>繳款狀況</p>
+              <p className='font-medium text-gray-900'>
+                {bill?.id
+                  ? `${bill.id} -${getBillStatusLabel(bill.status)}`
+                  : '付款仍是示範殼'}
+              </p>
+            </div>
 
-        <div>
-          <p className='text-sm text-gray-600'>付款時間</p>
-          <p className='font-medium text-gray-900'>
-            {bill?.paidAt ? new Date(bill.paidAt).toLocaleString('zh-TW') : '-'}
-          </p>
-        </div>
+            <div>
+              <p className='text-sm text-gray-600'>付款時間</p>
+              <p className='font-medium text-gray-900'>
+                {bill?.paidAt ? new Date(bill.paidAt).toLocaleString('zh-TW') : '-'}
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
       <h3 className='text-lg font-semibold text-gray-600 pb-4'>票券明細</h3>
@@ -208,8 +238,10 @@ export function OrderInfoHeader({
           </p>
         </div>
         <div className='text-right'>
-          <p className='text-2xl font-bold text-blue-900'>
-            {formatMoney(totalAmount, displayCurrency, locale)}
+          <p className='text-2xl font-bold text-blue-900' data-testid='order-total'>
+            {freeRegistration
+              ? copy.checkoutOrderTotalFree
+              : formatMoney(totalAmount, displayCurrency, locale)}
           </p>
         </div>
       </div>

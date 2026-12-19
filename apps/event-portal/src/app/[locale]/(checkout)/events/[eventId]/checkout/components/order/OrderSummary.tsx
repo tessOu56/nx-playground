@@ -162,11 +162,13 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
                     {ticket.name} × {ticket.quantity}
                   </span>
                   <span className='font-medium'>
-                    {formatMoney(
-                      ticket.price * ticket.quantity,
-                      ticket.currency ?? summaryCurrency,
-                      locale
-                    )}
+                    {ticket.price === 0
+                      ? copy.checkoutOrderTotalFree
+                      : formatMoney(
+                          ticket.price * ticket.quantity,
+                          ticket.currency ?? summaryCurrency,
+                          locale
+                        )}
                   </span>
                 </div>
               ))}

@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import { formatMoney } from '@/libs/money/currency';
 import { canSellTicket } from '@/libs/utils/eventUtils';
 import type { Event, SessionTicket } from '@/types';
@@ -22,6 +23,7 @@ export function TicketCard({
 }: TicketCardProps) {
   const canSell = canSellTicket(event.date, ticket.availableQuantity, ticket);
   const currency = ticket.currency ?? event.currency ?? 'TWD';
+  const copy = demoCopy(locale);
 
   return (
     <div
@@ -39,7 +41,9 @@ export function TicketCard({
         </div>
         <div className='text-right'>
           <p className='text-xl font-bold text-blue-600'>
-            {formatMoney(ticket.price, currency, locale)}
+            {ticket.price === 0
+              ? copy.checkoutOrderTotalFree
+              : formatMoney(ticket.price, currency, locale)}
           </p>
           <p className='text-sm text-gray-500'>
             剩餘 {ticket.availableQuantity} 張
