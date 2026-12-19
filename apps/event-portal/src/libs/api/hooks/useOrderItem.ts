@@ -1,5 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 
+import {
+  demoOrderItemsFromSnapshot,
+  readDemoOrderSnapshot,
+} from '../demo-order-store';
 import { mockOrderItems } from '../../mock/orderItems';
 import { mockRegistrationForms } from '../../mock/registrationForms';
 
@@ -8,8 +12,6 @@ export function useOrderItems(orderId: string) {
   return useQuery({
     queryKey: ['orderItems', orderId],
     queryFn: () => {
-      console.log('useOrderItems queryFn called for orderId:', orderId);
-
       const orderItems = mockOrderItems.filter(
         item => item.orderId === orderId
       );
@@ -25,7 +27,9 @@ export function useOrderItems(orderId: string) {
         };
       });
 
-      return enhancedOrderItems;
+      if (enhancedOrderItems.length > 0) return enhancedOrderItems;
+      const snapshot = readDemoOrderSnapshot(orderId);
+      return snapshot ? demoOrderItemsFromSnapshot(snapshot) : [];
     },
     staleTime: 5 * 60 * 1000,
     enabled: !!orderId,

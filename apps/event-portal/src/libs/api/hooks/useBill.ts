@@ -1,6 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { mockBills } from '../../mock/bills';
+import {
+  demoBillFromSnapshot,
+  readDemoOrderSnapshot,
+} from '../demo-order-store';
 
 import type { Bill } from '@/types';
 
@@ -27,7 +31,12 @@ export function useBillsByUser(userId: string) {
 export function useBillByOrder(orderId: string) {
   return useQuery({
     queryKey: ['bill', 'order', orderId],
-    queryFn: () => mockBills.find((bill: Bill) => bill.orderId === orderId),
+    queryFn: () => {
+      const mock = mockBills.find((bill: Bill) => bill.orderId === orderId);
+      if (mock) return mock;
+      const snapshot = readDemoOrderSnapshot(orderId);
+      return snapshot ? demoBillFromSnapshot(snapshot) : undefined;
+    },
     staleTime: 5 * 60 * 1000,
     enabled: !!orderId,
   });

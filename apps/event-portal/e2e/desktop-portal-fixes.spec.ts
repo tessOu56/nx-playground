@@ -51,6 +51,9 @@ test.describe('Desktop portal E2E regressions', () => {
     await page.reload();
     await expect(page).toHaveURL(orderUrl);
     await expect(ticketLink).toBeVisible();
+    await expect(page.getByText('票項明細仍是殼')).toHaveCount(0);
+    await expect(page.getByText('付款仍是示範殼')).toHaveCount(0);
+    await expect(page.getByText('免費入場')).toBeVisible();
     await ticketLink.click();
     await expect(page).toHaveURL(/\/check-in/);
     await expect(page.getByText('可報到')).toBeVisible();

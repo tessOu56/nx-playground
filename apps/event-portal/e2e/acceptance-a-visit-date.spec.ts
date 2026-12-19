@@ -43,6 +43,21 @@ test.describe('A — catalog visit date filter', () => {
     await page.screenshot({ path: SCREENSHOT, fullPage: true });
   });
 
+  test('excludes 21_21 during the published New Year closure', async ({
+    page,
+  }) => {
+    await page.goto(
+      '/zh-TW/events?city=TOKYO&visitDate=2026-12-30&visitMode=open_that_day',
+      { waitUntil: 'domcontentloaded' }
+    );
+    await expect(page.getByTestId('catalog-results').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /方丈記/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /珠洲/ })).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: /森万里子|森萬里子/ })
+    ).toBeVisible();
+  });
+
   test('shows within-run CTA when 當天開館 has no confirmed rows', async ({
     page,
   }) => {

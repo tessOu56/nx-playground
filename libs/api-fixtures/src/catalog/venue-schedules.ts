@@ -102,11 +102,27 @@ export const VENUE_SCHEDULE_BY_SOURCE: Readonly<
     },
   },
   '2121-design-sight': {
-    sourceHint: 'https://www.2121designsight.jp/program/',
+    sourceHint: 'https://www.2121designsight.jp/en/',
     visitSchedule: {
       hoursConfirmed: true,
       weeklyClosedWeekdays: [2],
       confirmationNote: '火曜休館（21_21 DESIGN SIGHT）',
+    },
+    closurePeriods: [
+      {
+        startDate: '2026-12-27',
+        endDate: '2027-01-03',
+        note: {
+          'zh-TW': '年末年始休館（21_21 DESIGN SIGHT 官網公告）',
+          en: 'New Year closure (per 21_21 DESIGN SIGHT)',
+          ja: '年末年始休館（21_21 DESIGN SIGHT 公式）',
+        },
+      },
+    ],
+    closureSummary: {
+      'zh-TW': '12/27–1/3 年末年始',
+      en: 'Dec 27–Jan 3 (New Year)',
+      ja: '12/27–1/3 年末年始',
     },
   },
 };

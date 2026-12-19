@@ -1,12 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import {
   catalogPath,
   readRememberedCatalogHref,
 } from '@/libs/api/catalog-query';
+
+function subscribeCatalogHref() {
+  return () => undefined;
+}
 
 export function CatalogBackLink({
   locale,
@@ -16,11 +20,11 @@ export function CatalogBackLink({
   label: string;
 }) {
   const fallback = catalogPath(locale);
-  const [href, setHref] = useState(fallback);
-
-  useEffect(() => {
-    setHref(readRememberedCatalogHref(locale, fallback));
-  }, [fallback, locale]);
+  const href = useSyncExternalStore(
+    subscribeCatalogHref,
+    () => readRememberedCatalogHref(locale, fallback),
+    () => fallback
+  );
 
   return (
     <div className='mb-4'>

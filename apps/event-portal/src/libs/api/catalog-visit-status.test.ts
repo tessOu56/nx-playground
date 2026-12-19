@@ -39,6 +39,12 @@ describe('catalogVisitAvailability', () => {
     assert.equal(catalogVisitAvailability(event, '2026-12-29'), 'closed');
   });
 
+  it('marks 21_21 hojoki closed on the New Year shutdown 2026-12-30', () => {
+    const event = portalEvent('event_ext_2121_hojoki');
+    assert.equal(catalogVisitAvailability(event, '2026-12-30'), 'closed');
+    assert.equal(catalogVisitAvailability(event, '2026-12-26'), 'open');
+  });
+
   it('marks TFAM I Spy Love open on 2026-12-29', () => {
     const event = portalEvent('event_ext_tfam_ispy_love');
     assert.equal(catalogVisitAvailability(event, '2026-12-29'), 'open');

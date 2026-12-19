@@ -110,6 +110,35 @@ describe('open_that_day with enriched venue rules', () => {
     );
   });
 
+  it('excludes 21_21 on the published New Year closure', () => {
+    const data = applyVenueScheduleToCatalogData(
+      { kind: 'exhibition', source: '2121-design-sight', summaryOnly: true },
+      '2121-design-sight'
+    );
+    const closures = parseEventClosureSchedule(data?.closures);
+    const visit = data?.visitSchedule as {
+      hoursConfirmed: boolean;
+      weeklyClosedWeekdays: number[];
+    };
+    const openOn = (visitDate: string) =>
+      matchesCatalogVisitDate({
+        visitDate,
+        mode: 'open_that_day',
+        runStartDate: '2026-08-28',
+        runEndDate: '2027-01-11',
+        closures,
+        summaryOnly: false,
+        hoursConfirmed: visit.hoursConfirmed,
+        weeklyClosedWeekdays: visit.weeklyClosedWeekdays,
+        timeZone: 'Asia/Tokyo',
+      });
+    assert.equal(openOn('2026-12-26'), true);
+    assert.equal(openOn('2026-12-27'), false);
+    assert.equal(openOn('2026-12-30'), false);
+    assert.equal(openOn('2027-01-03'), false);
+    assert.equal(openOn('2027-01-04'), true);
+  });
+
   it('includes TFAM on 2026-12-29 (Tuesday) but not Monday', () => {
     const data = applyVenueScheduleToCatalogData(
       { kind: 'exhibition', source: 'tfam-official', summaryOnly: true },
