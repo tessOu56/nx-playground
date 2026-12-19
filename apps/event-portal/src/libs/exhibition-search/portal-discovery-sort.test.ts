@@ -6,7 +6,7 @@ import {
   sortPortalDiscoveryEvents,
 } from './portal-discovery-sort';
 
-import type { Event } from '@/types';
+import type { Event } from '../../types';
 
 const NOW = new Date('2027-01-15T00:00:00.000Z');
 

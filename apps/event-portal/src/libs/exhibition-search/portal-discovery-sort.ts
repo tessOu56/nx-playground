@@ -1,5 +1,5 @@
-import { eventListKind } from '@/libs/api/event-stack-map';
-import type { Event } from '@/types';
+import { eventListKind } from '../api/event-stack-map';
+import type { Event } from '../../types';
 
 import type { ExhibitionHit } from './types';
 
