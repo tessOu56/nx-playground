@@ -20,6 +20,9 @@ describe('demo-copy', () => {
     assert.equal(demoCopy('zh-TW').searchErrorRateLimit.includes('太多'), true);
     assert.equal(demoCopy('ja').searching, '検索中…');
     assert.equal(demoCopy('zh-TW').backToEvents, '回到展覽目錄');
+    assert.match(demoCopy('zh-TW').checkoutSubmitFailed, /沒有成立/);
+    assert.match(demoCopy('en').checkoutSubmitFailed, /not created/);
+    assert.match(demoCopy('ja').checkoutSubmitFailed, /成立していません/);
     assert.equal(demoCopy('en').sessions, 'Schedule');
     assert.equal(demoCopy('en').skipToContent, 'Skip to content');
     assert.equal(demoCopy('en').lineChat, 'Ask on LINE');

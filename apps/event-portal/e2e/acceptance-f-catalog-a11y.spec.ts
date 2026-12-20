@@ -4,6 +4,28 @@ import { expect, test } from '@playwright/test';
 test.use({ hasTouch: true });
 
 test.describe('catalog date picker and event cards', () => {
+  test('card titles stay at least one line tall', async ({ page }) => {
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/zh-TW/events', { waitUntil: 'domcontentloaded' });
+      const cards = page.getByTestId('catalog-results').locator('li');
+      await expect(cards.first()).toBeVisible();
+      const count = Math.min(await cards.count(), 10);
+      for (let index = 0; index < count; index += 1) {
+        const title = cards.nth(index).locator('h2');
+        const metrics = await title.evaluate(element => ({
+          height: element.getBoundingClientRect().height,
+          lineHeight: Number.parseFloat(getComputedStyle(element).lineHeight),
+        }));
+        expect(metrics.height + 1).toBeGreaterThanOrEqual(metrics.lineHeight);
+      }
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+  });
+
   test('date picker and long event titles stay usable by keyboard and touch', async ({
     page,
   }) => {

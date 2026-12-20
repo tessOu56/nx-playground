@@ -273,6 +273,12 @@ export function demoCopy(locale: string | undefined) {
       'Free registration: you’ll receive an e-ticket after confirming—no pay-on-site step.',
       '無料申込：確定後に電子チケットを発行します。現地払いや支払い方法の選択は不要です。'
     ),
+    checkoutSubmitFailed: t(
+      locale,
+      '報名沒有成立。場次與票數都還在，請再試一次。',
+      'Registration was not created. Your session and tickets are still selected. Try again.',
+      '申込は成立していません。日時と枚数はそのままです。もう一度お試しください。'
+    ),
     checkoutOrderTotalFree: t(locale, '免費', 'Free', '無料'),
     orderReceiptTitle: t(locale, '報名確認', 'Registration confirmed', '申込確認'),
     orderReceiptLead: t(

@@ -41,6 +41,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const [recoveryRequestId, setRecoveryRequestId] = useState<string | null>(
     null
   );
+  const [submitFailed, setSubmitFailed] = useState(false);
 
   // 使用 store 方法獲取所有需要的狀態和計算
   const {
@@ -92,6 +93,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
       `checkout:${event.id}`
     );
     setRecoveryRequestId(null);
+    setSubmitFailed(false);
 
     const orderData = {
       eventId: event.id,
@@ -118,10 +120,9 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
       const requestId =
         error instanceof EventStackHttpError ? error.requestId : null;
       setRecoveryRequestId(requestId);
+      setSubmitFailed(true);
       addToast({
-        message: requestId
-          ? `創建訂單失敗（requestId: ${requestId}）`
-          : '創建訂單失敗，請重試',
+        message: copy.checkoutSubmitFailed,
         type: 'error',
         duration: 8000,
       });
@@ -225,6 +226,16 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
                 ? copy.checkoutCtaLoadingIdentity
                 : copy.checkoutRegisterCtaLabel}
         </Button>
+
+        {submitFailed ? (
+          <p
+            className='text-sm text-red-700 mt-2 text-center'
+            role='alert'
+            data-testid='checkout-submit-error'
+          >
+            {copy.checkoutSubmitFailed}
+          </p>
+        ) : null}
 
         {recoveryRequestId ? (
           <p

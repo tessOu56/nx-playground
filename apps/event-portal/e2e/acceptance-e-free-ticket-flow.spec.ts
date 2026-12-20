@@ -91,6 +91,65 @@ test.describe('free ticket flow from checkout to a reloadable receipt', () => {
     await registerTwoFreeTickets(page);
   });
 
+  test('failed free submit keeps the selection and explains that no order was created', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route('**/api/orders', async route => {
+      if (route.request().method() === 'POST') {
+        await route.fulfill({
+          status: 500,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'unavailable' }),
+        });
+        return;
+      }
+      await route.continue();
+    });
+    await page.goto(CHECKOUT, { waitUntil: 'domcontentloaded' });
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .filter({ hasText: '市集日' })
+      .click();
+    await page
+      .getByTestId('ticket-increment-event_mc_riverside_fair-ticket')
+      .click();
+    await page.getByRole('button', { name: '參加' }).click();
+    await expect(page).toHaveURL(/\/checkout/);
+    await expect(page.getByTestId('checkout-submit-error')).toHaveText(
+      '報名沒有成立。場次與票數都還在，請再試一次。'
+    );
+    await expect(page.getByRole('button', { name: '參加' })).toBeEnabled();
+    await expect(page.getByTestId('checkout-order-summary')).toContainText(
+      '免費入場 × 1'
+    );
+  });
+
+  test('pay-on-site checkout can continue after two tickets', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/zh-TW/events/event_mc_tokyo_showcase/checkout', {
+      waitUntil: 'domcontentloaded',
+    });
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .first()
+      .click();
+    const increment = page.getByTestId(
+      'ticket-increment-event_mc_tokyo_showcase-ticket'
+    );
+    await increment.click();
+    await increment.click();
+    await expect(page.getByTestId('checkout-order-total')).toContainText('4,400');
+    await expect(page.getByRole('button', { name: '參加' })).toBeEnabled();
+    await expect(page.getByTestId('checkout-register-selection-hint')).toHaveCount(
+      0
+    );
+  });
+
   test('pay-on-site registration is not marked paid', async ({ page }) => {
     await page.goto('/zh-TW/events/event_mc_forged_light/checkout', {
       waitUntil: 'domcontentloaded',
