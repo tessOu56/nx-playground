@@ -176,15 +176,14 @@ export function OrderItemCard({
           分享票券
         </Button>
 
-        {/* 前往報到按鈕 */}
         <Button
           onClick={handleCheckInClick}
           variant='primary'
           size='sm'
           className='shrink-0 whitespace-nowrap bg-green-600 hover:bg-green-700 text-white'
-          disabled={!canShareTicket}
+          disabled={!canCheckIn}
         >
-          前往報到
+          {copy.orderShowQr}
         </Button>
       </div>
     </div>

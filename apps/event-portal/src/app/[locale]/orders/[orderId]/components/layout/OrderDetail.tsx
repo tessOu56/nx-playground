@@ -82,6 +82,16 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
             : copy.orderReceiptPayOnSite}
         </p>
         {tickets && tickets.length > 0 ? (
+          <p className='mt-3'>
+            <Link
+              href={withLocale('/tickets/scan', locale)}
+              className='text-sm font-medium text-primary underline-offset-2 hover:underline'
+            >
+              {copy.orderScanCheckIn}
+            </Link>
+          </p>
+        ) : null}
+        {tickets && tickets.length > 0 ? (
           <ul className='mt-4 space-y-3'>
             {tickets.map((ticket: { id: string; type: string; status: string }) => (
               <li
@@ -95,15 +105,17 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
                   {' · '}
                   {ticket.status === 'issued' ? copy.ticketIssued : ticket.status}
                 </span>
-                <Link
-                  href={withLocale(
-                    `/orders/${orderId}/tickets/${ticket.id}/check-in`,
-                    locale
-                  )}
-                  className='text-sm font-medium text-primary underline-offset-2 hover:underline'
-                >
-                  開啟 QR 入場券
-                </Link>
+                <span className='flex flex-wrap items-center gap-3'>
+                  <Link
+                    href={withLocale(
+                      `/orders/${orderId}/tickets/${ticket.id}/check-in`,
+                      locale
+                    )}
+                    className='text-sm font-medium text-primary underline-offset-2 hover:underline'
+                  >
+                    {copy.orderShowQr}
+                  </Link>
+                </span>
               </li>
             ))}
           </ul>
