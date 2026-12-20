@@ -85,6 +85,9 @@ export function OrderInfoHeader({
 
   const totalQuantity =
     orderItems.reduce((sum, item) => sum + item.quantity, 0) || order.quantity;
+  const ticketKindCount = new Set(
+    orderItems.map(item => item.ticketTypeId).filter(Boolean)
+  ).size;
   const totalAmount =
     orderItems.reduce((sum, item) => sum + item.totalPrice, 0) ||
     order.totalAmount;
@@ -96,14 +99,14 @@ export function OrderInfoHeader({
     if (order.status === 'completed') {
       return '活動當天請出示票券 QR 或訂單編號報到。';
     }
-    if (bill?.status === 'pending' || bill?.status === 'verifying') {
-      return '請依帳單指示完成 mock 付款；核帳後票券會出現在訂單明細。';
-    }
     if (freeRegistration && order.status === 'confirmed') {
       return copy.orderReceiptNextFree;
     }
-    if (order.status === 'confirmed' || bill?.status === 'paid') {
-      return '付款已確認。若尚未填寫報名表，請從票券明細進入；活動前會收到提醒（示範）。';
+    if (order.status === 'confirmed') {
+      return copy.orderReceiptPayOnSite;
+    }
+    if (bill?.status === 'pending' || bill?.status === 'verifying') {
+      return '請依帳單指示完成 mock 付款；核帳後票券會出現在訂單明細。';
     }
     return '這是示範訂單：選擇票券後可在本頁追蹤狀態，不會實際扣款。';
   })();
@@ -197,10 +200,12 @@ export function OrderInfoHeader({
 
             <div>
               <p className='text-sm text-gray-600'>繳款狀況</p>
-              <p className='font-medium text-gray-900'>
-                {bill?.id
-                  ? `${bill.id} -${getBillStatusLabel(bill.status)}`
-                  : '付款仍是示範殼'}
+              <p className='font-medium text-gray-900' data-testid='order-payment-status'>
+                {bill?.status === 'pending'
+                  ? copy.orderPayOnSitePending
+                  : bill?.id
+                    ? `${bill.id} -${getBillStatusLabel(bill.status)}`
+                    : copy.orderPayOnSitePending}
               </p>
             </div>
 
@@ -233,7 +238,7 @@ export function OrderInfoHeader({
         <div>
           <p className='text-sm text-blue-700'>
             {orderItems.length > 0
-              ? `共 ${orderItems.length} 種票券，總計 ${totalQuantity} 張`
+              ? copy.orderTicketKinds(ticketKindCount || orderItems.length, totalQuantity)
               : `總計 ${totalQuantity} 張（票項明細仍是殼）`}
           </p>
         </div>

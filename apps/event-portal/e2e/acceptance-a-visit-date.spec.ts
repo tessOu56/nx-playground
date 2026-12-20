@@ -91,5 +91,38 @@ test.describe('A — catalog visit date filter', () => {
         page.getByRole('link', { name: /I Spy Love/ }).count()
       )
       .toBeGreaterThan(0);
+    await expect(
+      page
+        .locator('li')
+        .filter({ hasText: 'I Spy Love' })
+        .first()
+        .getByTestId('catalog-card-visit-status')
+    ).toContainText('當天可去');
+  });
+
+  test('date picker opens from the keyboard and keeps the chosen visit date', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/zh-TW/events?city=TOKYO', {
+      waitUntil: 'domcontentloaded',
+    });
+    const picker = page.getByRole('button', { name: '參觀日期' });
+    await expect(picker).toBeVisible();
+    await picker.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await picker.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/visitDate=\d{4}-\d{2}-\d{2}/);
+    await expect(page).toHaveURL(/city=TOKYO/);
   });
 });

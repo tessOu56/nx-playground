@@ -49,4 +49,16 @@ describe('catalogVisitAvailability', () => {
     const event = portalEvent('event_ext_tfam_ispy_love');
     assert.equal(catalogVisitAvailability(event, '2026-12-29'), 'open');
   });
+
+  it('keeps an in-run listing unknown when hours are not confirmed', () => {
+    const event: Event = {
+      ...portalEvent('event_ext_tfam_ispy_love'),
+      id: 'event_hours_unknown',
+      sessions: [],
+      summaryOnly: true,
+      visitSchedule: { hoursConfirmed: false },
+    };
+    assert.equal(catalogVisitAvailability(event, '2026-12-29'), 'unknown');
+    assert.equal(catalogVisitAvailability(event, '2026-01-01'), 'outside');
+  });
 });

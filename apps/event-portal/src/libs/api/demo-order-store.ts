@@ -131,11 +131,10 @@ export function demoBillFromSnapshot(snapshot: DemoOrderSnapshot): Bill {
     eventId: snapshot.order.eventId,
     userId: snapshot.order.userId,
     amount,
-    status: 'paid',
+    status: 'pending',
     paymentMethod,
     dueDate,
     createdAt: snapshot.order.createdAt,
     updatedAt: snapshot.order.updatedAt,
-    paidAt: snapshot.order.createdAt,
   };
 }

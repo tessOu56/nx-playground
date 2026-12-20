@@ -59,6 +59,8 @@ export function DatePicker({
   const label = selected
     ? format(selected, 'yyyy-MM-dd', { locale: dfLocale })
     : placeholder;
+  const fieldName = ariaLabel ?? placeholder;
+  const accessibleName = selected ? `${fieldName} ${label}` : fieldName;
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
@@ -67,7 +69,7 @@ export function DatePicker({
           id={id}
           type='button'
           disabled={disabled}
-          aria-label={ariaLabel ?? placeholder}
+          aria-label={accessibleName}
           className={cn(
             'inline-flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-left text-sm font-normal text-gray-700 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
             !selected && 'text-gray-400'
@@ -81,6 +83,7 @@ export function DatePicker({
         <Popover.Content
           className='z-50 rounded-md border border-gray-200 bg-white p-3 shadow-md'
           align='start'
+          aria-label={fieldName}
         >
           <DayPicker
             mode='single'

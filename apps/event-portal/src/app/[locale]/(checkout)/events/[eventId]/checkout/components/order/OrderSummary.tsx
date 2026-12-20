@@ -37,6 +37,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
   const lineLoginReady = canStartLineLogin();
   const { setSelectedOrderId } = useOrderStore();
   const submissionIdempotencyKey = useRef<string | null>(null);
+  const submitLock = useRef(false);
   const [recoveryRequestId, setRecoveryRequestId] = useState<string | null>(
     null
   );
@@ -78,7 +79,8 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
 
   // 處理下一步導航
   const handleNextStep = async () => {
-    if (!canProceedToNext) return;
+    if (submitLock.current || !canProceedToNext) return;
+    submitLock.current = true;
 
     // 從 store 獲取當前狀態
     const { selectedSession, selectedTickets, selectedPaymentMethod } =
@@ -111,6 +113,7 @@ export function OrderSummary({ event, locale }: OrderSummaryProps) {
 
       router.push(`/orders/${result.order.id}`);
     } catch (error) {
+      submitLock.current = false;
       console.error('創建訂單失敗:', error);
       const requestId =
         error instanceof EventStackHttpError ? error.requestId : null;

@@ -1,0 +1,109 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const CHECKOUT = '/zh-TW/events/event_mc_riverside_fair/checkout';
+
+async function registerTwoFreeTickets(page: Page) {
+  await page.goto(CHECKOUT, { waitUntil: 'domcontentloaded' });
+  await page
+    .getByTestId('session-radiogroup')
+    .locator('label')
+    .filter({ hasText: '市集日' })
+    .click();
+  const increment = page.getByTestId(
+    'ticket-increment-event_mc_riverside_fair-ticket'
+  );
+  await increment.click();
+  await increment.click();
+  await expect(page.getByTestId('checkout-order-summary')).toContainText(
+    '免費入場 × 2'
+  );
+  await expect(page.getByTestId('checkout-order-total')).toHaveText('免費');
+
+  let posts = 0;
+  page.on('request', request => {
+    if (request.method() === 'POST' && request.url().includes('/api/orders')) {
+      posts += 1;
+    }
+  });
+
+  const register = page.getByRole('button', { name: '參加' });
+  await register.evaluate(button => {
+    button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\/orders\//);
+  await expect(page.getByTestId('order-ticket-number')).toHaveCount(2);
+  await expect(page.getByText('共 1 種票券，總計 2 張')).toBeVisible();
+  await expect(page.getByTestId('order-receipt-status')).toContainText('無需付款');
+  expect(posts).toBe(1);
+
+  const orderUrl = page.url();
+  const ticketNumbers = await page
+    .getByTestId('order-ticket-number')
+    .allInnerTexts();
+  await page.reload();
+  await expect(page).toHaveURL(orderUrl);
+  await expect(page.getByTestId('order-ticket-number')).toHaveText(ticketNumbers);
+  await expect(page.getByText('共 1 種票券，總計 2 張')).toBeVisible();
+}
+
+test.describe('free ticket flow from checkout to a reloadable receipt', () => {
+  for (const viewport of [
+    { name: 'phone', width: 390, height: 844 },
+    { name: 'tablet', width: 768, height: 1024 },
+    { name: 'desktop', width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.name} ${viewport.width}px issues two tickets once`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({
+        width: viewport.width,
+        height: viewport.height,
+      });
+      await registerTwoFreeTickets(page);
+    });
+  }
+
+  test('320px keeps the free receipt readable', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await registerTwoFreeTickets(page);
+    const ticket = page.getByTestId('order-ticket-number').first();
+    await expect(ticket).toBeVisible();
+    const box = await ticket.boundingBox();
+    expect(box && box.width).toBeLessThanOrEqual(320);
+  });
+
+  test('native 200% zoom keeps the same ticket numbers after reload', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const session = await page.context().newCDPSession(page);
+    await session.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+    await registerTwoFreeTickets(page);
+  });
+
+  test('pay-on-site registration is not marked paid', async ({ page }) => {
+    await page.goto('/zh-TW/events/event_mc_forged_light/checkout', {
+      waitUntil: 'domcontentloaded',
+    });
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .filter({ hasText: '展期通票' })
+      .click();
+    await page.getByTestId('ticket-increment-event_mc_forged_light-ticket').click();
+    await page.getByRole('button', { name: '參加' }).click();
+    await expect(page).toHaveURL(/\/orders\//);
+    await expect(page.getByTestId('order-next-steps')).toContainText('報名已成立');
+    await expect(page.getByTestId('order-next-steps')).toContainText('入場時再付款');
+    await expect(page.getByText('付款已確認')).toHaveCount(0);
+    await expect(page.getByTestId('order-payment-status')).toHaveText('入場時付款');
+    await expect(page.getByTestId('order-ticket-number')).toHaveCount(1);
+    const ticketNumber = await page.getByTestId('order-ticket-number').innerText();
+    await page.reload();
+    await expect(page.getByText('付款已確認')).toHaveCount(0);
+    await expect(page.getByTestId('order-payment-status')).toHaveText('入場時付款');
+    await expect(page.getByTestId('order-next-steps')).toContainText('報名已成立');
+    await expect(page.getByTestId('order-ticket-number')).toHaveText(ticketNumber);
+  });
+});

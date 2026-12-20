@@ -295,6 +295,25 @@ export function demoCopy(locale: string | undefined) {
     ),
     orderSettlementFree: t(locale, '免費報名', 'Free registration', '無料申込'),
     orderNoPayment: t(locale, '無需付款', 'No payment due', '支払い不要'),
+    orderReceiptPayOnSite: t(
+      locale,
+      '報名已成立。入場時再付款，這裡不會扣款。',
+      'Registration is confirmed. Pay at entry—nothing is charged here.',
+      '申込は成立しました。入場時に支払い、ここでは課金されません。'
+    ),
+    orderPayOnSitePending: t(
+      locale,
+      '入場時付款',
+      'Pay at entry',
+      '入場時に支払い'
+    ),
+    orderTicketKinds: (kinds: number, tickets: number) =>
+      t(
+        locale,
+        `共 ${kinds} 種票券，總計 ${tickets} 張`,
+        `${kinds} ticket type${kinds === 1 ? '' : 's'}, ${tickets} ticket${tickets === 1 ? '' : 's'}`,
+        `券種 ${kinds}、合計 ${tickets} 枚`
+      ),
     ticketNumber: t(locale, '票號', 'Ticket number', '券番号'),
     ticketIssued: t(locale, '已發放', 'Issued', '発行済み'),
     ticketsPendingDetail: t(

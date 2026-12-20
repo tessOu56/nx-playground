@@ -79,7 +79,7 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
         <p className='mt-1 text-sm text-muted-foreground'>
           {order.totalAmount === 0
             ? copy.orderReceiptNextFree
-            : '無線上收款。現場付費活動報名成功後即發票；入場時付款並出示 QR。'}
+            : copy.orderReceiptPayOnSite}
         </p>
         {tickets && tickets.length > 0 ? (
           <ul className='mt-4 space-y-3'>

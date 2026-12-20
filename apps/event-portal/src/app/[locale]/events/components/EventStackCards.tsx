@@ -159,7 +159,6 @@ export function EventStackCards({
           >
             <Link
               href={`/${locale}/events/${event.id}`}
-              aria-label={`${event.title} — ${copy.viewDetails}`}
               className='catalog-card group flex flex-1 flex-col text-left'
             >
               <div className='relative order-2 aspect-[16/9] overflow-hidden bg-muted md:order-1'>
@@ -200,7 +199,7 @@ export function EventStackCards({
                     {copy.domain[domain]}
                   </span>
                   {visitBadge ? null : (
-                    <span className='rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'>
+                    <span className='rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-secondary-foreground'>
                       {copy.status[kind]}
                     </span>
                   )}
@@ -231,14 +230,14 @@ export function EventStackCards({
                 </p>
                 {venueLine ? (
                   <p
-                    className='mt-1 line-clamp-1 shrink-0 text-sm leading-5 text-muted-foreground'
+                    className='mt-1 line-clamp-1 shrink-0 text-sm leading-5 text-secondary-foreground'
                     data-testid='catalog-card-venue'
                   >
                     <HighlightedText text={venueLine} query={highlightQuery} />
                   </p>
                 ) : null}
                 {visitDate ? (
-                  <p className='mt-1 text-xs leading-5 text-muted-foreground'>
+                  <p className='mt-1 text-xs leading-5 text-secondary-foreground'>
                     {dateLine}
                   </p>
                 ) : null}

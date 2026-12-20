@@ -36,7 +36,7 @@ describe('demo order reload snapshot', () => {
     ],
   };
 
-  it('restores the free ticket line and paid demo bill', () => {
+  it('restores the free ticket line and an unpaid demo bill', () => {
     const items = demoOrderItemsFromSnapshot(snapshot);
     assert.equal(items.length, 1);
     assert.equal(items[0]?.ticketTypeName, '免費入場');
@@ -45,9 +45,27 @@ describe('demo order reload snapshot', () => {
 
     const bill = demoBillFromSnapshot(snapshot);
     assert.equal(bill.id, 'bill-order_demo_reload');
-    assert.equal(bill.status, 'paid');
+    assert.equal(bill.status, 'pending');
     assert.equal(bill.amount, 0);
     assert.equal(bill.paymentMethod, 'cash');
+    assert.equal(bill.paidAt, undefined);
+  });
+
+  it('keeps a pay-on-site bill pending after reload', () => {
+    const bill = demoBillFromSnapshot({
+      ...snapshot,
+      order: {
+        ...snapshot.order,
+        data: {
+          ...snapshot.order.data,
+          totalAmount: 200,
+          settlement: 'pay_on_site',
+        },
+      },
+    });
+    assert.equal(bill.amount, 200);
+    assert.equal(bill.status, 'pending');
+    assert.equal(bill.paidAt, undefined);
   });
 
   it('rebuilds one receipt line per issued ticket', () => {

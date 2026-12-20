@@ -10,6 +10,7 @@ import {
 import {
   cancelOrderWriteBodySchema,
   createOrderWriteBodySchema,
+  type CreateOrderWriteBody,
   getOrderCancelIdempotencyStore,
   IdempotencyStore,
   cancelIdempotencyFingerprint,
@@ -25,6 +26,10 @@ import {
 
 let store: EventStackStore | undefined;
 const orderIdempotency = new IdempotencyStore();
+const orderCreateInflight = new Map<
+  string,
+  { fingerprint: string; result: Promise<Response> }
+>();
 
 export function getLabelledDemoStore(): EventStackStore {
   store ??= new EventStackStore();
@@ -34,6 +39,7 @@ export function getLabelledDemoStore(): EventStackStore {
 export function resetLabelledDemoStore(): EventStackStore {
   store = new EventStackStore();
   orderIdempotency.clear();
+  orderCreateInflight.clear();
   resetOrderCancelIdempotencyStoreForTests();
   return store;
 }
@@ -284,6 +290,40 @@ async function handleCreateOrder(
 
   const body = validation.data;
   const fingerprint = payloadFingerprint(body);
+  const pending = orderCreateInflight.get(idempotencyKey);
+  if (pending) {
+    if (pending.fingerprint !== fingerprint) {
+      return errorResponse(
+        409,
+        'IDEMPOTENCY_KEY_REUSED',
+        'Idempotency-Key was already used with a different payload',
+        requestId
+      );
+    }
+    const shared = await pending.result;
+    const replay = shared.clone();
+    replay.headers.set(IDEMPOTENT_REPLAYED_HEADER, 'true');
+    replay.headers.set(REQUEST_ID_HEADER, requestId);
+    return replay;
+  }
+
+  const result = Promise.resolve().then(() =>
+    createLabelledDemoOrder(idempotencyKey, fingerprint, body, requestId)
+  );
+  orderCreateInflight.set(idempotencyKey, { fingerprint, result });
+  try {
+    return await result;
+  } finally {
+    orderCreateInflight.delete(idempotencyKey);
+  }
+}
+
+function createLabelledDemoOrder(
+  idempotencyKey: string,
+  fingerprint: string,
+  body: CreateOrderWriteBody,
+  requestId: string
+): Response {
   const cached = orderIdempotency.lookup(idempotencyKey, fingerprint);
   if (cached.kind === 'conflict') {
     return errorResponse(
@@ -314,13 +354,7 @@ async function handleCreateOrder(
     issueTickets: body.issueTickets === true,
   });
   if ('error' in created) {
-    const response = errorResponse(
-      400,
-      'ORDER_REJECTED',
-      created.error,
-      requestId
-    );
-    return response;
+    return errorResponse(400, 'ORDER_REJECTED', created.error, requestId);
   }
 
   const successBody = JSON.stringify({

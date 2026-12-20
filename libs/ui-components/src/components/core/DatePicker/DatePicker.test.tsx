@@ -18,7 +18,9 @@ describe('DatePicker', () => {
       />
     );
 
-    const trigger = screen.getByRole('button', { name: '選擇場次日期' });
+    const trigger = screen.getByRole('button', {
+      name: '選擇場次日期 2027-06-01',
+    });
     trigger.focus();
     await user.keyboard('{Enter}');
 
@@ -38,7 +40,10 @@ describe('DatePicker', () => {
         aria-label='日付を選択'
       />
     );
-    await user.click(screen.getByRole('button', { name: '日付を選択' }));
+    await user.click(
+      screen.getByRole('button', { name: '日付を選択 2027-06-01' })
+    );
     expect(await screen.findByText('月')).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: '日付を選択' })).toBeTruthy();
   });
 });

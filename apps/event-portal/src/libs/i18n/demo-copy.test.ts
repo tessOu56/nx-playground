@@ -47,6 +47,9 @@ describe('demo-copy', () => {
     );
     assert.match(demoCopy('en').orderReceiptNextFree, /same ticket/);
     assert.equal(demoCopy('ja').orderReceiptFree.includes('支払い'), true);
+    assert.match(demoCopy('zh-TW').orderReceiptPayOnSite, /報名已成立/);
+    assert.equal(demoCopy('zh-TW').orderPayOnSitePending, '入場時付款');
+    assert.equal(demoCopy('zh-TW').orderTicketKinds(1, 2), '共 1 種票券，總計 2 張');
     assert.equal(demoCopy('zh-TW').retryLogin, '再試一次登入');
     assert.equal(demoCopy('ja').appError, 'ページで問題が起きました');
     assert.equal(demoCopy('en').navAccount, 'Account');

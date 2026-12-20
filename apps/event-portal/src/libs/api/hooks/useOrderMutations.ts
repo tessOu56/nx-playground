@@ -128,7 +128,7 @@ export function useCreateOrder() {
         eventId: orderData.eventId,
         userId: confirmed.userId,
         amount: orderData.totalAmount,
-        status: 'paid',
+        status: 'pending',
         paymentMethod: orderData.paymentMethod,
         dueDate,
         createdAt: now,

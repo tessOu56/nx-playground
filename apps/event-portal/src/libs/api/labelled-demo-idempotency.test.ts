@@ -65,6 +65,23 @@ describe('labelled-demo order idempotency', () => {
     assert.deepEqual(a, b);
   });
 
+  it('returns one order when the same key arrives twice at once', async () => {
+    resetLabelledDemoStore();
+    const [first, second] = await Promise.all([
+      handleLabelledDemoRequest(orderRequest('idem-race', basePayload)),
+      handleLabelledDemoRequest(orderRequest('idem-race', basePayload)),
+    ]);
+    assert.equal(first.status, 201);
+    assert.equal(second.status, 201);
+    const a = (await first.json()) as { id: string };
+    const b = (await second.json()) as { id: string };
+    assert.equal(a.id, b.id);
+    const replays = [first, second].filter(
+      response => response.headers.get(IDEMPOTENT_REPLAYED_HEADER) === 'true'
+    );
+    assert.equal(replays.length, 1);
+  });
+
   it('returns 409 when the same key is reused with a different payload', async () => {
     resetLabelledDemoStore();
     await handleLabelledDemoRequest(orderRequest('idem-conflict', basePayload));
