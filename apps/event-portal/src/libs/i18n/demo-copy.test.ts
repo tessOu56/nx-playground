@@ -40,6 +40,13 @@ describe('demo-copy', () => {
     assert.equal(demoCopy('en').shareListing, 'Share this listing');
     assert.equal(demoCopy('zh-TW').orderReceiptFree.includes('無需付款'), true);
     assert.equal(demoCopy('en').ticketNumber, 'Ticket number');
+    assert.match(demoCopy('zh-TW').orderReceiptNextFree, /同一張票/);
+    assert.equal(
+      demoCopy('zh-TW').orderReceiptNextFree.includes('這個瀏覽器'),
+      false
+    );
+    assert.match(demoCopy('en').orderReceiptNextFree, /same ticket/);
+    assert.equal(demoCopy('ja').orderReceiptFree.includes('支払い'), true);
     assert.equal(demoCopy('zh-TW').retryLogin, '再試一次登入');
     assert.equal(demoCopy('ja').appError, 'ページで問題が起きました');
     assert.equal(demoCopy('en').navAccount, 'Account');

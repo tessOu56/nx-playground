@@ -289,9 +289,9 @@ export function demoCopy(locale: string | undefined) {
     ),
     orderReceiptNextFree: t(
       locale,
-      '入場時出示 QR。這張票保存在這個瀏覽器，重新整理後仍可打開。',
-      'Show the QR code at entry. This ticket stays in this browser and can be opened again after reload.',
-      '入場時に QR を提示してください。このチケットはこのブラウザに残り、再読み込み後も開けます。'
+      '入場時出示 QR。重新整理或用這張訂單連結打開，仍可看到同一張票。',
+      'Show the QR code at entry. Reload or reopen this order link to see the same ticket.',
+      '入場時に QR を提示してください。再読み込みするか、この注文リンクを開き直すと同じチケットを確認できます。'
     ),
     orderSettlementFree: t(locale, '免費報名', 'Free registration', '無料申込'),
     orderNoPayment: t(locale, '無需付款', 'No payment due', '支払い不要'),

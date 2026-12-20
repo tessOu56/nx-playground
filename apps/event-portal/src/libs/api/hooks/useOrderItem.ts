@@ -1,10 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { getOrder, listOrderTickets } from '@nx-playground/api-client/event-stack';
 
-import {
-  demoOrderItemsFromSnapshot,
-  readDemoOrderSnapshot,
-} from '../demo-order-store';
+import { loadDemoOrderItems } from '../load-demo-order-items';
 import { mockOrderItems } from '../../mock/orderItems';
 import { mockRegistrationForms } from '../../mock/registrationForms';
 
@@ -29,18 +25,7 @@ export function useOrderItems(orderId: string) {
       });
 
       if (enhancedOrderItems.length > 0) return enhancedOrderItems;
-      const snapshot = readDemoOrderSnapshot(orderId);
-      if (snapshot) return demoOrderItemsFromSnapshot(snapshot);
-      try {
-        const [order, tickets] = await Promise.all([
-          getOrder(orderId),
-          listOrderTickets(orderId),
-        ]);
-        if (tickets.items.length === 0) return [];
-        return demoOrderItemsFromSnapshot({ order, tickets: tickets.items });
-      } catch {
-        return [];
-      }
+      return loadDemoOrderItems(orderId);
     },
     staleTime: 5 * 60 * 1000,
     enabled: !!orderId,

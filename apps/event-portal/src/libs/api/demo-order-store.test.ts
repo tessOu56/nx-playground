@@ -49,4 +49,24 @@ describe('demo order reload snapshot', () => {
     assert.equal(bill.amount, 0);
     assert.equal(bill.paymentMethod, 'cash');
   });
+
+  it('rebuilds one receipt line per issued ticket', () => {
+    const items = demoOrderItemsFromSnapshot({
+      ...snapshot,
+      tickets: [
+        snapshot.tickets[0],
+        {
+          ...snapshot.tickets[0],
+          id: 'ticket_demo_reload_2',
+        },
+      ],
+    });
+    assert.equal(items.length, 2);
+    assert.deepEqual(
+      items.map(item => item.ticketId),
+      ['ticket_demo_reload', 'ticket_demo_reload_2']
+    );
+    assert.equal(items[1]?.ticketTypeName, '免費入場');
+    assert.equal(items[1]?.unitPrice, 0);
+  });
 });
