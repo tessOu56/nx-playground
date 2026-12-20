@@ -71,6 +71,15 @@ test.describe('free ticket flow from checkout to a reloadable receipt', () => {
     await expect(ticket).toBeVisible();
     const box = await ticket.boundingBox();
     expect(box && box.width).toBeLessThanOrEqual(320);
+    const overflow = await page.evaluate(() => {
+      const doc = document.documentElement;
+      return doc.scrollWidth - doc.clientWidth;
+    });
+    expect(overflow).toBeLessThanOrEqual(1);
+    const action = page.getByRole('button', { name: '填寫報名表' }).first();
+    await expect(action).toBeVisible();
+    const actionBox = await action.boundingBox();
+    expect(actionBox && actionBox.width).toBeGreaterThan(actionBox?.height ?? 0);
   });
 
   test('native 200% zoom keeps the same ticket numbers after reload', async ({

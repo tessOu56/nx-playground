@@ -132,16 +132,16 @@ export function OrderInfoHeader({
           </p>
         ) : null}
       </div>
-      <div className='flex items-center justify-between mb-4'>
-        <h2 className='text-xl font-semibold text-gray-900'>
+      <div className='mb-4 flex flex-wrap items-start justify-between gap-2'>
+        <h2 className='min-w-0 break-all text-xl font-semibold text-gray-900'>
           訂單編號: {order.id}
         </h2>
         {freeRegistration ? (
-          <span className='px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
+          <span className='shrink-0 px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
             {copy.orderSettlementFree}
           </span>
         ) : scenario !== 'unknown' ? (
-          <span className='px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
+          <span className='shrink-0 px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
             {scenario}
           </span>
         ) : null}

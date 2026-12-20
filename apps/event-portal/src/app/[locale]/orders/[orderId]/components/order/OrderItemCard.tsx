@@ -116,8 +116,8 @@ export function OrderItemCard({
 
   return (
     <div className='border rounded-lg p-4'>
-      <div className='flex items-center justify-between mb-3'>
-        <div className='flex-1'>
+      <div className='mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
+        <div className='min-w-0'>
           <h4 className='font-medium text-gray-900'>
             {item?.ticketTypeName ?? ''}
           </h4>
@@ -125,7 +125,7 @@ export function OrderItemCard({
             報名表填寫狀況: {getRegistrationStatus()}
           </p>
         </div>
-        <div className='text-right'>
+        <div className='sm:text-right'>
           <p className='text-sm text-gray-600'>
             數量: {item?.quantity ?? 0} 張 • 單價:{' '}
             {(item?.unitPrice ?? 0) === 0
@@ -142,54 +142,50 @@ export function OrderItemCard({
         </div>
       </div>
 
-      <div className='flex items-center justify-between mt-3 gap-2'>
-        <div className='flex gap-2'>
-          {/* 填寫報名表按鈕 */}
-          <Button
-            onClick={handleRegistrationClick}
-            variant='outline'
-            size='sm'
-            className='text-purple-600 border-purple-600 hover:bg-purple-50'
-            disabled={!canFillRegistration}
-          >
-            填寫報名表
-          </Button>
+      <div className='mt-3 flex flex-wrap gap-2'>
+        {/* 填寫報名表按鈕 */}
+        <Button
+          onClick={handleRegistrationClick}
+          variant='outline'
+          size='sm'
+          className='shrink-0 whitespace-nowrap text-purple-600 border-purple-600 hover:bg-purple-50'
+          disabled={!canFillRegistration}
+        >
+          填寫報名表
+        </Button>
 
-          {/* 分享報名表按鈕 */}
-          <Button
-            onClick={handleShareRegistrationForm}
-            variant='outline'
-            size='sm'
-            className='text-blue-600 border-blue-600 hover:bg-blue-50'
-            disabled={!canFillRegistration}
-          >
-            分享報名表
-          </Button>
-        </div>
+        {/* 分享報名表按鈕 */}
+        <Button
+          onClick={handleShareRegistrationForm}
+          variant='outline'
+          size='sm'
+          className='shrink-0 whitespace-nowrap text-blue-600 border-blue-600 hover:bg-blue-50'
+          disabled={!canFillRegistration}
+        >
+          分享報名表
+        </Button>
 
-        <div className='flex gap-2'>
-          {/* 分享票券按鈕 */}
-          <Button
-            onClick={handleShareTicket}
-            variant='outline'
-            size='sm'
-            className='text-orange-600 border-orange-600 hover:bg-orange-50'
-            disabled={!canShareTicket}
-          >
-            分享票券
-          </Button>
+        {/* 分享票券按鈕 */}
+        <Button
+          onClick={handleShareTicket}
+          variant='outline'
+          size='sm'
+          className='shrink-0 whitespace-nowrap text-orange-600 border-orange-600 hover:bg-orange-50'
+          disabled={!canShareTicket}
+        >
+          分享票券
+        </Button>
 
-          {/* 前往報到按鈕 */}
-          <Button
-            onClick={handleCheckInClick}
-            variant='primary'
-            size='sm'
-            className='bg-green-600 hover:bg-green-700 text-white'
-            disabled={!canShareTicket}
-          >
-            前往報到
-          </Button>
-        </div>
+        {/* 前往報到按鈕 */}
+        <Button
+          onClick={handleCheckInClick}
+          variant='primary'
+          size='sm'
+          className='shrink-0 whitespace-nowrap bg-green-600 hover:bg-green-700 text-white'
+          disabled={!canShareTicket}
+        >
+          前往報到
+        </Button>
       </div>
     </div>
   );
