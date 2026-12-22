@@ -1,5 +1,6 @@
 import type { ExhibitionRegion, UtcRange } from '../line/bot/time-window';
 import type { DateFilter, VisitDateMode } from '../api/catalog-filters';
+import type { AdmissionFilter } from '../catalog/admission-price';
 
 export type { ExhibitionRegion, UtcRange };
 
@@ -41,6 +42,7 @@ export type ExhibitionSearchInput = {
   category?: string;
   visitDate?: string;
   visitMode?: VisitDateMode | '';
+  admission?: AdmissionFilter;
   limit?: number;
   now?: Date;
 };

@@ -1,6 +1,7 @@
 'use client';
 
 import { Input, Button } from '@nx-playground/ui-components';
+import { useParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
 import { OrderCard } from './OrderCard';
@@ -13,9 +14,12 @@ import {
   createGetUserName,
   useAttendeeUserId,
 } from '@/libs';
+import { demoCopy } from '@/libs/i18n/demo-copy';
 import type { OrderListItem } from '@/types';
 
 export function OrdersList() {
+  const locale = String(useParams()?.locale ?? 'zh-TW');
+  const copy = demoCopy(locale);
   const router = useLocalizedRouter();
   const [filteredOrders, setFilteredOrders] = useState<OrderListItem[]>([]);
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
@@ -27,14 +31,11 @@ export function OrdersList() {
   });
   const { data: users } = useUsers();
 
-  // 使用工具函數創建用戶名稱查找函數
   const getUserName = createGetUserName(users);
 
   useEffect(() => {
-    // 過濾訂單
     let filtered = orders ?? [];
 
-    // 根據狀態過濾（支援訂單狀態和帳單狀態）
     if (selectedStatus !== 'all') {
       filtered = filtered.filter(
         (order: OrderListItem) =>
@@ -42,75 +43,70 @@ export function OrdersList() {
       );
     }
 
-    // 根據搜尋詞過濾（包含活動標題）
     if (searchTerm) {
+      const needle = searchTerm.toLowerCase();
       filtered = filtered.filter(
         (order: OrderListItem) =>
-          order.id.toLowerCase().includes(searchTerm.toLowerCase()) ??
-          order.eventId.toLowerCase().includes(searchTerm.toLowerCase()) ??
-          order.eventTitle?.toLowerCase().includes(searchTerm.toLowerCase()) ??
-          false ??
-          getUserName(order.userId)
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase())
+          order.id.toLowerCase().includes(needle) ||
+          order.eventId.toLowerCase().includes(needle) ||
+          (order.eventTitle?.toLowerCase().includes(needle) ?? false) ||
+          getUserName(order.userId).toLowerCase().includes(needle)
       );
     }
 
     setFilteredOrders(filtered);
   }, [orders, selectedStatus, searchTerm, getUserName]);
 
-  // 處理載入狀態
   if (!isReady || isLoading) {
     return (
-      <div className='bg-white rounded-lg shadow-md p-6'>
+      <div className='rounded-lg bg-white p-6 shadow-md'>
         <div className='text-center'>
-          <div className='text-6xl mb-4'>載入中...</div>
-          <h3 className='text-xl font-semibold text-gray-900 mb-2'>
-            載入中...
-          </h3>
-          <p className='text-gray-600'>正在載入您的訂單資訊</p>
+          <h1 className='mb-2 text-xl font-semibold text-gray-900'>
+            {copy.ticketsLoading}
+          </h1>
+          <p className='text-gray-600'>{copy.ticketsLead}</p>
         </div>
       </div>
     );
   }
 
-  // 處理錯誤狀態
   if (error) {
     return (
       <div
-        className='bg-white rounded-lg shadow-md p-6'
+        className='rounded-lg bg-white p-6 shadow-md'
         role='alert'
         data-testid='event-stack-api-error'
       >
         <div className='text-center'>
-          <h3 className='text-xl font-semibold text-gray-900 mb-2'>載入失敗</h3>
-          <p className='text-red-600 mb-4'>無法載入訂單資訊，請稍後再試</p>
+          <h1 className='mb-2 text-xl font-semibold text-gray-900'>
+            {copy.ticketsLoadFailed}
+          </h1>
           <Button
             onClick={() => window.location.reload()}
             variant='destructive'
             className='w-full'
           >
-            重新載入
+            {copy.reloadPage}
           </Button>
         </div>
       </div>
     );
   }
 
-  // 如果沒有訂單
   if (!orders || orders.length === 0) {
     return (
-      <div className='bg-white rounded-lg shadow-md p-6'>
+      <div className='rounded-lg bg-white p-6 shadow-md' data-testid='ticket-wallet-empty'>
         <div className='text-center'>
-          <div className='text-6xl mb-4'>暫無訂單</div>
-          <h3 className='text-xl font-semibold text-gray-900 mb-2'>暫無訂單</h3>
-          <p className='text-gray-600 mb-4'>您還沒有任何活動訂單</p>
+          <h1 className='mb-2 text-xl font-semibold text-gray-900'>
+            {copy.ticketsEmpty}
+          </h1>
+          <p className='mb-4 text-gray-600'>{copy.ticketsEmptyHint}</p>
           <Button
             onClick={() => router.push('/events')}
             variant='primary'
             className='w-full'
           >
-            瀏覽活動
+            {copy.navEvents}
           </Button>
         </div>
       </div>
@@ -118,74 +114,67 @@ export function OrdersList() {
   }
 
   return (
-    <div className='space-y-6 text-gray-700'>
-      {/* 頁面標題 */}
-      <h1 className='text-3xl font-bold text-center text-gray-900 m-0'>
-        我的訂單
+    <div className='space-y-6 text-gray-700' data-testid='ticket-wallet'>
+      <h1 className='m-0 text-center text-3xl font-bold text-gray-900'>
+        {copy.ticketsTitle}
       </h1>
-      <p className='text-gray-600 my-0 text-center'>
-        歡迎回來，{getUserName(orders[0].userId)}！這裡是您的所有活動訂單
-      </p>
+      <p className='my-0 text-center text-gray-600'>{copy.ticketsLead}</p>
       {!isLiffIdentity ? (
-        <p className='text-sm text-amber-700 text-center' data-testid='attendee-demo-identity'>
-          尚未 LINE 登入。回首頁登入後，可查看綁在您帳號的訂單。
+        <p
+          className='text-center text-sm text-amber-700'
+          data-testid='attendee-demo-identity'
+        >
+          {copy.ticketsGuestNote}
         </p>
       ) : null}
 
-      {/* 篩選和搜尋 */}
-      <div className='bg-white rounded-lg shadow-md p-6'>
-        <div className='flex flex-col sm:flex-row gap-4'>
+      <div className='rounded-lg bg-white p-6 shadow-md'>
+        <div className='flex flex-col gap-4 sm:flex-row'>
           <div className='flex-1'>
-            <label className='block text-sm font-medium text-gray-700 mb-2'>
-              搜尋訂單
+            <label className='mb-2 block text-sm font-medium text-gray-700'>
+              {copy.ticketsSearch}
             </label>
             <Input
               type='text'
-              placeholder='搜尋訂單編號、活動ID或客戶姓名...'
+              placeholder={copy.ticketsSearchPlaceholder}
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               className='w-full'
             />
           </div>
           <div className='sm:w-48'>
-            <label className='block text-sm font-medium text-gray-700 mb-2'>
-              付款狀態
+            <label className='mb-2 block text-sm font-medium text-gray-700'>
+              {copy.ticketsStatus}
             </label>
             <CoreSelect
               value={selectedStatus}
               onValueChange={setSelectedStatus}
               options={[
-                { value: 'all', label: '全部狀態' },
-                { value: 'pending', label: '待付款' },
-                { value: 'confirmed', label: '已確認' },
-                { value: 'completed', label: '已完成' },
-                { value: 'cancelled', label: '已取消' },
+                { value: 'all', label: copy.ticketsAllStatuses },
+                { value: 'pending', label: copy.statusPending },
+                { value: 'confirmed', label: copy.statusConfirmed },
+                { value: 'completed', label: copy.statusCompleted },
+                { value: 'cancelled', label: copy.statusCancelled },
               ]}
-              placeholder='選擇狀態'
+              placeholder={copy.ticketsStatus}
             />
           </div>
         </div>
       </div>
 
-      {/* 訂單列表 */}
-      <div className='bg-white rounded-lg shadow-md p-6'>
-        <h2 className='text-xl font-semibold text-gray-900 mb-4'>
-          訂單列表 ({filteredOrders.length} 筆)
+      <div className='rounded-lg bg-white p-6 shadow-md'>
+        <h2 className='mb-4 text-xl font-semibold text-gray-900'>
+          {copy.ticketsCount(filteredOrders.length)}
         </h2>
 
         {filteredOrders.length === 0 ? (
-          <div className='text-center py-8'>
-            <div className='text-4xl mb-2'>沒有找到符合條件的訂單</div>
-            <p className='text-gray-500'>沒有找到符合條件的訂單</p>
+          <div className='py-8 text-center'>
+            <p className='text-gray-500'>{copy.emptySearch}</p>
           </div>
         ) : (
           <div className='space-y-4'>
             {filteredOrders.map(order => (
-              <OrderCard
-                key={order.id}
-                order={order}
-                getUserName={getUserName}
-              />
+              <OrderCard key={order.id} order={order} />
             ))}
           </div>
         )}

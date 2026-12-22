@@ -29,6 +29,25 @@ describe('searchExhibitions sample fallback', () => {
     assert.ok(result.items[0].rank > 0);
   });
 
+  it('keeps published free listings when admission=free', async () => {
+    delete process.env.DATABASE_URL;
+    const result = await searchExhibitions({
+      keyword: '',
+      dateMode: 'all',
+      admission: 'free',
+      now: NOW,
+      limit: 48,
+    });
+    assert.equal(result.source, 'sample');
+    assert.ok(result.items.length >= 1);
+    assert.ok(
+      result.items.every(item => {
+        const text = item.priceText?.trim() ?? '';
+        return /^(free|免費|無料)/i.test(text) && !/(?:nt\$|¥|￥)\s*\d/i.test(text);
+      })
+    );
+  });
+
   it('filters sample data by city', async () => {
     delete process.env.DATABASE_URL;
     const result = await searchExhibitions({

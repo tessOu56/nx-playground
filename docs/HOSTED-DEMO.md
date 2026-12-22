@@ -8,8 +8,8 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 
 | Piece | URL | Role |
 | --- | --- | --- |
-| Event portal (production) | https://nx.tess-portfolio.workers.dev | Cloudflare Workers (main only) |
-| Event portal (preview) | https://nx-event-portal.vercel.app/zh-TW/events | Vercel preview/test (all branches) |
+| Event portal (production target) | https://nx.tess-portfolio.workers.dev | Cloudflare Workers (main only; not live until secrets and a successful deploy) |
+| Event portal (preview) | https://nx-event-portal.vercel.app/zh-TW/events | Vercel preview/test (all branches); currently reachable public demo |
 | Event CMS (optional) | https://nx-event-cms.vercel.app | Organizer sandbox (static Vite; BFF needs separate wiring) |
 | Hobby api-mock | https://nx-event-stack-api.vercel.app/api | Memory catalog + mock pay / tickets |
 | Nest API (Cloud Run) | [`vercel-cloud-run-cutover.md`](deploy/vercel-cloud-run-cutover.md) | Production catalog + registration API (Neon ep-broad-moon) |
@@ -21,11 +21,15 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 | Production | Cloudflare Workers | https://nx.tess-portfolio.workers.dev | main only |
 | Preview/Test | Vercel | https://nx-event-portal.vercel.app | all branches |
 
-**Production deploys** run via `.github/workflows/deploy-cloudflare-event-portal.yml` after CI passes on `main`. The workflow uses `@opennextjs/cloudflare` to build a Worker bundle and deploys to the `nx` Worker on `tess-portfolio.workers.dev`.
+**Production deploys** are configured in `.github/workflows/deploy-cloudflare-event-portal.yml` after CI passes on `main`. The workflow uses `@opennextjs/cloudflare` to build a Worker bundle for the `nx` Worker. Origins live in `DEPLOYMENT_URL_DEFAULTS` (`eventPortal` for Vercel preview/test, `eventPortalWorker` for the Worker).
 
-**Secrets required:**
+**Secrets required before the first production deploy:**
 - `CLOUDFLARE_API_TOKEN` — Workers deploy token with `Workers Scripts:Edit` permission
 - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID
+
+Those GitHub Actions secrets are not present yet. Until they are added and a main-branch deploy succeeds, the Worker URL is not a live portal. Preview and test stay on Vercel. The existing Cloudflare Pages project `nx-playground` is unchanged.
+
+Guest demo orders are stored in the browser (`nx-labelled-demo-orders-v1`). `/zh-TW/orders` lists those orders even when a Hobby serverless instance no longer has the in-memory row. The wallet does not sync across devices.
 
 Public portal `NEXT_PUBLIC_API_BASE_URL` = Hobby `/api` when that project is a real mock. If `nx-event-stack-api.vercel.app` is serving the Next portal instead of api-mock, event-portal uses a **same-origin labelled-demo BFF** (`/api/events`, memory `api-fixtures`). That BFF is **not** the Nest funds path and must not be described as a money API. Local CMS calls same-origin `/cms-api`; the Vite BFF verifies a Better Auth organizer session and forwards a short-lived JWT to Nest (`EVENT_STACK_NEST_URL`, default `http://localhost:3001/api`). Do not create a fifth Vercel project.
 

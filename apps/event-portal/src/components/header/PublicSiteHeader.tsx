@@ -22,8 +22,10 @@ export function PublicSiteHeader({ locale }: { locale: string }) {
   const pathname = usePathname() || `/${locale}`;
   const home = `/${locale}`;
   const events = `/${locale}/events`;
+  const tickets = `/${locale}/orders`;
   const copy = demoCopy(locale);
   const onEvents = pathname === events || pathname.startsWith(`${events}/`);
+  const onTickets = pathname === tickets || pathname.startsWith(`${tickets}/`);
 
   return (
     <header className='sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur'>
@@ -44,6 +46,13 @@ export function PublicSiteHeader({ locale }: { locale: string }) {
             aria-current={onEvents ? 'page' : undefined}
           >
             {copy.navEvents}
+          </Link>
+          <Link
+            href={tickets}
+            className={navClass(onTickets)}
+            aria-current={onTickets ? 'page' : undefined}
+          >
+            {copy.navTickets}
           </Link>
           <LineOfficialCta locale={locale} variant='nav' />
           <LocaleSwitcher locale={locale} />

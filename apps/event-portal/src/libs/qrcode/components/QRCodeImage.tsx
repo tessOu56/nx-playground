@@ -56,6 +56,7 @@ export function QRCodeImage({
           <img
             src={imageUrl}
             alt='QR Code'
+            data-testid='ticket-qr'
             width={size}
             height={size}
             className='rounded'

@@ -166,12 +166,51 @@ test.describe('free ticket flow from checkout to a reloadable receipt', () => {
     await expect(page.getByTestId('order-next-steps')).toContainText('入場時再付款');
     await expect(page.getByText('付款已確認')).toHaveCount(0);
     await expect(page.getByTestId('order-payment-status')).toHaveText('入場時付款');
+    await expect(page.getByTestId('order-payment-method')).toHaveText('現場付費');
+    await expect(page.getByText('轉帳帳號')).toHaveCount(0);
+    await expect(page.getByText('繳款期限')).toHaveCount(0);
     await expect(page.getByTestId('order-ticket-number')).toHaveCount(1);
     const ticketNumber = await page.getByTestId('order-ticket-number').innerText();
     await page.reload();
     await expect(page.getByText('付款已確認')).toHaveCount(0);
     await expect(page.getByTestId('order-payment-status')).toHaveText('入場時付款');
+    await expect(page.getByTestId('order-payment-method')).toHaveText('現場付費');
+    await expect(page.getByText('轉帳帳號')).toHaveCount(0);
+    await expect(page.getByText('繳款期限')).toHaveCount(0);
     await expect(page.getByTestId('order-next-steps')).toContainText('報名已成立');
     await expect(page.getByTestId('order-ticket-number')).toHaveText(ticketNumber);
+  });
+
+  test('show QR and scan check-in are separate entries', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(CHECKOUT, { waitUntil: 'domcontentloaded' });
+    await page
+      .getByTestId('session-radiogroup')
+      .locator('label')
+      .filter({ hasText: '市集日' })
+      .click();
+    await page
+      .getByTestId('ticket-increment-event_mc_riverside_fair-ticket')
+      .click();
+    await page.getByRole('button', { name: '參加' }).click();
+    await expect(page).toHaveURL(/\/orders\//);
+    const ticketText = await page.getByTestId('order-ticket-number').innerText();
+    const ticketId = ticketText.replace(/^票號\s*/, '').trim();
+
+    await page.getByRole('link', { name: '出示 QR 入場券' }).click();
+    await expect(page).toHaveURL(/\/check-in/);
+    await expect(page.getByRole('heading', { name: '出示入場券' })).toBeVisible();
+    await expect(page.getByText('這頁只負責出示')).toBeVisible();
+    await expect(page.getByText('掃描 QR Code 完成活動簽到')).toHaveCount(0);
+    await expect(page.getByTestId('ticket-qr')).toBeVisible();
+
+    await page.goto('/zh-TW/tickets/scan', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: '掃描簽到' })).toBeVisible();
+    await expect(page.getByText('這頁給工作人員')).toBeVisible();
+    await expect(page.getByTestId('ticket-qr')).toHaveCount(0);
+    await page.getByTestId('ticket-scan-input').fill(ticketId);
+    await page.getByRole('button', { name: '核對這張票' }).click();
+    await expect(page).toHaveURL(new RegExp(`/tickets/verify/${ticketId}`));
+    await expect(page.getByRole('heading', { name: '票券驗證' })).toBeVisible();
   });
 });

@@ -1,4 +1,8 @@
 import type { CityFilter, DateFilter, VisitDateMode } from './catalog-filters';
+import {
+  parseAdmissionFilter,
+  type AdmissionFilter,
+} from '../catalog/admission-price';
 
 export type CatalogQuery = {
   q: string;
@@ -7,6 +11,7 @@ export type CatalogQuery = {
   category: string;
   visitDate: string;
   visitMode: VisitDateMode | '';
+  admission?: AdmissionFilter;
 };
 
 const VISIT_MODES: readonly VisitDateMode[] = ['within_run', 'open_that_day'];
@@ -88,6 +93,7 @@ export function parseCatalogQuery(
     category: commitSearchText(read('category')),
     visitDate,
     visitMode,
+    admission: parseAdmissionFilter(read('admission')),
   };
 }
 
@@ -103,7 +109,8 @@ export function sameCatalogQuery(a: CatalogQuery, b: CatalogQuery): boolean {
     a.dates === b.dates &&
     a.category === b.category &&
     a.visitDate === b.visitDate &&
-    a.visitMode === b.visitMode
+    a.visitMode === b.visitMode &&
+    (a.admission ?? '') === (b.admission ?? '')
   );
 }
 
@@ -175,6 +182,7 @@ export function catalogQueryString(query: CatalogQuery): string {
     params.set('visitDate', query.visitDate);
     if (query.visitMode) params.set('visitMode', query.visitMode);
   }
+  if ((query.admission ?? '') === 'free') params.set('admission', 'free');
   return params.toString();
 }
 
@@ -189,6 +197,7 @@ export function catalogHref(
     category: query.category ?? '',
     visitDate: query.visitDate ?? '',
     visitMode: query.visitMode ?? '',
+    admission: query.admission ?? '',
   });
   return qs ? `/${locale}/events?${qs}` : `/${locale}/events`;
 }
