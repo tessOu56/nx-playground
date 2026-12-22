@@ -82,7 +82,7 @@ test.describe('Desktop portal E2E regressions', () => {
     await page.reload();
     await expect(page.getByTestId('ticket-wallet')).toBeVisible();
     await page.getByRole('button', { name: '查看票券' }).first().click();
-    await expect(page.getByRole('link', { name: '開啟 QR 入場券' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '出示 QR 入場券' })).toBeVisible();
   });
 
   test('free admission filter and calendar export stay on the listing', async ({
