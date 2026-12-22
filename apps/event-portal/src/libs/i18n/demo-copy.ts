@@ -313,6 +313,43 @@ export function demoCopy(locale: string | undefined) {
       'Pay at entry',
       '入場時に支払い'
     ),
+    orderPayOnSiteMethod: t(locale, '現場付費', 'Pay on site', '現地払い'),
+    orderShowQr: t(locale, '出示 QR 入場券', 'Show entry QR', '入場用 QR を提示'),
+    orderScanCheckIn: t(locale, '掃描簽到', 'Scan to check in', 'スキャンして受付'),
+    showQrTitle: t(locale, '出示入場券', 'Show your ticket', '入場券を提示'),
+    showQrLead: t(
+      locale,
+      '入場時請向工作人員出示這個 QR。這頁只負責出示，不會要求你掃描。',
+      'Show this QR to staff at entry. This page is only for showing the code.',
+      '入場時にスタッフへこの QR を提示してください。このページは提示専用です。'
+    ),
+    showQrHint: t(
+      locale,
+      '請把螢幕亮度調高，並讓整個碼都出現在畫面中。',
+      'Turn the screen brightness up and keep the whole code on screen.',
+      '画面の明るさを上げ、コード全体を表示してください。'
+    ),
+    scanTitle: t(locale, '掃描簽到', 'Scan to check in', 'スキャンして受付'),
+    scanLead: t(
+      locale,
+      '這頁給工作人員核對來賓出示的票。掃描 QR，或輸入票號後開啟核對頁。',
+      'Staff use this page to check a ticket the guest shows. Scan the QR, or enter the ticket number.',
+      'スタッフが来場者の提示した券を確認するページです。QR を読むか、券番号を入力してください。'
+    ),
+    scanTicketLabel: t(locale, '票號或 QR 連結', 'Ticket number or QR link', '券番号または QR のリンク'),
+    scanSubmit: t(locale, '核對這張票', 'Check this ticket', 'この券を確認'),
+    scanCameraHint: t(
+      locale,
+      '若瀏覽器允許相機，可直接掃描。不能掃描時，改輸入票號。',
+      'If the browser allows the camera, scan the code. Otherwise enter the ticket number.',
+      'ブラウザがカメラを許可すればスキャンできます。できない場合は券番号を入力してください。'
+    ),
+    scanGuestHint: t(
+      locale,
+      '來賓請回到訂單，使用「出示 QR 入場券」。',
+      'Guests should go back to the order and use Show entry QR.',
+      '来場者は注文に戻り、「入場用 QR を提示」を使ってください。'
+    ),
     orderTicketKinds: (kinds: number, tickets: number) =>
       t(
         locale,

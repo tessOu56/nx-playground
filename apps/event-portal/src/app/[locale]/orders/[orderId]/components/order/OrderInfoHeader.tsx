@@ -7,7 +7,7 @@ import { OrderItemCard } from './OrderItemCard';
 import { useUser } from '@/libs';
 import { demoCopy } from '@/libs/i18n/demo-copy';
 import { formatMoney } from '@/libs/money/currency';
-import { getBillStatusLabel } from '@/libs/utils';
+import { getBillStatusLabel, getOrderScenarioDescription } from '@/libs/utils';
 import type { Order, OrderItem, Bill } from '@/types';
 
 interface OrderInfoHeaderProps {
@@ -31,7 +31,7 @@ export function OrderInfoHeader({
   const getPaymentMethodText = (paymentMethod: string) => {
     switch (paymentMethod) {
       case 'cash':
-        return '現金付款';
+        return copy.orderPayOnSiteMethod;
       case 'atm':
         return 'ATM 轉帳';
       case 'third_party':
@@ -142,7 +142,7 @@ export function OrderInfoHeader({
           </span>
         ) : scenario !== 'unknown' ? (
           <span className='shrink-0 px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full'>
-            {scenario}
+            {getOrderScenarioDescription(scenario)}
           </span>
         ) : null}
       </div>
@@ -177,44 +177,47 @@ export function OrderInfoHeader({
           <>
             <div>
               <p className='text-sm text-gray-600'>付款方式</p>
-              <p className='font-medium text-gray-900'>
+              <p className='font-medium text-gray-900' data-testid='order-payment-method'>
                 {getPaymentMethodText(order.paymentMethod)}
               </p>
             </div>
 
-            <div>
-              <p className='text-sm text-gray-600'>轉帳帳號</p>
-              <p className='font-medium text-gray-900'>
-                {order.paymentMethod === 'atm' ? bill?.transferAccount ?? '—' : '-'}
-              </p>
-            </div>
-
-            <div>
-              <p className='text-sm text-gray-600'>繳款期限</p>
-              <p className='font-medium text-gray-900'>
-                {bill?.dueDate
-                  ? new Date(bill.dueDate).toLocaleDateString('zh-TW')
-                  : '—'}
-              </p>
-            </div>
+            {order.paymentMethod === 'atm' ? (
+              <>
+                <div>
+                  <p className='text-sm text-gray-600'>轉帳帳號</p>
+                  <p className='font-medium text-gray-900'>
+                    {bill?.transferAccount ?? '—'}
+                  </p>
+                </div>
+                <div>
+                  <p className='text-sm text-gray-600'>繳款期限</p>
+                  <p className='font-medium text-gray-900'>
+                    {bill?.dueDate
+                      ? new Date(bill.dueDate).toLocaleDateString('zh-TW')
+                      : '—'}
+                  </p>
+                </div>
+              </>
+            ) : null}
 
             <div>
               <p className='text-sm text-gray-600'>繳款狀況</p>
               <p className='font-medium text-gray-900' data-testid='order-payment-status'>
-                {bill?.status === 'pending'
+                {bill?.status === 'pending' || !bill?.id
                   ? copy.orderPayOnSitePending
-                  : bill?.id
-                    ? `${bill.id} -${getBillStatusLabel(bill.status)}`
-                    : copy.orderPayOnSitePending}
+                  : `${bill.id} -${getBillStatusLabel(bill.status)}`}
               </p>
             </div>
 
-            <div>
-              <p className='text-sm text-gray-600'>付款時間</p>
-              <p className='font-medium text-gray-900'>
-                {bill?.paidAt ? new Date(bill.paidAt).toLocaleString('zh-TW') : '-'}
-              </p>
-            </div>
+            {bill?.paidAt ? (
+              <div>
+                <p className='text-sm text-gray-600'>付款時間</p>
+                <p className='font-medium text-gray-900'>
+                  {new Date(bill.paidAt).toLocaleString('zh-TW')}
+                </p>
+              </div>
+            ) : null}
           </>
         )}
       </div>

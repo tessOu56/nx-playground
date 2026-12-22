@@ -102,9 +102,9 @@ export function CheckInQRCodeSection({
       data={qrCodeData}
       theme='checkin'
       modalTitle='活動報到 QR Code'
-      description='請出示此 QR Code 給活動工作人員掃描'
+      description='入場時請出示這個 QR，由工作人員掃描'
       hint={
-        canCheckIn ? '點擊 QR Code 可放大顯示' : '票券狀態不允許顯示 QR Code'
+        canCheckIn ? '點擊 QR 可放大顯示' : '票券狀態不允許顯示 QR'
       }
       disabled={!canCheckIn}
       actions={actions}
