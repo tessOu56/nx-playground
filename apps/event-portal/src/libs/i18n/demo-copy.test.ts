@@ -52,6 +52,11 @@ describe('demo-copy', () => {
     assert.equal(demoCopy('ja').orderReceiptFree.includes('支払い'), true);
     assert.match(demoCopy('zh-TW').orderReceiptPayOnSite, /報名已成立/);
     assert.equal(demoCopy('zh-TW').orderPayOnSitePending, '入場時付款');
+    assert.equal(demoCopy('zh-TW').orderPayOnSiteMethod, '現場付費');
+    assert.equal(demoCopy('zh-TW').orderShowQr, '出示 QR 入場券');
+    assert.equal(demoCopy('zh-TW').orderScanCheckIn, '掃描簽到');
+    assert.match(demoCopy('zh-TW').showQrLead, /出示這個 QR/);
+    assert.match(demoCopy('zh-TW').scanLead, /工作人員/);
     assert.equal(demoCopy('zh-TW').orderTicketKinds(1, 2), '共 1 種票券，總計 2 張');
     assert.equal(demoCopy('zh-TW').navTickets, '我的票券');
     assert.equal(demoCopy('en').addToCalendar, 'Add to calendar');

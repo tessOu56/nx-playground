@@ -47,7 +47,7 @@ test.describe('Desktop portal E2E regressions', () => {
     await page.getByRole('button', { name: '參加' }).click();
     await expect(page).toHaveURL(/\/orders\//);
     await expect(page.getByRole('heading', { name: '電子票券' })).toBeVisible();
-    const ticketLink = page.getByRole('link', { name: '開啟 QR 入場券' });
+    const ticketLink = page.getByRole('link', { name: '出示 QR 入場券' });
     await expect(ticketLink).toBeVisible();
     const orderUrl = page.url();
     await page.reload();
@@ -71,6 +71,9 @@ test.describe('Desktop portal E2E regressions', () => {
     await expect(page.getByText('現金付款')).toHaveCount(0);
     await ticketLink.click();
     await expect(page).toHaveURL(/\/check-in/);
+    await expect(page.getByRole('heading', { name: '出示入場券' })).toBeVisible();
+    await expect(page.getByText('掃描 QR Code 完成活動簽到')).toHaveCount(0);
+    await expect(page.getByTestId('ticket-qr')).toBeVisible();
     await expect(page.getByText('可報到')).toBeVisible();
     await expect(page.getByText('票券不存在')).toHaveCount(0);
     await page.goto('/zh-TW/orders');
@@ -165,7 +168,7 @@ test.describe('Desktop portal E2E regressions', () => {
     expect(posts).toBeGreaterThanOrEqual(2);
     await page.reload();
     await expect(page.getByTestId('order-ticket-number')).toBeVisible();
-    await expect(page.getByRole('link', { name: '開啟 QR 入場券' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '出示 QR 入場券' })).toBeVisible();
   });
 
   test('on-sale alert checkout shows notify copy on initial load', async ({
