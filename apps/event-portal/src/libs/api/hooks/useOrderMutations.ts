@@ -19,7 +19,10 @@ import { createSubmissionIdempotencyKey } from '../idempotency-key';
 
 import { useAttendeeUserId } from '@/libs/line/useAttendeeUserId';
 
-import { saveDemoOrderSnapshot } from '../demo-order-store';
+import {
+  readDemoOrderSnapshot,
+  saveDemoOrderSnapshot,
+} from '../demo-order-store';
 import type {
   EventStackOrder,
   EventStackTicket,
@@ -323,6 +326,17 @@ export function useCancelOrder() {
           requestId: variables.requestId,
         }
       );
+      const snapshot = readDemoOrderSnapshot(apiOrder.id);
+      if (snapshot) {
+        saveDemoOrderSnapshot({
+          order: apiOrder,
+          tickets: snapshot.tickets.map(ticket => ({
+            ...ticket,
+            status: 'cancelled',
+            updatedAt: apiOrder.updatedAt,
+          })),
+        });
+      }
       return toPortalOrder(apiOrder);
     },
     onMutate: async variables => {

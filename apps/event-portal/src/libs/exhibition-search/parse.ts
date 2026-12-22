@@ -59,6 +59,7 @@ export function exhibitionSearchFromCatalog(
       category: query.category,
       visitDate: query.visitDate,
       visitMode: query.visitMode,
+      admission: query.admission ?? '',
       limit,
       now,
     };
@@ -73,6 +74,7 @@ export function exhibitionSearchFromCatalog(
       category: query.category,
       visitDate: query.visitDate,
       visitMode: query.visitMode,
+      admission: query.admission ?? '',
       limit,
       now,
     };
@@ -86,6 +88,7 @@ export function exhibitionSearchFromCatalog(
       category: query.category,
       visitDate: query.visitDate,
       visitMode: query.visitMode,
+      admission: query.admission ?? '',
       limit,
       now,
     };
@@ -98,6 +101,7 @@ export function exhibitionSearchFromCatalog(
     category: query.category,
     visitDate: query.visitDate,
     visitMode: query.visitMode,
+    admission: query.admission ?? '',
     limit,
     now,
   };

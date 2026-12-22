@@ -107,7 +107,9 @@ export function EventCatalog({
   const [retryAfterSec, setRetryAfterSec] = useState<number | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
   const advancedFilterActive =
-    filters.dates !== 'all' || filters.category.length > 0;
+    filters.dates !== 'all' ||
+    filters.category.length > 0 ||
+    filters.admission === 'free';
   const [advancedOpen, setAdvancedOpen] = useState(advancedFilterActive);
   const filtersRef = useRef(filters);
   const pendingQuery = useRef<CatalogQuery | null>(null);
@@ -282,7 +284,8 @@ export function EventCatalog({
     filters.city !== 'all' ||
     filters.dates !== 'all' ||
     filters.category.length > 0 ||
-    filters.visitDate.length > 0;
+    filters.visitDate.length > 0 ||
+    filters.admission === 'free';
 
   const visitModeLabel =
     filters.visitMode === 'open_that_day'
@@ -300,6 +303,7 @@ export function EventCatalog({
         category: '',
         visitDate: '',
         visitMode: '',
+        admission: '',
       },
       'push'
     );
@@ -531,6 +535,27 @@ export function EventCatalog({
                   <option value='month'>{copy.thisMonth}</option>
                   <option value='past'>{copy.pastEvents}</option>
                 </select>
+              </div>
+              <div className='lg:min-w-[8rem]'>
+                <p className='mb-1 text-sm font-medium text-foreground lg:text-xs'>
+                  {copy.filterAdmission}
+                </p>
+                <button
+                  type='button'
+                  className={chipClass(filters.admission === 'free')}
+                  aria-pressed={filters.admission === 'free'}
+                  data-testid='catalog-admission-free'
+                  onClick={() =>
+                    setFilters(
+                      {
+                        admission: filters.admission === 'free' ? '' : 'free',
+                      },
+                      'push'
+                    )
+                  }
+                >
+                  {copy.admissionFree}
+                </button>
               </div>
               {categories.length > 0 ? (
                 <div className='lg:min-w-[10.5rem]'>

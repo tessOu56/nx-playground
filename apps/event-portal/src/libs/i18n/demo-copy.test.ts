@@ -58,6 +58,9 @@ describe('demo-copy', () => {
     assert.match(demoCopy('zh-TW').showQrLead, /出示這個 QR/);
     assert.match(demoCopy('zh-TW').scanLead, /工作人員/);
     assert.equal(demoCopy('zh-TW').orderTicketKinds(1, 2), '共 1 種票券，總計 2 張');
+    assert.equal(demoCopy('zh-TW').navTickets, '我的票券');
+    assert.equal(demoCopy('en').addToCalendar, 'Add to calendar');
+    assert.equal(demoCopy('ja').admissionFree, '無料');
     assert.equal(demoCopy('zh-TW').retryLogin, '再試一次登入');
     assert.equal(demoCopy('ja').appError, 'ページで問題が起きました');
     assert.equal(demoCopy('en').navAccount, 'Account');

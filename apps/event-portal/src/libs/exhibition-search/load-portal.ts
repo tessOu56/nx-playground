@@ -26,6 +26,7 @@ export async function loadPortalCatalog(query?: CatalogQuery) {
         category: '',
         visitDate: '',
         visitMode: '',
+        admission: '',
       },
       new Date(),
       48

@@ -5,6 +5,8 @@ import {
   resolveCatalogVisitSchedule,
 } from '@nx-playground/api-fixtures';
 
+import { isFreeAdmission } from '../catalog/admission-price';
+
 import { catalogCategoryAliases } from '../catalog/category-label';
 import { compareDefaultCatalogHits } from './portal-discovery-sort';
 import { diceCoefficient, exhibitionSearchTokens } from './tokenize';
@@ -152,6 +154,30 @@ function matchesDate(
   return true;
 }
 
+function documentIsFree(doc: ExhibitionDocument): boolean {
+  const sessions = Array.isArray(doc.data?.sessions) ? doc.data.sessions : [];
+  const hasTicketPrices = sessions.some(session => {
+    if (!session || typeof session !== 'object') return false;
+    const tickets = (session as { tickets?: unknown }).tickets;
+    return Array.isArray(tickets) && tickets.length > 0;
+  });
+  const prices = sessions.flatMap(session => {
+    if (!session || typeof session !== 'object') return [];
+    const tickets = (session as { tickets?: unknown }).tickets;
+    if (!Array.isArray(tickets)) return [];
+    return tickets.flatMap(ticket => {
+      if (!ticket || typeof ticket !== 'object') return [];
+      const price = (ticket as { price?: unknown }).price;
+      return typeof price === 'number' ? [price] : [];
+    });
+  });
+  return isFreeAdmission({
+    priceText: doc.priceText,
+    price: prices.length > 0 ? Math.min(...prices) : undefined,
+    hasTicketPrices,
+  });
+}
+
 function matchesVisitDate(
   doc: ExhibitionDocument,
   input: ExhibitionSearchInput
@@ -199,6 +225,7 @@ export function rankDocuments(
     if (!matchesCategory(doc, input.category ?? '')) continue;
     if (!matchesDate(doc, input)) continue;
     if (!matchesVisitDate(doc, input)) continue;
+    if (input.admission === 'free' && !documentIsFree(doc)) continue;
 
     if (keyword && !hasKeywordMatch(doc, keyword)) continue;
     const rank = keyword ? scoreDocument(doc, keyword) : 0;

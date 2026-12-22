@@ -66,6 +66,23 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
 | 資料 | `listEvents` / exhibition fallback | `libs/api-client/src/event-stack/operations.ts` | Vercel 無 Nest URL 時走 labelled-demo BFF（見 `shouldUseLabelledDemoBff`） |
 | Cache | React Query `staleTime` 5 min | `useEvents.ts`、`QueryProvider.tsx` | 減少重複 GET；mutation 不受影響 |
 
+**免費入場 filter（`admission=free`）**
+
+- 解析：`catalog-query.ts`；判定：`libs/catalog/admission-price.ts`。
+- 只列入官方 `priceText` 以 Free／免費／無料開頭、且文字裡沒有另一筆付費金額的展覽。`Free（開幕座談 ¥3,000 現地）` 不算免費。沒有 `priceText` 時，僅在場次票價為 0 才列入。
+- SSR `loadPortalCatalog` 與 client `/api/exhibitions/search` 共用 `rankDocuments`。Postgres 回想在免費篩選時先多取再過濾。
+- 「清除篩選」一併清掉 `admission`。目錄返回連結保存此查詢。
+
+**詳情行事曆**
+
+- `AddToCalendarButton` 下載全天 `.ics`（`exhibition-calendar.ts`）。`DTEND` 為結束日的隔天。說明要求先看官方頁面確認開館時間。結束展覽仍可下載，方便回看會期。
+
+**我的票券（`/{locale}/orders`）**
+
+- 標頭有「我的票券」。列表合併 `GET /api/orders` 與瀏覽器 `nx-labelled-demo-orders-v1`，同一筆取 `updatedAt` 較新者。
+- 伺服器列表失敗時，只要瀏覽器裡有訂單就顯示那些訂單。取消成功後會改寫同一筆瀏覽器快照。
+- Hobby 記憶體訂單不跨 serverless instance；訪客票券以這個瀏覽器保存為準，不跨裝置。
+
 **參觀日 filter（`visitDate` + `visitMode`）**
 
 - Query 解析：`apps/event-portal/src/libs/api/catalog-query.ts`（無效 `visitMode` 時預設 `within_run`）。
@@ -78,6 +95,7 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
   5. SSR（`events/page.tsx` → `loadPortalCatalog`）與 client `/api/exhibitions/search` 共用同一 predicate，避免 reload 後回到未過濾的 39 筆。
 - **開館資料 SSOT**：`libs/api-fixtures/src/catalog/venue-schedules.ts`（`VENUE_SCHEDULE_BY_SOURCE`）依 `data.source` 合併 `visitSchedule`、`closures`，並在 `loadFixtureEvents()` 寫入 seed；未收錄的來源維持 `summaryOnly`（誠實排除於 `open_that_day`）。維護索引見 `libs/api-fixtures/SOURCES.md`。
 - **0 筆空狀態**：`catalogEmptyKind` → `visitOpenThatDay`；`CatalogEmpty` 顯示「沒有確認當天開館的展覽」＋ primary CTA「查看在展期內的展覽」（保留 `visitDate` 與其他篩選，僅將 `visitMode` 改為 `within_run`）。
+- **21_21 DESIGN SIGHT**：`venue-schedules.ts` 依官網休館，關閉 2026-12-27 至 2027-01-03。`open_that_day` 在這些日期不列出該館展覽。森美術館於森萬里子展期間每日開館，含 2026-12-29。
 - **除錯**：比對單筆 `matchesCatalogVisitDate` 輸入（run 邊界、`closures`、`weeklyClosedWeekdays`、`hoursConfirmed`）；回歸測試 `libs/api-fixtures/src/catalog/fixture-visit-audit.test.ts`（`2026-12-26` / `2026-12-29`）；Playwright `e2e/acceptance-a-visit-date.spec.ts`。
 - `within_run` 僅檢查展期；`all` / 未帶參數不套用參觀日。
 
@@ -93,6 +111,7 @@ CI 入口：`.github/workflows/ci.yml` 對 PR/push 執行 `nx affected -t lint,t
 | Client mutation | TanStack Query `useCreateOrder` | `useOrderMutations.ts` | 單次提交固定 `Idempotency-Key`（`submissionIdempotencyKey` ref） |
 | HTTP | `createOrder` + headers | `libs/api-client/src/event-stack/http.ts` | 自動附 `X-Request-Id`、`Idempotency-Key` |
 | BFF | Memory store + Zod | `labelled-demo-bff.ts` + `libs/api-fixtures/src/write-path/*` | 託管 demo 不需 Postgres；與 Nest 相同 idempotency 語意 |
+| 瀏覽器訂單 | `localStorage` `nx-labelled-demo-orders-v1` | `demo-order-store.ts` | 建立訂單後保存票券。重載訂單頁時，明細與示範帳單由快照還原。列表頁合併這份快照。 |
 | API | Nest `OrdersController.create` | `orders.controller.ts` + `order-create-idempotency.ts` | Prisma 持久化；idempotency 目前 in-memory（單 instance），適合 demo/單 pod |
 
 ### 2.3 身分（參加者 / Better Auth）

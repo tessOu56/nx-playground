@@ -13,6 +13,8 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 | Hobby api-mock | https://nx-event-stack-api.vercel.app/api | Memory catalog + mock pay / tickets |
 | Nest API (Cloud Run) | [`vercel-cloud-run-cutover.md`](deploy/vercel-cloud-run-cutover.md) | Production catalog + registration API (Neon ep-broad-moon) |
 
+Guest demo orders are stored in the browser (`nx-labelled-demo-orders-v1`). `/zh-TW/orders` lists those orders even when a Hobby serverless instance no longer has the in-memory row. The wallet does not sync across devices.
+
 Public portal `NEXT_PUBLIC_API_BASE_URL` = Hobby `/api` when that project is a real mock. If `nx-event-stack-api.vercel.app` is serving the Next portal instead of api-mock, event-portal uses a **same-origin labelled-demo BFF** (`/api/events`, memory `api-fixtures`). That BFF is **not** the Nest funds path and must not be described as a money API. Local CMS calls same-origin `/cms-api`; the Vite BFF verifies a Better Auth organizer session and forwards a short-lived JWT to Nest (`EVENT_STACK_NEST_URL`, default `http://localhost:3001/api`). Do not create a fifth Vercel project.
 
 **Fixture updates:** edit `libs/api-fixtures/src/events.json` (and keep `apps/api-mock/src/data/events.json` in sync). Redeploying `nx-event-stack-api` refreshes the dedicated mock; the portal BFF reads bundled fixtures on the next portal deploy. Check portal `GET /api/health` for `catalogEvents` + `labelledDemo: true`. Until the dedicated mock is a real api-mock, event-portal merges / falls back to bundled fixtures for labelled demo fields (speakers, venue, organizer).

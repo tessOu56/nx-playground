@@ -76,6 +76,39 @@ test.describe('Desktop portal E2E regressions', () => {
     await expect(page.getByTestId('ticket-qr')).toBeVisible();
     await expect(page.getByText('可報到')).toBeVisible();
     await expect(page.getByText('票券不存在')).toHaveCount(0);
+    await page.goto('/zh-TW/orders');
+    await expect(page.getByTestId('ticket-wallet')).toBeVisible();
+    await expect(page.getByRole('heading', { name: '我的票券' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('ticket-wallet')).toBeVisible();
+    await page.getByRole('button', { name: '查看票券' }).first().click();
+    await expect(page.getByRole('link', { name: '出示 QR 入場券' })).toBeVisible();
+  });
+
+  test('free admission filter and calendar export stay on the listing', async ({
+    page,
+  }) => {
+    await page.goto('/zh-TW/events?admission=free', {
+      waitUntil: 'domcontentloaded',
+    });
+    await expect(page.getByTestId('catalog-admission-free')).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    const cards = page.getByTestId('catalog-results').locator('li');
+    await expect(cards.first()).toBeVisible();
+    const count = await cards.count();
+    expect(count).toBeGreaterThan(0);
+    for (let index = 0; index < count; index += 1) {
+      await expect(cards.nth(index)).toContainText(/免費|Free|無料/);
+    }
+    await page.goto('/zh-TW/events/event_ext_mori_mariko_sansan', {
+      waitUntil: 'domcontentloaded',
+    });
+    const download = page.waitForEvent('download');
+    await page.getByTestId('exhibition-add-calendar').click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('event_ext_mori_mariko_sansan.ics');
   });
 
   test('free registration issues one ticket and a failed retry keeps the session', async ({

@@ -29,6 +29,7 @@ describe('catalog-query', () => {
       category: '',
       visitDate: '',
       visitMode: '',
+      admission: '',
     });
     const visit = parseCatalogQuery(
       new URLSearchParams(
@@ -37,6 +38,22 @@ describe('catalog-query', () => {
     );
     assert.equal(visit.visitDate, '2026-12-30');
     assert.equal(visit.visitMode, 'open_that_day');
+    assert.equal(
+      parseCatalogQuery(new URLSearchParams('admission=free')).admission,
+      'free'
+    );
+    assert.equal(
+      catalogQueryString({
+        q: '',
+        city: 'all',
+        dates: 'all',
+        category: '',
+        visitDate: '',
+        visitMode: '',
+        admission: 'free',
+      }),
+      'admission=free'
+    );
     assert.equal(parseCityFilter('narnia'), 'all');
     assert.equal(parseDateFilter(['past']), 'past');
     assert.equal(

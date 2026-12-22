@@ -6,6 +6,7 @@ import {
 
 import type { Event } from '../../types';
 
+import { isFreeAdmission, type AdmissionFilter } from '../catalog/admission-price';
 import { catalogCategoryAliases } from '../catalog/category-label';
 import { eventListKind, regionTimeZone } from './event-stack-map';
 
@@ -140,6 +141,7 @@ export function filterCatalog(
     category,
     visitDate,
     visitMode,
+    admission,
     now,
   }: {
     query: string;
@@ -148,6 +150,7 @@ export function filterCatalog(
     category: string;
     visitDate?: string;
     visitMode?: VisitDateMode | '';
+    admission?: AdmissionFilter;
     now?: Date;
   }
 ): Event[] {
@@ -160,6 +163,16 @@ export function filterCatalog(
       return false;
     }
     if (!matchesVisitDateFilter(event, visitDate ?? '', visitMode ?? '')) {
+      return false;
+    }
+    if (
+      admission === 'free' &&
+      !isFreeAdmission({
+        priceText: event.priceText,
+        price: event.price,
+        hasTicketPrices: event.sessions.some(session => session.tickets.length > 0),
+      })
+    ) {
       return false;
     }
     return true;

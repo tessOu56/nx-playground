@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { ExhibitionDataProvenanceLink } from '@/components/catalog/ExhibitionDataProvenanceLink';
+import { AddToCalendarButton } from '@/components/catalog/AddToCalendarButton';
 import { ExhibitionShareButton } from '@/components/line/ExhibitionShareButton';
 import { LineOfficialCta } from '@/components/line/LineOfficialCta';
 import {
@@ -89,6 +90,11 @@ export function ExhibitionActions({
             {copy.goToOfficial}
           </a>
         ) : null}
+        <AddToCalendarButton
+          event={event}
+          locale={locale}
+          e2eAnchor={e2eAnchor}
+        />
         <ExhibitionShareButton
           locale={locale}
           eventId={event.id}
