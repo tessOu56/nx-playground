@@ -8,10 +8,24 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 
 | Piece | URL | Role |
 | --- | --- | --- |
-| Event portal | https://nx-event-portal.vercel.app/zh-TW/events | C-end labelled demo |
+| Event portal (production) | https://nx.tess-portfolio.workers.dev | Cloudflare Workers (main only) |
+| Event portal (preview) | https://nx-event-portal.vercel.app/zh-TW/events | Vercel preview/test (all branches) |
 | Event CMS (optional) | https://nx-event-cms.vercel.app | Organizer sandbox (static Vite; BFF needs separate wiring) |
 | Hobby api-mock | https://nx-event-stack-api.vercel.app/api | Memory catalog + mock pay / tickets |
 | Nest API (Cloud Run) | [`vercel-cloud-run-cutover.md`](deploy/vercel-cloud-run-cutover.md) | Production catalog + registration API (Neon ep-broad-moon) |
+
+## Deployment split (event-portal)
+
+| Environment | Platform | URL | Branch |
+|-------------|----------|-----|--------|
+| Production | Cloudflare Workers | https://nx.tess-portfolio.workers.dev | main only |
+| Preview/Test | Vercel | https://nx-event-portal.vercel.app | all branches |
+
+**Production deploys** run via `.github/workflows/deploy-cloudflare-event-portal.yml` after CI passes on `main`. The workflow uses `@opennextjs/cloudflare` to build a Worker bundle and deploys to the `nx` Worker on `tess-portfolio.workers.dev`.
+
+**Secrets required:**
+- `CLOUDFLARE_API_TOKEN` — Workers deploy token with `Workers Scripts:Edit` permission
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID
 
 Public portal `NEXT_PUBLIC_API_BASE_URL` = Hobby `/api` when that project is a real mock. If `nx-event-stack-api.vercel.app` is serving the Next portal instead of api-mock, event-portal uses a **same-origin labelled-demo BFF** (`/api/events`, memory `api-fixtures`). That BFF is **not** the Nest funds path and must not be described as a money API. Local CMS calls same-origin `/cms-api`; the Vite BFF verifies a Better Auth organizer session and forwards a short-lived JWT to Nest (`EVENT_STACK_NEST_URL`, default `http://localhost:3001/api`). Do not create a fifth Vercel project.
 

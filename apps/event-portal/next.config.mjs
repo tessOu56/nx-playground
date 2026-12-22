@@ -4,6 +4,9 @@ import { fileURLToPath } from 'url';
 import nextEnv from '@next/env';
 import { createVanillaExtractPlugin } from '@vanilla-extract/next-plugin';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
+
+initOpenNextCloudflareForDev();
 
 const { loadEnvConfig } = nextEnv;
 
