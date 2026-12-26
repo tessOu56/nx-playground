@@ -1,7 +1,7 @@
 # Event-stack how-to
 
 > How-to only. Stages and tickets live in private **platform-command**.  
-> Hosted C-end: https://nx-event-portal.vercel.app/zh-TW/events — API truth: Nest, see `docs/HOSTED-DEMO.md`.
+> Hosted C-end: https://nx.tess-portfolio.workers.dev (canonical) / Vercel preview https://nx-event-portal.vercel.app/zh-TW/events — API truth: Nest, see `docs/HOSTED-DEMO.md`. SEO + AEO: `docs/seo-aeo-standard.md`.
 
 ## Ports (do not drift)
 

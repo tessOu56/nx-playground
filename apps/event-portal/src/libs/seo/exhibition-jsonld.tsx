@@ -1,59 +1,26 @@
-import { headers } from 'next/headers';
-
+import { localePath } from '@/libs/seo/site-origin';
+import { eventPageStructuredData } from '@/libs/seo/json-ld';
+import { JsonLdScript } from '@/libs/seo/json-ld-script';
+import { SITE_NAME } from '@/libs/seo/brand';
 import type { EventDetail } from '@/types';
-import { catalogImageSrc, PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
-import { exhibitionShareUrl } from '@/libs/line/exhibition-share';
 
-export async function ExhibitionJsonLd({
+export function ExhibitionJsonLd({
   event,
   locale,
 }: {
   event: EventDetail;
   locale: string;
 }) {
-  const nonce = (await headers()).get('x-nonce') ?? undefined;
-  const image = catalogImageSrc(event.image);
-  const country =
-    event.region === 'TOKYO' ? 'JP' : event.region === 'TAIPEI' ? 'TW' : undefined;
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ExhibitionEvent',
-    name: event.title,
-    description: event.description || undefined,
-    startDate: event.startsAt,
-    endDate: event.endsAt,
-    url: exhibitionShareUrl(locale, event.id),
-    image: image !== PLACEHOLDER_EVENT_IMAGE ? image : undefined,
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    eventStatus: 'https://schema.org/EventScheduled',
-    location: event.location
-      ? {
-          '@type': 'Place',
-          name: event.location,
-          address: country
-            ? { '@type': 'PostalAddress', addressCountry: country }
-            : undefined,
-        }
-      : undefined,
-    organizer: event.organizerName
-      ? { '@type': 'Organization', name: event.organizerName }
-      : undefined,
-    offers: event.sourceUrl
-      ? {
-          '@type': 'Offer',
-          url: event.sourceUrl,
-          availability: 'https://schema.org/InStock',
-        }
-      : undefined,
-  };
+  const breadcrumbs = [
+    { name: SITE_NAME, path: localePath(locale, '') },
+    { name: 'Exhibitions', path: localePath(locale, '/events') },
+    { name: event.title, path: localePath(locale, `/events/${event.id}`) },
+  ];
 
   return (
-    <script
-      type='application/ld+json'
-      nonce={nonce}
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-      }}
+    <JsonLdScript
+      id='exhibition-jsonld'
+      data={eventPageStructuredData({ event, locale, breadcrumbs })}
     />
   );
 }

@@ -11,32 +11,31 @@ import { LineOfficialCta } from '@/components/line/LineOfficialCta';
 import { parseCatalogQuery } from '@/libs/api/catalog-query';
 import { loadPortalCatalog } from '@/libs/exhibition-search/load-portal';
 import { demoCopy } from '@/libs/i18n/demo-copy';
+import { SITE_NAME } from '@/libs/seo/brand';
+import { JsonLdScript } from '@/libs/seo/json-ld-script';
+import { pageStructuredData } from '@/libs/seo/json-ld';
+import { routeMetadata, titledPage } from '@/libs/seo/metadata';
+import { localePath } from '@/libs/seo/site-origin';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
   const { locale } = await params;
   const copy = demoCopy(locale);
-  const ogLocale =
-    locale === 'en' ? 'en_US' : locale === 'ja' ? 'ja_JP' : 'zh_TW';
-  return {
-    title: copy.navEvents,
+  return routeMetadata({
+    params,
+    path: '/events',
+    title: titledPage(SITE_NAME, copy.navEvents),
     description: copy.upcomingLead,
-    openGraph: {
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      locale: ogLocale,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-    },
-  };
+    searchParams,
+    robots: 'faceted-if-query',
+  });
 }
 
 export default async function EventsIndexPage({
@@ -70,6 +69,19 @@ export default async function EventsIndexPage({
 
   return (
     <div className='mx-auto max-w-6xl px-4 py-8 sm:py-10'>
+      <JsonLdScript
+        id='events-index-jsonld'
+        data={pageStructuredData({
+          locale,
+          title: copy.navEvents,
+          description: copy.upcomingLead,
+          path: '/events',
+          breadcrumbs: [
+            { name: SITE_NAME, path: localePath(locale, '') },
+            { name: copy.navEvents, path: localePath(locale, '/events') },
+          ],
+        })}
+      />
       <LabelledDemoBanner locale={locale} />
       <header className='mb-6 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between lg:mb-4 lg:gap-2'>
         <div className='max-w-2xl'>

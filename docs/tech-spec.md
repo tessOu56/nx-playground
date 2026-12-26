@@ -282,13 +282,16 @@ pnpm audit --audit-level high
 
 | 變數 | 用途 | Hobby 預設 |
 | --- | --- | --- |
-| `PORTAL_PUBLIC_URL` / `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_EVENT_PORTAL_BASE_URL` | Portal 公開 origin（canonical、LINE Flex、BFF） | `https://nx-event-portal.vercel.app` |
+| `PORTAL_PUBLIC_URL` / `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_EVENT_PORTAL_BASE_URL` | Portal 公開 origin（LINE Flex、BFF、auth）。SEO canonical **不**用此 resolver 的 localhost / Vercel 預覽值 | Hobby / preview: `https://nx-event-portal.vercel.app` |
+| SEO / AEO origin (`getSiteOrigin()`) | Canonical、hreflang、OG、JSON-LD、`robots.txt` `Sitemap:`、`/llms.txt` | `https://nx.tess-portfolio.workers.dev`（`DEPLOYMENT_URL_DEFAULTS.eventPortalWorker`） |
 | `NEXT_PUBLIC_API_BASE_URL` | Nest / mock API base（含 `/api`） | `http://localhost:3001/api` |
 | `NEXT_PUBLIC_STOREFRONT_BASE_URL` | Metalcraft storefront（Plinth lot 深連結範例） | `https://metalcraft-storefront-eta.vercel.app` |
 | `NEXT_PUBLIC_PLINTH_BASE_URL` | Plinth Workers 服務 | `https://plinth.tess-portfolio.workers.dev` |
 | `AI_SEARCH_PORTAL_URL` / `NEXT_PUBLIC_AI_SEARCH_PORTAL_URL` / `NEXT_PUBLIC_AI_SEARCH_BASE_URL` | AI Search Portal origin（僅跨站資料來源連結） | `https://ai.tess-portfolio.workers.dev` |
 
 `resolveEventPortalBaseUrl` 等 resolver 會 trim 尾隨 `/`；Nest / api-mock 預設 CORS 清單取自 `defaultEventStackCorsOrigins()`。
+
+**SEO / AEO：** 公開 crawler 契約見 [seo-aeo-standard.md](./seo-aeo-standard.md)。`apps/event-portal/src/libs/seo/site-origin.ts` 的 `getSiteOrigin()` 忽略 loopback 與 `*.vercel.app` 預覽 host，fallback 永遠是 Workers 生產 origin。
 
 ### P1 — event-portal ↔ AI Search Portal 邊界（日期／票價／報名留在 Portal）
 

@@ -1,15 +1,27 @@
 import { type Metadata } from 'next';
 
 import { PageConfigs } from '@/libs';
+import { demoCopy } from '@/libs/i18n/demo-copy';
+import { SITE_NAME } from '@/libs/seo/brand';
+import { PRIVATE_ROBOTS, portalMetadata, titledPage } from '@/libs/seo/metadata';
 
-// 使用動態頁面配置，訂單列表需要即時數據
 export const { dynamic, revalidate, fetchCache, ssr } = PageConfigs.dynamic;
 
-export const metadata: Metadata = {
-  title: '我的訂單 - Metalcraft 活動 · Plinth',
-  description: '查看您的所有活動訂單',
-  keywords: ['訂單', '我的訂單', '活動訂單', 'Metalcraft', 'Plinth'],
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const copy = demoCopy(locale);
+  return portalMetadata({
+    locale,
+    path: '/orders',
+    title: titledPage(SITE_NAME, copy.navTickets),
+    description: copy.orderReceiptLead,
+    robots: PRIVATE_ROBOTS,
+  });
+}
 
 export default function OrdersLayout({
   children,

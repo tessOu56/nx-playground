@@ -7,7 +7,8 @@ import type { Metadata } from 'next';
 import { catalogImageSrc, PLACEHOLDER_EVENT_IMAGE } from '@/libs/api/catalog-image';
 import { resolvePortalExhibition } from '@/libs/exhibition-search/load-portal';
 import { demoCopy } from '@/libs/i18n/demo-copy';
-import { exhibitionShareUrl } from '@/libs/line/exhibition-share';
+import { FACETED_ROBOTS, PRIVATE_ROBOTS, portalMetadata, titledPage } from '@/libs/seo/metadata';
+import { SITE_NAME } from '@/libs/seo/brand';
 import { portalBrandSuffix } from '@/libs/seo/site-brand';
 
 export async function generateEventMetadata({
@@ -22,49 +23,60 @@ export async function generateEventMetadata({
   // Missing listings 404 from the page, not metadata — a layout-level
   // notFound() skipped the exhibition not-found UI.
   if (resolved.status === 'missing') {
-    return {
+    return portalMetadata({
+      locale,
+      path: `/events/${eventId}`,
       title: `${copy.notFound} — ${portalBrandSuffix(locale)}`,
       description: copy.notFoundHint,
       robots: { index: false, follow: true },
-    };
+    });
   }
 
   if (resolved.status === 'error') {
-    return {
+    return portalMetadata({
+      locale,
+      path: `/events/${eventId}`,
       title: `${copy.loadError} — ${portalBrandSuffix(locale)}`,
       description: copy.loadErrorHint,
       robots: { index: false, follow: true },
-    };
+    });
   }
 
   const event = resolved.event;
-  const ogLocale =
-    locale === 'en' ? 'en_US' : locale === 'ja' ? 'ja_JP' : 'zh_TW';
-  const canonical = exhibitionShareUrl(locale, event.id);
   const image = catalogImageSrc(event.image);
-  const ogImages =
+  const extraImage =
     image !== PLACEHOLDER_EVENT_IMAGE
-      ? [{ url: image, alt: event.title }]
-      : undefined;
+      ? { imageUrl: image, imageAlt: event.title }
+      : {};
 
-  return {
-    title: `${event.title} — ${copy.navEvents}`,
+  return portalMetadata({
+    locale,
+    path: `/events/${event.id}`,
+    title: titledPage(SITE_NAME, event.title),
     description: event.description || copy.metaDescription,
-    keywords: [copy.navEvents, event.title, 'Taipei', 'Tokyo', 'LINE'],
-    alternates: { canonical },
-    openGraph: {
-      title: event.title,
-      description: event.description || copy.metaDescription,
-      type: 'website',
-      locale: ogLocale,
-      url: canonical,
-      images: ogImages,
-    },
-    twitter: {
-      card: ogImages ? 'summary_large_image' : 'summary',
-      title: event.title,
-      description: event.description || copy.metaDescription,
-      images: ogImages?.map(item => item.url),
-    },
-  };
+    ...extraImage,
+  });
 }
+
+export async function generatePrivateMetadata({
+  params,
+  path,
+  title,
+  description,
+}: {
+  params: Promise<{ locale: string }>;
+  path: string;
+  title: string;
+  description: string;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return portalMetadata({
+    locale,
+    path,
+    title: titledPage(SITE_NAME, title),
+    description,
+    robots: PRIVATE_ROBOTS,
+  });
+}
+
+export { FACETED_ROBOTS, PRIVATE_ROBOTS };
