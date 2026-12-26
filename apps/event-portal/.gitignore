@@ -1,3 +1,9 @@
 .vercel
 .env*
 test-results/
+
+# OpenNext Cloudflare build output
+.open-next/
+
+# Wrangler local dev cache
+.wrangler/

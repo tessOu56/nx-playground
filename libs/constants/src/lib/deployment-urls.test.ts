@@ -44,6 +44,13 @@ describe('deployment URL resolver', () => {
     assert.equal(resolveAiSearchBaseUrl({}), DEPLOYMENT_URL_DEFAULTS.aiSearch);
   });
 
+  it('has event portal worker URL defined', () => {
+    assert.equal(
+      DEPLOYMENT_URL_DEFAULTS.eventPortalWorker,
+      'https://nx.tess-portfolio.workers.dev'
+    );
+  });
+
   it('builds storefront lot example from env-backed base', () => {
     assert.equal(
       exampleStorefrontPlinthLotUrl({

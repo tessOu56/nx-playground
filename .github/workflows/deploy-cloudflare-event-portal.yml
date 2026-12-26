@@ -1,0 +1,118 @@
+# Production event-portal on Cloudflare Workers (OpenNext).
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Worker: nx @ https://nx.tess-portfolio.workers.dev
+#
+# Deployment split:
+# - Vercel: preview/test for all branches
+# - Cloudflare Workers: production, main branch only
+name: Deploy Cloudflare Workers (event-portal)
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-event-portal
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_SITE_URL: https://nx.tess-portfolio.workers.dev
+    steps:
+      - name: Production deploys only from main
+        shell: bash
+        run: |
+          ref="${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}"
+          if [ "$ref" != "main" ]; then
+            echo "::error::Production deploys only from main. Test other branches on the Vercel preview."
+            exit 1
+          fi
+
+      - name: Fail fast on missing Cloudflare secrets
+        shell: bash
+        run: |
+          missing=0
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Missing repository secret: $v"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          version: 11.28.8
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build design-system dependency
+        run: pnpm exec nx build design-system
+
+      - name: Generate Prisma client
+        run: pnpm exec nx prisma-generate @nx-playground/api-server
+
+      - name: Build OpenNext worker bundle
+        run: pnpm --filter @nx-playground/event-portal run build:worker
+
+      - name: Deploy to Cloudflare
+        working-directory: apps/event-portal
+        run: pnpm exec opennextjs-cloudflare deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Smoke production routes
+        shell: bash
+        run: |
+          BASE="${NEXT_PUBLIC_SITE_URL}"
+          echo "Checking production routes at ${BASE}..."
+          for path in /api/health /zh-TW /zh-TW/events /en /en/events; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" -L "${BASE}${path}")
+            echo "${path} → ${code}"
+            if [ "$code" != "200" ]; then
+              echo "::error::Route ${path} returned ${code}, expected 200"
+              exit 1
+            fi
+          done
+
+      - name: Write deployment summary
+        shell: bash
+        run: |
+          {
+            echo "## Event Portal Cloudflare deploy"
+            echo "- Worker: \`nx\`"
+            echo "- URL: ${NEXT_PUBLIC_SITE_URL}"
+            echo "- Ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}"
+            echo ""
+            echo "### Deployment split"
+            echo "| Environment | URL |"
+            echo "|-------------|-----|"
+            echo "| Production (Cloudflare Workers) | https://nx.tess-portfolio.workers.dev |"
+            echo "| Preview/Test (Vercel) | https://nx-event-portal.vercel.app |"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -4,6 +4,7 @@
 
 export const DEPLOYMENT_URL_DEFAULTS = {
   eventPortal: 'https://nx-event-portal.vercel.app',
+  eventPortalWorker: 'https://nx.tess-portfolio.workers.dev',
   apiStackVercel: 'https://nx-event-stack-api.vercel.app/api',
   apiStackRender: 'https://nx-event-stack-nest.onrender.com/api',
   storefront: 'https://metalcraft-storefront-eta.vercel.app',
