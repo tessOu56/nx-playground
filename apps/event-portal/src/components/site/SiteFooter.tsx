@@ -9,7 +9,7 @@ export function SiteFooter({ locale }: { locale: string }) {
   const copy = demoCopy(locale);
 
   return (
-    <footer className='border-t border-border bg-card'>
+    <footer className='border-t border-border bg-card' role='contentinfo'>
       <div className='mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-end sm:justify-between sm:px-6'>
         <div className='max-w-md'>
           <p className='text-sm font-semibold tracking-tight text-foreground'>

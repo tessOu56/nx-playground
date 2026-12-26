@@ -25,9 +25,9 @@ export function demoCopy(locale: string | undefined) {
   return {
     siteName: t(
       locale,
-      'Metalcraft 活動 · Plinth',
-      'Metalcraft Events · Plinth',
-      'Metalcraft 活動 · Plinth'
+      'NX Exhibition Portal',
+      'NX Exhibition Portal',
+      'NX Exhibition Portal'
     ),
     navEvents: t(locale, '展覽', 'Exhibitions', '展覧会'),
     navTickets: t(locale, '我的票券', 'My tickets', 'マイチケット'),
@@ -1013,9 +1013,9 @@ export function demoCopy(locale: string | undefined) {
     ),
     metaTitle: t(
       locale,
-      'Metalcraft 活動 · Plinth — 台北與東京展覽',
-      'Metalcraft Events · Plinth — exhibitions in Taipei and Tokyo',
-      'Metalcraft 活動 · Plinth — 台北と東京の展覧会'
+      'NX Exhibition Portal — 台北與東京展覽',
+      'NX Exhibition Portal — exhibitions in Taipei and Tokyo',
+      'NX Exhibition Portal — 台北と東京の展覧会'
     ),
     metaDescription: t(
       locale,

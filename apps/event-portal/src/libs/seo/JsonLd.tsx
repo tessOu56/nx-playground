@@ -1,141 +1,78 @@
-import Script from 'next/script';
+import type { EventDetail } from '@/types';
+import { JsonLdScript } from '@/libs/seo/json-ld-script';
+import {
+  buildJsonLdBreadcrumbList,
+  buildJsonLdExhibitionEvent,
+  buildJsonLdWebApplication,
+  buildJsonLdWebSite,
+} from '@/libs/seo/json-ld';
+import { siteDescription } from '@/libs/seo/metadata';
+import { DEFAULT_LOCALE } from '@/libs/constants';
+import { absoluteLocaleUrl } from '@/libs/seo/site-origin';
 
-import { PORTAL_BRAND, PORTAL_PUBLIC_ORIGIN } from './site-brand';
+const DEFAULT_DESCRIPTION = siteDescription(DEFAULT_LOCALE);
 
-// 組織結構化資料
-export const OrganizationJsonLd = () => {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: PORTAL_BRAND.orgName,
-    url: PORTAL_PUBLIC_ORIGIN,
-    logo: `${PORTAL_PUBLIC_ORIGIN}/logo512.png`,
-    description: '專業的活動管理平台',
-    sameAs: ['https://twitter.com/nx-playground', 'https://facebook.com/nx-playground'],
-  };
-
+export function WebsiteJsonLd({ locale = DEFAULT_LOCALE }: { locale?: string }) {
   return (
-    <Script
-      id='organization-jsonld'
-      type='application/ld+json'
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    <JsonLdScript
+      id='website-jsonld'
+      data={buildJsonLdWebSite({
+        locale,
+        description: siteDescription(locale) || DEFAULT_DESCRIPTION,
+      })}
     />
   );
-};
+}
 
-// Web 應用結構化資料
-export const WebApplicationJsonLd = () => {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: PORTAL_BRAND.appNameEn,
-    description:
-      'Metalcraft / Plinth exhibition catalog for Taipei and Tokyo. Labelled demo fixtures on Hobby hosting.',
-    url: PORTAL_PUBLIC_ORIGIN,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web Browser',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'TWD',
-    },
-  };
-
+export function WebApplicationJsonLd({
+  locale = DEFAULT_LOCALE,
+}: {
+  locale?: string;
+}) {
   return (
-    <Script
+    <JsonLdScript
       id='webapplication-jsonld'
-      type='application/ld+json'
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      data={buildJsonLdWebApplication({
+        locale,
+        description: siteDescription(locale) || DEFAULT_DESCRIPTION,
+      })}
     />
   );
-};
+}
 
-// 活動結構化資料
-export const EventJsonLd = ({ event }: { event: any }) => {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: event.title,
-    description: event.description,
-    startDate: event.date,
-    endDate: event.date,
-    location: {
-      '@type': 'Place',
-      name: event.location,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: '台北市',
-        addressCountry: 'TW',
-      },
-    },
-    organizer: {
-      '@type': 'Organization',
-      name: event.organizer || PORTAL_BRAND.orgName,
-    },
-    offers: {
-      '@type': 'Offer',
-      price: event.price === '免費' ? '0' : event.price,
-      priceCurrency: 'TWD',
-      availability: 'https://schema.org/InStock',
-    },
-  };
-
+export function EventJsonLd({
+  event,
+  locale = DEFAULT_LOCALE,
+}: {
+  event: EventDetail;
+  locale?: string;
+}) {
   return (
-    <Script
+    <JsonLdScript
       id='event-jsonld'
-      type='application/ld+json'
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      data={buildJsonLdExhibitionEvent({
+        event,
+        locale,
+        canonicalUrl: absoluteLocaleUrl(locale, `/events/${event.id}`),
+      })}
     />
   );
-};
+}
 
-// 麵包屑結構化資料
-export const BreadcrumbJsonLd = ({
+export function BreadcrumbJsonLd({
   items,
 }: {
-  items: Array<{ name: string; url: string }>;
-}) => {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-
+  items: Array<{ name: string; url?: string; path?: string }>;
+}) {
   return (
-    <Script
+    <JsonLdScript
       id='breadcrumb-jsonld'
-      type='application/ld+json'
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      data={buildJsonLdBreadcrumbList(
+        items.map(item => ({
+          name: item.name,
+          path: item.path ?? new URL(item.url ?? '/').pathname,
+        }))
+      )}
     />
   );
-};
-
-// 網站結構化資料
-export const WebsiteJsonLd = () => {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: PORTAL_BRAND.appNameEn,
-    url: PORTAL_PUBLIC_ORIGIN,
-    description:
-      'Metalcraft / Plinth exhibition catalog for Taipei and Tokyo. Labelled demo fixtures on Hobby hosting.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${PORTAL_PUBLIC_ORIGIN}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
-  };
-
-  return (
-    <Script
-      id='website-jsonld'
-      type='application/ld+json'
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
-  );
-};
+}

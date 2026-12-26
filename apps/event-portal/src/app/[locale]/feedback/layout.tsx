@@ -1,15 +1,25 @@
 import { type Metadata } from 'next';
 
 import { PageConfigs } from '@/libs';
+import { SITE_NAME } from '@/libs/seo/brand';
+import { PRIVATE_ROBOTS, portalMetadata, titledPage } from '@/libs/seo/metadata';
 
-// 使用表單頁面配置，避免預渲染問題
 export const { dynamic, revalidate, fetchCache, ssr } = PageConfigs.form;
 
-export const metadata: Metadata = {
-  title: '意見回饋 - Metalcraft 活動 · Plinth',
-  description: '提供平台意見回饋和客服支援',
-  keywords: ['意見回饋', '客服支援', '平台建議'],
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return portalMetadata({
+    locale,
+    path: '/feedback',
+    title: titledPage(SITE_NAME, 'Feedback'),
+    description: 'Send labelled-demo feedback. This form is not indexed.',
+    robots: PRIVATE_ROBOTS,
+  });
+}
 
 export default function FeedbackLayout({
   children,

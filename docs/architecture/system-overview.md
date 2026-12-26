@@ -118,6 +118,7 @@ Nx 標籤：`scope:mfe`，host 以執行期載入 remote（`mfe-ui`）；CI 仍�
 ## 相關
 
 - 執行/示範：[docs/EVENT-STACK-DEMO.md](../EVENT-STACK-DEMO.md)、[docs/DEV-ENVIRONMENT.md](../DEV-ENVIRONMENT.md)
+- 公開 crawler 契約（SEO + AEO）：[docs/seo-aeo-standard.md](../seo-aeo-standard.md)
 - 後端細節：[specs/BACKEND/ARCHITECTURE.md](../../specs/BACKEND/ARCHITECTURE.md)
 
 *Created 2026-09-17 — 依 platform-command architecture-doc-convention。*

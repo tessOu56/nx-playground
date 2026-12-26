@@ -14,6 +14,7 @@ Nx monorepo for the **event + commerce integration stack**: `event-portal`, `eve
 2. Mirror status: `docs/ECOSYSTEM.md` — Angular/Vue independent repos; do not double-write.
 3. Design system: consume `explore-design-sdk`; this repo’s `libs/design-system` is one adapter.
 4. Long specs → link only; do not revive a public roadmap.
+5. Public crawler contract: [`docs/seo-aeo-standard.md`](docs/seo-aeo-standard.md) — 2026 SEO + AEO for `event-portal` (SSR metadata, typed origin `https://nx.tess-portfolio.workers.dev`, robots split, `/llms.txt`).
 
 ## Quick start
 

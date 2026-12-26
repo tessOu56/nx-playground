@@ -1,8 +1,6 @@
-import { resolveEventPortalBaseUrl } from '@nx-playground/constants';
+import { getSiteOrigin } from '@/libs/seo/site-origin';
 
-/** Public absolute origin for sitemap / robots / canonical (Hobby LIVE). */
+/** Public absolute origin for sitemap / robots / canonical / LINE share. */
 export function publicSiteUrl(): string {
-  return resolveEventPortalBaseUrl(
-    typeof process !== 'undefined' ? process.env : undefined
-  );
+  return getSiteOrigin();
 }

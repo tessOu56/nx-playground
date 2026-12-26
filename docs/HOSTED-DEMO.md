@@ -8,7 +8,7 @@ Local Nest + Postgres remains the interview / future money spine. Do not point l
 
 | Piece | URL | Role |
 | --- | --- | --- |
-| Event portal (production target) | https://nx.tess-portfolio.workers.dev | Cloudflare Workers (main only; not live until secrets and a successful deploy) |
+| Event portal (production target) | https://nx.tess-portfolio.workers.dev | Cloudflare Workers (main only; not live until secrets and a successful deploy). Canonical SEO origin — [seo-aeo-standard.md](./seo-aeo-standard.md) |
 | Event portal (preview) | https://nx-event-portal.vercel.app/zh-TW/events | Vercel preview/test (all branches); currently reachable public demo |
 | Event CMS (optional) | https://nx-event-cms.vercel.app | Organizer sandbox (static Vite; BFF needs separate wiring) |
 | Hobby api-mock | https://nx-event-stack-api.vercel.app/api | Memory catalog + mock pay / tickets |

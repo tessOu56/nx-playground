@@ -1,43 +1,32 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import { type ReactNode } from 'react';
 import './globals.css';
 
-import { PORTAL_BRAND, PORTAL_PUBLIC_ORIGIN } from '@/libs/seo/site-brand';
-
-// Inter is a handful of latin files. Noto Sans/Serif TC via next/font/google
-// expands to 200+ unicode-range woff2 fetches at build time; one failed
-// fonts.gstatic.com request fails the whole Vercel compile.
-const sans = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-sans',
-});
+import { SITE_AUTHOR, SITE_NAME } from '@/libs/seo/brand';
+import { portalMetadata, siteDescription, siteTitle } from '@/libs/seo/metadata';
+import { DEFAULT_LOCALE } from '@/libs/constants';
 
 export async function generateMetadata(): Promise<Metadata> {
+  const defaults = portalMetadata({
+    locale: DEFAULT_LOCALE,
+    path: '',
+    title: siteTitle(DEFAULT_LOCALE),
+    description: siteDescription(DEFAULT_LOCALE),
+  });
   return {
+    ...defaults,
     title: {
-      default: PORTAL_BRAND.titleZh,
-      template: `%s | ${PORTAL_BRAND.short}`,
+      default: siteTitle(DEFAULT_LOCALE),
+      template: `%s · ${SITE_NAME}`,
     },
-    description: PORTAL_BRAND.descriptionZh,
-    keywords: [
-      'Taipei',
-      'Tokyo',
-      'exhibition',
-      'LINE',
-      'Metalcraft',
-      'Plinth',
-    ],
-    authors: [{ name: PORTAL_BRAND.orgName }],
-    creator: PORTAL_BRAND.orgName,
-    publisher: PORTAL_BRAND.orgName,
+    authors: [{ name: SITE_AUTHOR.name, url: SITE_AUTHOR.github }],
+    creator: SITE_AUTHOR.name,
+    publisher: SITE_NAME,
     formatDetection: {
       email: false,
       address: false,
       telephone: false,
     },
-    metadataBase: new URL(PORTAL_PUBLIC_ORIGIN),
     icons: {
       icon: [
         { url: '/icon.svg', type: 'image/svg+xml' },
@@ -45,54 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
       apple: [{ url: '/apple-icon.svg', type: 'image/svg+xml' }],
     },
-    alternates: {
-      canonical: '/',
-    },
-    openGraph: {
-      type: 'website',
-      locale: 'zh_TW',
-      alternateLocale: ['en_US', 'ja_JP'],
-      url: PORTAL_PUBLIC_ORIGIN,
-      siteName: PORTAL_BRAND.appNameZh,
-      title: PORTAL_BRAND.titleZh,
-      description: PORTAL_BRAND.descriptionZh,
-      images: [
-        {
-          url: '/icon.svg',
-          width: 512,
-          height: 512,
-          alt: PORTAL_BRAND.titleZh,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary',
-      title: PORTAL_BRAND.titleZh,
-      description: PORTAL_BRAND.descriptionZh,
-      images: ['/icon.svg'],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
   };
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html
-      lang='zh-TW'
-      data-app='metalcraft-events'
-      className={sans.variable}
-      suppressHydrationWarning
-    >
-      <head>
-        <link rel='icon' href='/icon.svg' type='image/svg+xml' />
-        <link rel='apple-touch-icon' href='/apple-icon.svg' />
-      </head>
-      <body className={`${sans.className} bg-background text-foreground`}>
-        {children}
-      </body>
-    </html>
-  );
+  return children;
 }

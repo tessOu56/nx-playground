@@ -1,15 +1,10 @@
-import {
-  OrganizationJsonLd,
-  WebApplicationJsonLd,
-  WebsiteJsonLd,
-} from './JsonLd';
+import { WebApplicationJsonLd, WebsiteJsonLd } from './JsonLd';
 
-export function SeoProvider() {
+export function SeoProvider({ locale }: { locale?: string }) {
   return (
     <>
-      <OrganizationJsonLd />
-      <WebApplicationJsonLd />
-      <WebsiteJsonLd />
+      <WebsiteJsonLd locale={locale} />
+      <WebApplicationJsonLd locale={locale} />
     </>
   );
 }
