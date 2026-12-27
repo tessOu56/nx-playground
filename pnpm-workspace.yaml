@@ -110,7 +110,7 @@ overrides:
   websocket-driver: '^0.7.5'
   ws@7: '^7.5.11'
   ws@8: '^8.21.0'
-  basic-ftp: '6.2.1'
+  basic-ftp: '6.2.4'
   '@vue/server-renderer': '^3.5.42'
   '@modelcontextprotocol/sdk': '^1.32.0'
   '@xhmikosr/decompress': '^10.2.2'
