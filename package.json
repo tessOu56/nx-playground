@@ -155,7 +155,7 @@
     "gray-matter": "^4.0.3",
     "gsap": "^3.13.0",
     "highlight.js": "^11.11.1",
-    "i18next": "25.5.2",
+    "i18next": "26.3.4",
     "i18next-browser-languagedetector": "8.2.0",
     "jose": "^6.2.13",
     "lorem-picsum": "1.0.0",
