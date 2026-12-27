@@ -15,7 +15,7 @@
     "e2e:ui": "playwright test --ui",
     "e2e:debug": "playwright test --debug"
   },
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@10.34.5",
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,
