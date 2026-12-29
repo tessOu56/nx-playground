@@ -1,0 +1,12 @@
+# Migrated from .npmrc (pnpm 11 reads project settings from this file only).
+shamefullyHoist: true
+strictPeerDependencies: false
+
+# pnpm 11 requires an explicit allowlist; core-js/yorkie postinstalls are not needed.
+allowBuilds:
+  core-js: false
+  yorkie: false
+
+overrides:
+  ws@7: '^7.5.16'
+  ws@8: '^8.23.4'
