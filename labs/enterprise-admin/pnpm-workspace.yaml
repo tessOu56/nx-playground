@@ -1,0 +1,14 @@
+# Migrated from .npmrc (pnpm 11 reads project settings from this file only).
+autoInstallPeers: true
+strictPeerDependencies: false
+saveExact: true
+
+# pnpm 11 requires an explicit allowlist; Angular's bundler needs these native builds.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+
+overrides:
+  ws@8: '^8.23.4'
