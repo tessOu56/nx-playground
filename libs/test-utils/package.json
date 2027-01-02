@@ -7,6 +7,6 @@
   "dependencies": {
     "@testing-library/react": "^16.1.0",
     "react": "^19.0.0",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.11"
   }
 }
