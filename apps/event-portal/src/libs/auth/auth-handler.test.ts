@@ -11,10 +11,11 @@ process.env.BETTER_AUTH_SECRET ??= 'test-better-auth-secret-passkey-phase-2';
 type AuthHandler = (request: NextRequest) => Promise<Response>;
 
 describe('Better Auth passkey and linking HTTP routes', () => {
-  let GET: AuthHandler;
-  let POST: AuthHandler;
+  let GET: AuthHandler | undefined;
+  let POST: AuthHandler | undefined;
+  let skipReason: string | undefined;
 
-  before(async t => {
+  before(async () => {
     try {
       const route = await import('../../app/api/auth/[...all]/route');
       GET = route.GET;
@@ -22,7 +23,8 @@ describe('Better Auth passkey and linking HTTP routes', () => {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       if (message.includes('.prisma/client')) {
-        t.skip('requires prisma generate');
+        // node:test `before` receives SuiteContext, which has no skip().
+        skipReason = 'requires prisma generate';
         return;
       }
       throw error;
@@ -46,7 +48,11 @@ describe('Better Auth passkey and linking HTTP routes', () => {
     );
   }
 
-  it('rejects unauthenticated passkey list and delete', async () => {
+  it('rejects unauthenticated passkey list and delete', async t => {
+    if (!GET || !POST) {
+      t.skip(skipReason ?? 'auth handlers unavailable');
+      return;
+    }
     const list = await authRequest(GET, '/api/auth/passkey/list-user-passkeys');
     assert.equal(list.status, 401);
 
@@ -58,7 +64,11 @@ describe('Better Auth passkey and linking HTTP routes', () => {
     assert.equal(del.status, 401);
   });
 
-  it('rejects unauthenticated unlink', async () => {
+  it('rejects unauthenticated unlink', async t => {
+    if (!POST) {
+      t.skip(skipReason ?? 'auth handlers unavailable');
+      return;
+    }
     const response = await authRequest(POST, '/api/auth/unlink-account', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
