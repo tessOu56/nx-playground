@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   ci-node:
-    uses: tessOu56/renovate-config/.github/workflows/ci-node.yml@cac28048c136409a6a4279a00e42b8a39f2f0791 # main
+    uses: tessOu56/renovate-config/.github/workflows/ci-node.yml@525ac1d7642244a303c2b26bf3bcdfe683e684c5 # main
     with:
       # Root `pnpm test` is a stale jest config (apps/events no longer exists,
       # "No tests found" → exit 1). Run the real node:test suite instead;
@@ -24,4 +24,4 @@ jobs:
       audit-level: high
 
   deps-track-guard:
-    uses: tessOu56/renovate-config/.github/workflows/deps-track-guard.yml@cac28048c136409a6a4279a00e42b8a39f2f0791 # main
+    uses: tessOu56/renovate-config/.github/workflows/deps-track-guard.yml@525ac1d7642244a303c2b26bf3bcdfe683e684c5 # main
